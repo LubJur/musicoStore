@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataAcce
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebAPI", "WebAPI\WebAPI.csproj", "{3CE7EED5-CAAC-4793-B1F7-82C7E8B3D968}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL.Migrations.Sqlite", "DAL.Migrations.Sqlite\DAL.Migrations.Sqlite.csproj", "{F75BB070-52AB-41B0-9689-8EA3B981EAAD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{3CE7EED5-CAAC-4793-B1F7-82C7E8B3D968}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3CE7EED5-CAAC-4793-B1F7-82C7E8B3D968}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3CE7EED5-CAAC-4793-B1F7-82C7E8B3D968}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F75BB070-52AB-41B0-9689-8EA3B981EAAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F75BB070-52AB-41B0-9689-8EA3B981EAAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F75BB070-52AB-41B0-9689-8EA3B981EAAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F75BB070-52AB-41B0-9689-8EA3B981EAAD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
