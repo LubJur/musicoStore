@@ -2,12 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Domain.Models;
 
-public enum UserRole
-{
-    User,
-    Admin
-}
-
 public class User : BaseEntity
 {
     [MaxLength(255)]
