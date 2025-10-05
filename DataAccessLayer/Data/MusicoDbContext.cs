@@ -1,9 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Domain.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Data
 {
     public class MusicoDbContext : DbContext
     {
+        public DbSet<User> Users { get; set; }
+        
         public MusicoDbContext(DbContextOptions options) : base(options)
         {
         }
