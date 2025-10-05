@@ -22,9 +22,9 @@ public class UserRepository(MusicoDbContext dbContext) : IRepository<User>
         throw new NotImplementedException();
     }
 
-    public IEnumerable<User> GetAll()
+    public Task<List<User>> GetAllAsync()
     {
-        return dbContext.Users.ToList();
+        return dbContext.Users.ToListAsync();
     }
 
     public Task SaveAsync()

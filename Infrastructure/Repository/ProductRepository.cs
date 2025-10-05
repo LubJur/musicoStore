@@ -15,7 +15,7 @@ namespace Infrastructure.Repository
             throw new NotImplementedException();
         }
 
-        public IEnumerable<Product> GetAll()
+        public Task<List<Product>> GetAllAsync()
         {
             throw new NotImplementedException();
         }

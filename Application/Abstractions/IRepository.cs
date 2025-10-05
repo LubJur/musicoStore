@@ -7,7 +7,7 @@ namespace Application.Abstractions
         void Add(TEntity entity);
         void Delete(TEntity entity);
         TEntity? GetById(int id);
-        IEnumerable<TEntity> GetAll();
+        Task<List<TEntity>> GetAllAsync();
         Task SaveAsync();
     }
 

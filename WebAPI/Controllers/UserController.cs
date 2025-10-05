@@ -15,7 +15,7 @@ public class UserController(MusicoDbContext dbContext) : Controller
     [Route("[controller]")]
     public async Task<IActionResult> Fetch()
     {
-        var users = from u in _userRepository.GetAll() 
+        var users = from u in await _userRepository.GetAllAsync() 
             select new UserDto()
             {
                 Id = u.Id,
