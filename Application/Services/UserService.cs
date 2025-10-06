@@ -21,6 +21,12 @@ public class UserService : IUserService
         return user?.Adapt<UserDto>();
     }
 
+    public async Task<List<UserDto>> GetAllAsync()
+    {
+        var users = await _userRepository.GetAllAsync();
+        return users.Adapt<List<UserDto>>();
+    }
+
     public async Task<UserDto?> CreateUserAsync(UserDto userDto)
     {
         var newUser = userDto.Adapt<User>();

@@ -24,6 +24,13 @@ public class UserController(IUserService userService) : Controller
         return Ok(user);
     }
     
+    [HttpGet]
+    [Route("fetchAll")]
+    public async Task<IActionResult> Fetch()
+    {
+        var users = await userService.GetAllAsync();
+        return Ok(users);
+    }
     
     [HttpPut]
     [Route("create")]
@@ -37,24 +44,8 @@ public class UserController(IUserService userService) : Controller
         
         return Ok(user);
     }
-
+    
     /*
-    [HttpGet]
-    [Route("fetch")]
-    public async Task<IActionResult> Fetch()
-    {
-        var users = from u in await _userRepository.GetAllAsync()
-            select new UserDto()
-            {
-                Email = u.Email,
-                Name = u.Name,
-                Surname = u.Surname,
-                Role = u.Role,
-            };
-
-        return Ok(users);
-    }
-
     [HttpPatch]
     [Route("update/{id}")]
     public async Task<IActionResult> Update(int id, UserDto model)

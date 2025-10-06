@@ -5,6 +5,8 @@ namespace Application.Services;
 public interface IUserService : IBaseService
 {
     public Task<UserDto?> GetByIdAsync(int id);
+
+    public Task<List<UserDto>> GetAllAsync();
     
     public Task<UserDto?> CreateUserAsync(UserDto userDto);
 
