@@ -2,6 +2,7 @@ using Application.Abstractions;
 using Application.DTOs;
 using Domain.Models;
 using Infrastructure.Repository;
+using Mapster;
 
 namespace Application.Services;
 
@@ -17,21 +18,14 @@ public class UserService : IUserService
     public async Task<UserDto?> GetByIdAsync(int id)
     {
         var user = await _userRepository.GetById(id);
-        if (user == null)
-            return null;
-
-        return new UserDto()
-        {
-            Email = user.Email,
-            Name = user.Name,
-            Surname = user.Surname,
-            Role = user.Role,
-        };
+        return user?.Adapt<UserDto>();
     }
 
-    public Task<UserDto?> CreateUserAsync(UserDto userDto)
+    public async Task<UserDto?> CreateUserAsync(UserDto userDto)
     {
-        throw new NotImplementedException();
+        var newUser = userDto.Adapt<User>();
+        var user = await _userRepository.Add(newUser);
+        return user.Entity.Adapt<UserDto>();
     }
 
     public Task<bool> UpdateUserAsync(int id, UserDto userDto)
@@ -44,8 +38,8 @@ public class UserService : IUserService
         throw new NotImplementedException();
     }
     
-    public Task SaveAsync(bool save)
+    public async Task SaveAsync(bool save)
     {
-        throw new NotImplementedException();
+        await _userRepository.SaveAsync();
     }
 }
