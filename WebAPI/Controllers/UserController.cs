@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace WebAPI.Controllers;
 
-[Route("[controller]")]
+[Route("api/[controller]")]
 public class UserController(MusicoDbContext dbContext) : Controller
 {
     private readonly UserRepository _userRepository = new UserRepository(dbContext);
@@ -30,7 +30,7 @@ public class UserController(MusicoDbContext dbContext) : Controller
 
         var created = await _userRepository.Add(user);
         await _userRepository.SaveAsync();
-        var result = new User()
+        return Ok(new User()
         {
             Id = created.Entity.Id,
             Email = created.Entity.Email,
@@ -38,9 +38,26 @@ public class UserController(MusicoDbContext dbContext) : Controller
             Surname = created.Entity.Surname,
             Role = created.Entity.Role,
             Created = created.Entity.Created,
-        };
+        });
+    }
+
+    [HttpGet]
+    [Route("{id}")]
+    public async Task<IActionResult> GetById(int id)
+    {
+        var user = await _userRepository.GetById(id);
+        if (user == null)
+        {
+            return NotFound();
+        }
         
-        return Ok(result);
+        return Ok(new UserDto()
+        {
+            Email =  user.Email,
+            Name = user.Name,
+            Surname = user.Surname,
+            Role = user.Role,
+        });
     }
     
     

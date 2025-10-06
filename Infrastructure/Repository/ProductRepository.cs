@@ -21,7 +21,7 @@ namespace Infrastructure.Repository
             throw new NotImplementedException();
         }
 
-        public Product? GetById(int id)
+        public ValueTask<Product?> GetById(int id)
         {
             throw new NotImplementedException();
         }

@@ -7,7 +7,7 @@ namespace Application.Abstractions
     {
         ValueTask<EntityEntry<TEntity>> Add(TEntity entity);
         void Delete(TEntity entity);
-        TEntity? GetById(int id);
+        ValueTask<TEntity?> GetById(int id);
         Task<List<TEntity>> GetAllAsync();
         Task SaveAsync();
     }

@@ -18,9 +18,9 @@ public class UserRepository(MusicoDbContext dbContext) : IRepository<User>
         throw new NotImplementedException();
     }
 
-    public User? GetById(int id)
+    public ValueTask<User?> GetById(int id)
     {
-        throw new NotImplementedException();
+        return dbContext.Users.FindAsync(id);
     }
 
     public Task<List<User>> GetAllAsync()
