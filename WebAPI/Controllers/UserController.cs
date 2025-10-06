@@ -1,5 +1,6 @@
 using DataAccessLayer.Data;
 using Application.DTOs;
+using Application.Services;
 using Domain.Models;
 using Infrastructure.Repository;
 using Microsoft.AspNetCore.Mvc;
@@ -8,10 +9,23 @@ using Microsoft.EntityFrameworkCore;
 namespace WebAPI.Controllers;
 
 [Route("api/[controller]")]
-public class UserController(MusicoDbContext dbContext) : Controller
+public class UserController(IUserService userService) : Controller
 {
-    private readonly UserRepository _userRepository = new UserRepository(dbContext);
 
+    [HttpGet]
+    [Route("{id}")]
+    public async Task<IActionResult> GetById(int id)
+    {
+        var user = await userService.GetByIdAsync(id);
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(user);
+    }
+    
+    /*
     [HttpPut]
     [Route("create")]
     public async Task<IActionResult> Create(UserDto model)
@@ -42,30 +56,10 @@ public class UserController(MusicoDbContext dbContext) : Controller
     }
 
     [HttpGet]
-    [Route("{id}")]
-    public async Task<IActionResult> GetById(int id)
-    {
-        var user = await _userRepository.GetById(id);
-        if (user == null)
-        {
-            return NotFound();
-        }
-        
-        return Ok(new UserDto()
-        {
-            Email =  user.Email,
-            Name = user.Name,
-            Surname = user.Surname,
-            Role = user.Role,
-        });
-    }
-    
-    
-    [HttpGet]
     [Route("fetch")]
     public async Task<IActionResult> Fetch()
     {
-        var users = from u in await _userRepository.GetAllAsync() 
+        var users = from u in await _userRepository.GetAllAsync()
             select new UserDto()
             {
                 Email = u.Email,
@@ -73,10 +67,10 @@ public class UserController(MusicoDbContext dbContext) : Controller
                 Surname = u.Surname,
                 Role = u.Role,
             };
-        
+
         return Ok(users);
     }
-    
+
     [HttpPatch]
     [Route("update/{id}")]
     public async Task<IActionResult> Update(int id, UserDto model)
@@ -86,16 +80,16 @@ public class UserController(MusicoDbContext dbContext) : Controller
         {
             return NotFound("Create a new user instead");
         }
-        
+
         found.Name = model.Name;
         found.Surname = model.Surname;
         found.Email = model.Email;
         found.Role = model.Role;
         await _userRepository.SaveAsync();
-        
+
         return Ok();
     }
-    
+
     [HttpDelete]
     [Route("delete/{id}")]
     public async Task<IActionResult> Update(int id)
@@ -107,7 +101,8 @@ public class UserController(MusicoDbContext dbContext) : Controller
         }
         _userRepository.Delete(found);
         await _userRepository.SaveAsync();
-        
+
         return Ok();
     }
+    */
 }

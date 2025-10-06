@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace Infrastructure.Repository;
 
-public class UserRepository(MusicoDbContext dbContext) : IRepository<User>
+public class UserRepository(MusicoDbContext dbContext) : IUserRepository
 {
     public ValueTask<EntityEntry<User>> Add(User entity)
     {
