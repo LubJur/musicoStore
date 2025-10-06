@@ -47,9 +47,14 @@ public class UserService : IUserService
         return true;
     }
 
-    public Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id)
     {
-        throw new NotImplementedException();
+        var found = await _userRepository.GetById(id);
+        if (found == null)
+            return false;
+        
+        _userRepository.Delete(found);
+        return true;
     }
     
     public async Task SaveAsync(bool save)

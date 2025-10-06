@@ -56,20 +56,16 @@ public class UserController(IUserService userService) : Controller
         await userService.SaveAsync(true);
         return Ok();
     }
-    /*
+    
     [HttpDelete]
     [Route("delete/{id}")]
     public async Task<IActionResult> Update(int id)
     {
-        var found =  await _userRepository.GetById(id);
-        if (found == null)
-        {
-            return NotFound("User not found");
-        }
-        _userRepository.Delete(found);
-        await _userRepository.SaveAsync();
-
+        var found = await userService.DeleteAsync(id);
+        if (!found)
+            return NotFound();
+        
+        await userService.SaveAsync(true);
         return Ok();
     }
-    */
 }
