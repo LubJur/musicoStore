@@ -1,11 +1,12 @@
 ﻿using Application.Abstractions;
 using Domain.Models;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace Infrastructure.Repository
 {
     public class ProductRepository : IRepository<Product>
     {
-        public void Add(Product entity)
+        public ValueTask<EntityEntry<Product>> Add(Product entity)
         {
             throw new NotImplementedException();
         }

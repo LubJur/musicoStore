@@ -2,14 +2,15 @@ using Application.Abstractions;
 using DataAccessLayer.Data;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace Infrastructure.Repository;
 
 public class UserRepository(MusicoDbContext dbContext) : IRepository<User>
 {
-    public void Add(User entity)
+    public ValueTask<EntityEntry<User>> Add(User entity)
     {
-        throw new NotImplementedException();
+        return dbContext.Users.AddAsync(entity);
     }
 
     public void Delete(User entity)

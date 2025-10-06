@@ -6,8 +6,8 @@ namespace Domain.Models
     {
         [Key]
         public int Id { get; set; }
-
-        public DateTime Created { get; set; }
+        
+        public DateTime Created { get; set; } = DateTime.Now;
     }
 
 }
