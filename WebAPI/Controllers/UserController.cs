@@ -77,5 +77,22 @@ public class UserController(MusicoDbContext dbContext) : Controller
         return Ok(users);
     }
     
-    
+    [HttpPatch]
+    [Route("update/{id}")]
+    public async Task<IActionResult> Update(int id, UserDto model)
+    {
+        var found =  await _userRepository.GetById(id);
+        if (found == null)
+        {
+            return NotFound("Create a new user instead");
+        }
+        
+        found.Name = model.Name;
+        found.Surname = model.Surname;
+        found.Email = model.Email;
+        found.Role = model.Role;
+        await _userRepository.SaveAsync();
+        
+        return Ok();
+    }
 }

@@ -12,7 +12,22 @@ public class UserRepository(MusicoDbContext dbContext) : IRepository<User>
     {
         return dbContext.Users.AddAsync(entity);
     }
-
+/*
+    public async Task<User?> Update(User entity)
+    {
+        var user = await GetById(entity.Id);
+        if (user == null)
+        {
+            return null;
+        }
+        
+        user.Name = entity.Name;
+        user.Email = entity.Email;
+        user.Surname = entity.Surname;
+        user.Role = entity.Role;
+        //return dbContext.Users.Update(entity);
+    }
+*/
     public void Delete(User entity)
     {
         throw new NotImplementedException();
