@@ -95,4 +95,19 @@ public class UserController(MusicoDbContext dbContext) : Controller
         
         return Ok();
     }
+    
+    [HttpDelete]
+    [Route("delete/{id}")]
+    public async Task<IActionResult> Update(int id)
+    {
+        var found =  await _userRepository.GetById(id);
+        if (found == null)
+        {
+            return NotFound("User not found");
+        }
+        _userRepository.Delete(found);
+        await _userRepository.SaveAsync();
+        
+        return Ok();
+    }
 }
