@@ -1,11 +1,12 @@
 ﻿using Application.Abstractions;
 using Domain.Models;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace Infrastructure.Repository
 {
     public class ProductRepository : IRepository<Product>
     {
-        public void Add(Product entity)
+        public ValueTask<EntityEntry<Product>> Add(Product entity)
         {
             throw new NotImplementedException();
         }
@@ -15,12 +16,12 @@ namespace Infrastructure.Repository
             throw new NotImplementedException();
         }
 
-        public IEnumerable<Product> GetAll()
+        public Task<List<Product>> GetAllAsync()
         {
             throw new NotImplementedException();
         }
 
-        public Product? GetById(int id)
+        public ValueTask<Product?> GetById(int id)
         {
             throw new NotImplementedException();
         }
