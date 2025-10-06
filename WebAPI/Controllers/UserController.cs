@@ -45,26 +45,18 @@ public class UserController(IUserService userService) : Controller
         return Ok(user);
     }
     
-    /*
     [HttpPatch]
     [Route("update/{id}")]
     public async Task<IActionResult> Update(int id, UserDto model)
     {
-        var found =  await _userRepository.GetById(id);
-        if (found == null)
-        {
-            return NotFound("Create a new user instead");
-        }
-
-        found.Name = model.Name;
-        found.Surname = model.Surname;
-        found.Email = model.Email;
-        found.Role = model.Role;
-        await _userRepository.SaveAsync();
-
+        var updated = await userService.UpdateUserAsync(id, model);
+        if (!updated)
+            return NotFound();
+        
+        await userService.SaveAsync(true);
         return Ok();
     }
-
+    /*
     [HttpDelete]
     [Route("delete/{id}")]
     public async Task<IActionResult> Update(int id)

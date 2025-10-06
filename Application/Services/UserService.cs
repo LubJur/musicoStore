@@ -34,9 +34,17 @@ public class UserService : IUserService
         return user.Entity.Adapt<UserDto>();
     }
 
-    public Task<bool> UpdateUserAsync(int id, UserDto userDto)
+    public async Task<bool> UpdateUserAsync(int id, UserDto userDto)
     {
-        throw new NotImplementedException();
+        var found = await _userRepository.GetById(id);
+        if (found == null)
+            return false;
+        
+        found.Email = userDto.Email;
+        found.Name = userDto.Name;
+        found.Surname = userDto.Surname;
+        found.Role = userDto.Role;
+        return true;
     }
 
     public Task<bool> DeleteAsync(int id)
