@@ -1,16 +1,15 @@
 using Application.Abstractions;
 using Application.DTOs;
 using Domain.Models;
-using Infrastructure.Repository;
 using Mapster;
 
 namespace Application.Services;
 
 public class UserService : IUserService
 {
-    private readonly IUserRepository _userRepository;
+    private readonly IRepository<User> _userRepository;
     
-    public UserService(IUserRepository userRepository)
+    public UserService(IRepository<User> userRepository)
     {
         _userRepository = userRepository;
     }
@@ -39,11 +38,8 @@ public class UserService : IUserService
         var found = await _userRepository.GetById(id);
         if (found == null)
             return false;
-        
-        found.Email = userDto.Email;
-        found.Name = userDto.Name;
-        found.Surname = userDto.Surname;
-        found.Role = userDto.Role;
+
+        userDto.Adapt(found);
         return true;
     }
 

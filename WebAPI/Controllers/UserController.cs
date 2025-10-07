@@ -1,14 +1,10 @@
-using DataAccessLayer.Data;
 using Application.DTOs;
 using Application.Services;
-using Domain.Models;
-using Infrastructure.Repository;
-using Mapster;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace WebAPI.Controllers;
 
+[ApiController]
 [Route("api/[controller]")]
 public class UserController(IUserService userService) : Controller
 {
