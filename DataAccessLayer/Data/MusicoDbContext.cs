@@ -7,6 +7,7 @@ namespace DataAccessLayer.Data
     {
         public DbSet<User> Users { get; set; }
         public DbSet<Category> Categories { get; set; }
+        public DbSet<Manufacturer> Manufacturers { get; set; }
 
         public MusicoDbContext(DbContextOptions options) : base(options)
         {

@@ -16,9 +16,11 @@ namespace DataAccessLayer.Data
         {
             var users = PrepareUserModels();
             var categories = PrepareCategoryModels();
+            var manufacturers = PrepareManufacturerModels();
 
             modelBuilder.Entity<User>().HasData(users);
             modelBuilder.Entity<Category>().HasData(categories);
+            modelBuilder.Entity<Manufacturer>().HasData(manufacturers);
         }
 
         private static List<User> PrepareUserModels()
@@ -50,6 +52,23 @@ namespace DataAccessLayer.Data
                     Id = i,
                     Created = new DateTime(2025, 8, i % 28),
                     Name = CategoryNames[i - 1],
+                });
+            }
+            return result;
+        }
+
+        private static List<Manufacturer> PrepareManufacturerModels()
+        {
+            var faker = new Bogus.Faker();
+            var result = new List<Manufacturer>();
+            for (int i = 1; i <= 10; i++)
+            {
+                result.Add(new Manufacturer
+                {
+                    Id = i,
+                    Created = new DateTime(2025, 9, i % 28),
+                    Name = faker.Company.CompanyName(),
+                    Country = faker.Address.Country()
                 });
             }
             return result;
