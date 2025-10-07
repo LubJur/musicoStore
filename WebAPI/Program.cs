@@ -1,9 +1,12 @@
 using Application.Abstractions;
 using Application.Services;
+using Application.Services.Interfaces;
+using Application.Mappers;
 using DataAccessLayer.Data;
 using Domain.Models;
 using Infrastructure.Repository;
 using Microsoft.EntityFrameworkCore;
+using Mapster;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,17 +29,21 @@ builder.Services.AddDbContext<MusicoDbContext>(options =>
 builder.Services.AddScoped<IRepository<User>, UserRepository>();
 builder.Services.AddScoped<IRepository<Category>, CategoryRepository>();
 builder.Services.AddScoped<IRepository<Manufacturer>, ManufacturerRepository>();
+builder.Services.AddScoped<IRepository<Product>, ProductRepository>();
 
 // Register Services
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IManufacturerService, ManufacturerService>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductMapping).Assembly);
 
 var app = builder.Build();
 

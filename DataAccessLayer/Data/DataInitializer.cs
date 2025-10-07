@@ -7,10 +7,10 @@ namespace DataAccessLayer.Data
     public static class DataInitializer
     {
         private const int SeedInt = 1234;
-        
+
         private static readonly string[] CategoryNames =
         [
-            "Electric Guitars", "Acoustic Guitars", "Bass Guitars", "Drum Kits", 
+            "Electric Guitars", "Acoustic Guitars", "Bass Guitars", "Drum Kits",
             "Digital Pianos", "Synthesizers", "Audio Interfaces", "Microphones", "Headphones",
             "Mixers","Speakers"
         ];
@@ -18,14 +18,16 @@ namespace DataAccessLayer.Data
         public static void Seed(this ModelBuilder modelBuilder)
         {
             Randomizer.Seed = new Random(SeedInt);
-            
+
             var users = PrepareUserModels();
             var categories = PrepareCategoryModels();
             var manufacturers = PrepareManufacturerModels();
+            var products = PrepareProductModels();
 
             modelBuilder.Entity<User>().HasData(users);
             modelBuilder.Entity<Category>().HasData(categories);
             modelBuilder.Entity<Manufacturer>().HasData(manufacturers);
+            modelBuilder.Entity<Product>().HasData(products);
         }
 
         private static List<User> PrepareUserModels()
@@ -65,7 +67,7 @@ namespace DataAccessLayer.Data
         private static List<Manufacturer> PrepareManufacturerModels()
         {
             var faker = new Bogus.Faker();
-            
+
             var result = new List<Manufacturer>();
             for (int i = 1; i <= 10; i++)
             {
@@ -75,6 +77,29 @@ namespace DataAccessLayer.Data
                     Created = new DateTime(2025, 9, i % 28),
                     Name = faker.Company.CompanyName(),
                     Country = faker.Address.Country()
+                });
+            }
+            return result;
+        }
+
+        private static List<Product> PrepareProductModels()
+        {
+            var faker = new Bogus.Faker();
+            var random = new Random(SeedInt);
+            var result = new List<Product>();
+            for (int i = 1; i <= 20; i++)
+            {
+                result.Add(new Product
+                {
+                    Id = i,
+                    Created = new DateTime(2025, 10, i % 28),
+                    Name = faker.Commerce.ProductName(),
+                    Sku = faker.Commerce.Ean13(),
+                    Description = faker.Commerce.ProductDescription(),
+                    PriceCents = random.Next(1, 10),
+                    Stock = random.Next(0, 100),
+                    ManufacturerId = random.Next(1, 10),
+                    CategoryId = random.Next(1, CategoryNames.Length)
                 });
             }
             return result;

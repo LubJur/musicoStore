@@ -1,34 +1,36 @@
-﻿using Application.Abstractions;
-using Domain.Models;
+﻿using Domain.Models;
+using DataAccessLayer.Data;
+using Application.Abstractions;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace Infrastructure.Repository
 {
-    public class ProductRepository : IRepository<Product>
+    public class ProductRepository(MusicoDbContext dbContext) : IRepository<Product>
     {
         public ValueTask<EntityEntry<Product>> Add(Product entity)
         {
-            throw new NotImplementedException();
+            return dbContext.Products.AddAsync(entity);
         }
 
         public void Delete(Product entity)
         {
-            throw new NotImplementedException();
-        }
-
-        public Task<List<Product>> GetAllAsync()
-        {
-            throw new NotImplementedException();
+            dbContext.Products.Remove(entity);
         }
 
         public ValueTask<Product?> GetById(int id)
         {
-            throw new NotImplementedException();
+            return dbContext.Products.FindAsync(id);
+        }
+
+        public Task<List<Product>> GetAllAsync()
+        {
+            return dbContext.Products.ToListAsync();
         }
 
         public Task SaveAsync()
         {
-            throw new NotImplementedException();
+            return dbContext.SaveChangesAsync();
         }
     }
 }
