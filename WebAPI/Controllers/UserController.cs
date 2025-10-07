@@ -36,7 +36,6 @@ public class UserController(IUserService userService) : Controller
             return BadRequest(ModelState);
 
         var user = await userService.CreateUserAsync(model);
-        await userService.SaveAsync(true);
         
         return Ok(user);
     }
@@ -49,7 +48,6 @@ public class UserController(IUserService userService) : Controller
         if (!updated)
             return NotFound();
         
-        await userService.SaveAsync(true);
         return Ok();
     }
     
@@ -60,8 +58,7 @@ public class UserController(IUserService userService) : Controller
         var found = await userService.DeleteAsync(id);
         if (!found)
             return NotFound();
-        
-        await userService.SaveAsync(true);
+
         return Ok();
     }
 }

@@ -6,12 +6,9 @@ namespace DataAccessLayer.Data
     public class MusicoDbContext : DbContext
     {
         public DbSet<User> Users { get; set; }
-        
-        public MusicoDbContext(DbContextOptions options) : base(options)
-        {
-        }
+        public DbSet<Category> Categories { get; set; }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public MusicoDbContext(DbContextOptions options) : base(options)
         {
         }
 

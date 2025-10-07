@@ -22,9 +22,13 @@ builder.Services.AddDbContext<MusicoDbContext>(options =>
 });
 
 
-// Register Services
+// Register Repositories
 builder.Services.AddScoped<IRepository<User>, UserRepository>();
+builder.Services.AddScoped<IRepository<Category>, CategoryRepository>();
+
+// Register Services
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 
 builder.Services.AddControllers();
@@ -34,7 +38,7 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Delete later
+// TODO: Delete later
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<MusicoDbContext>();
