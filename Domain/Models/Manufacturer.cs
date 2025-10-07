@@ -10,5 +10,6 @@ namespace Domain.Models
     {
         public string Name { get; set; }
         public string Country { get; set; }
+        public virtual ICollection<Product> Products { get; } = [];
     }
 }

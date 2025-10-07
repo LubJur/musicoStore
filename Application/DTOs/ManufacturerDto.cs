@@ -2,7 +2,8 @@
 {
     public class ManufacturerDto
     {
-        public string Name { get; set; }
-        public string Country { get; set; }
+        public required string Name { get; set; }
+        public required string Country { get; set; }
+        public IEnumerable<ProductDto>? Products { get; set; }
     }
 }

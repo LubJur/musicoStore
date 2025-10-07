@@ -2,6 +2,7 @@
 {
     public class CategoryDto
     {
-        public string Name { get; set; }
+        public required string Name { get; set; }
+        public IEnumerable<ProductDto>? Products { get; set; }
     }
 }
