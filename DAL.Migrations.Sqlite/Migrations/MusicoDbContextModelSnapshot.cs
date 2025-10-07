@@ -36,73 +36,73 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories", (string)null);
+                    b.ToTable("Categories");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2025, 8, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 16, 16, 31, 319, DateTimeKind.Local).AddTicks(1638),
                             Name = "Electric Guitars"
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2025, 8, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 6, 15, 36, 588, DateTimeKind.Local).AddTicks(5984),
                             Name = "Acoustic Guitars"
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2025, 8, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 14, 17, 44, 603, DateTimeKind.Local).AddTicks(9064),
                             Name = "Bass Guitars"
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2025, 8, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 6, 22, 25, 250, DateTimeKind.Local).AddTicks(9618),
                             Name = "Drum Kits"
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2025, 8, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 23, 16, 0, 283, DateTimeKind.Local).AddTicks(7116),
                             Name = "Digital Pianos"
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2025, 8, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 6, 11, 45, 76, DateTimeKind.Local).AddTicks(8324),
                             Name = "Synthesizers"
                         },
                         new
                         {
                             Id = 7,
-                            Created = new DateTime(2025, 8, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 8, 39, 32, 642, DateTimeKind.Local).AddTicks(5006),
                             Name = "Audio Interfaces"
                         },
                         new
                         {
                             Id = 8,
-                            Created = new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 8, 40, 7, 536, DateTimeKind.Local).AddTicks(2183),
                             Name = "Microphones"
                         },
                         new
                         {
                             Id = 9,
-                            Created = new DateTime(2025, 8, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 19, 56, 29, 894, DateTimeKind.Local).AddTicks(7145),
                             Name = "Headphones"
                         },
                         new
                         {
                             Id = 10,
-                            Created = new DateTime(2025, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 16, 14, 37, 423, DateTimeKind.Local).AddTicks(440),
                             Name = "Mixers"
                         },
                         new
                         {
                             Id = 11,
-                            Created = new DateTime(2025, 8, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 15, 23, 50, 60, DateTimeKind.Local).AddTicks(4550),
                             Name = "Speakers"
                         });
                 });
@@ -126,78 +126,364 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Manufacturers", (string)null);
+                    b.ToTable("Manufacturers");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Country = "Bahrain",
-                            Created = new DateTime(2025, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Anderson - Schaden"
+                            Country = "Anguilla",
+                            Created = new DateTime(2025, 10, 7, 9, 33, 43, 786, DateTimeKind.Local).AddTicks(3691),
+                            Name = "Harris Group"
                         },
                         new
                         {
                             Id = 2,
-                            Country = "Zimbabwe",
-                            Created = new DateTime(2025, 9, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Little LLC"
+                            Country = "Moldova",
+                            Created = new DateTime(2025, 10, 7, 17, 1, 41, 879, DateTimeKind.Local).AddTicks(5284),
+                            Name = "Wunsch LLC"
                         },
                         new
                         {
                             Id = 3,
-                            Country = "French Guiana",
-                            Created = new DateTime(2025, 9, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Johnson LLC"
+                            Country = "Uruguay",
+                            Created = new DateTime(2025, 10, 7, 12, 17, 8, 537, DateTimeKind.Local).AddTicks(2945),
+                            Name = "Schmitt, Abshire and Sanford"
                         },
                         new
                         {
                             Id = 4,
-                            Country = "Saint Barthelemy",
-                            Created = new DateTime(2025, 9, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Schowalter LLC"
+                            Country = "Luxembourg",
+                            Created = new DateTime(2025, 10, 7, 3, 36, 33, 772, DateTimeKind.Local).AddTicks(149),
+                            Name = "Kris Group"
                         },
                         new
                         {
                             Id = 5,
-                            Country = "Fiji",
-                            Created = new DateTime(2025, 9, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Nicolas - Reinger"
+                            Country = "Sweden",
+                            Created = new DateTime(2025, 10, 7, 22, 39, 7, 571, DateTimeKind.Local).AddTicks(1914),
+                            Name = "Leannon Group"
                         },
                         new
                         {
                             Id = 6,
-                            Country = "Maldives",
-                            Created = new DateTime(2025, 9, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Schmitt LLC"
+                            Country = "Bahamas",
+                            Created = new DateTime(2025, 10, 7, 3, 44, 36, 261, DateTimeKind.Local).AddTicks(6830),
+                            Name = "Kuhic Inc"
                         },
                         new
                         {
                             Id = 7,
-                            Country = "Swaziland",
-                            Created = new DateTime(2025, 9, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Simonis - Hartmann"
+                            Country = "Virgin Islands, U.S.",
+                            Created = new DateTime(2025, 10, 7, 2, 38, 14, 766, DateTimeKind.Local).AddTicks(5915),
+                            Name = "Adams - Emard"
                         },
                         new
                         {
                             Id = 8,
-                            Country = "Hong Kong",
-                            Created = new DateTime(2025, 9, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Feil LLC"
+                            Country = "Isle of Man",
+                            Created = new DateTime(2025, 10, 7, 15, 47, 4, 179, DateTimeKind.Local).AddTicks(2951),
+                            Name = "Kiehn - Hartmann"
                         },
                         new
                         {
                             Id = 9,
-                            Country = "French Southern Territories",
-                            Created = new DateTime(2025, 9, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Greenfelder - Cremin"
+                            Country = "Saint Vincent and the Grenadines",
+                            Created = new DateTime(2025, 10, 7, 10, 21, 28, 529, DateTimeKind.Local).AddTicks(8579),
+                            Name = "Huel Group"
                         },
                         new
                         {
                             Id = 10,
-                            Country = "Comoros",
-                            Created = new DateTime(2025, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Schumm Inc"
+                            Country = "Iceland",
+                            Created = new DateTime(2025, 10, 7, 9, 34, 9, 812, DateTimeKind.Local).AddTicks(4001),
+                            Name = "Feil, Rutherford and Schamberger"
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Models.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ManufacturerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("PriceCents")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Sku")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Stock")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("ManufacturerId");
+
+                    b.HasIndex("Sku")
+                        .IsUnique();
+
+                    b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CategoryId = 9,
+                            Created = new DateTime(2025, 10, 7, 7, 25, 29, 465, DateTimeKind.Local).AddTicks(3605),
+                            Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
+                            ManufacturerId = 3,
+                            Name = "Practical Fresh Towels",
+                            PriceCents = 7990L,
+                            Sku = "8801484555473",
+                            Stock = 63
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CategoryId = 3,
+                            Created = new DateTime(2025, 10, 7, 20, 5, 18, 576, DateTimeKind.Local).AddTicks(5483),
+                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
+                            ManufacturerId = 6,
+                            Name = "Practical Frozen Bacon",
+                            PriceCents = 1758L,
+                            Sku = "8602197361012",
+                            Stock = 51
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CategoryId = 10,
+                            Created = new DateTime(2025, 10, 7, 2, 19, 43, 870, DateTimeKind.Local).AddTicks(9191),
+                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
+                            ManufacturerId = 1,
+                            Name = "Generic Steel Chicken",
+                            PriceCents = 9351L,
+                            Sku = "8237941565080",
+                            Stock = 12
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CategoryId = 6,
+                            Created = new DateTime(2025, 10, 7, 15, 36, 50, 367, DateTimeKind.Local).AddTicks(6388),
+                            Description = "The automobile layout consists of a front-engine design, with transaxle-type transmissions mounted at the rear of the engine and four wheel drive",
+                            ManufacturerId = 7,
+                            Name = "Refined Soft Mouse",
+                            PriceCents = 9939L,
+                            Sku = "8336161652898",
+                            Stock = 45
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CategoryId = 2,
+                            Created = new DateTime(2025, 10, 7, 19, 1, 24, 734, DateTimeKind.Local).AddTicks(5069),
+                            Description = "The Football Is Good For Training And Recreational Purposes",
+                            ManufacturerId = 10,
+                            Name = "Sleek Rubber Bacon",
+                            PriceCents = 178L,
+                            Sku = "0603923535729",
+                            Stock = 84
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CategoryId = 4,
+                            Created = new DateTime(2025, 10, 7, 4, 18, 3, 344, DateTimeKind.Local).AddTicks(6819),
+                            Description = "The Apollotech B340 is an affordable wireless mouse with reliable connectivity, 12 months battery life and modern design",
+                            ManufacturerId = 4,
+                            Name = "Licensed Steel Pizza",
+                            PriceCents = 8110L,
+                            Sku = "1229696341320",
+                            Stock = 73
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CategoryId = 5,
+                            Created = new DateTime(2025, 10, 7, 19, 24, 7, 496, DateTimeKind.Local).AddTicks(7098),
+                            Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
+                            ManufacturerId = 8,
+                            Name = "Fantastic Soft Keyboard",
+                            PriceCents = 9394L,
+                            Sku = "1706596633651",
+                            Stock = 40
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CategoryId = 4,
+                            Created = new DateTime(2025, 10, 7, 15, 24, 47, 963, DateTimeKind.Local).AddTicks(2145),
+                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
+                            ManufacturerId = 2,
+                            Name = "Incredible Metal Mouse",
+                            PriceCents = 9692L,
+                            Sku = "9430121686431",
+                            Stock = 56
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CategoryId = 7,
+                            Created = new DateTime(2025, 10, 7, 23, 13, 8, 180, DateTimeKind.Local).AddTicks(772),
+                            Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
+                            ManufacturerId = 8,
+                            Name = "Tasty Steel Chicken",
+                            PriceCents = 1710L,
+                            Sku = "1766483598005",
+                            Stock = 29
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CategoryId = 5,
+                            Created = new DateTime(2025, 10, 7, 13, 19, 37, 730, DateTimeKind.Local).AddTicks(9332),
+                            Description = "The Nagasaki Lander is the trademarked name of several series of Nagasaki sport bikes, that started with the 1984 ABC800J",
+                            ManufacturerId = 7,
+                            Name = "Licensed Granite Chair",
+                            PriceCents = 8637L,
+                            Sku = "4722298603362",
+                            Stock = 66
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CategoryId = 5,
+                            Created = new DateTime(2025, 10, 7, 6, 9, 8, 649, DateTimeKind.Local).AddTicks(166),
+                            Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
+                            ManufacturerId = 5,
+                            Name = "Incredible Soft Computer",
+                            PriceCents = 6768L,
+                            Sku = "9732772475151",
+                            Stock = 100
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CategoryId = 11,
+                            Created = new DateTime(2025, 10, 7, 18, 29, 56, 254, DateTimeKind.Local).AddTicks(9082),
+                            Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
+                            ManufacturerId = 10,
+                            Name = "Unbranded Granite Sausages",
+                            PriceCents = 4701L,
+                            Sku = "8573436027474",
+                            Stock = 97
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CategoryId = 10,
+                            Created = new DateTime(2025, 10, 7, 11, 55, 22, 179, DateTimeKind.Local).AddTicks(6097),
+                            Description = "The automobile layout consists of a front-engine design, with transaxle-type transmissions mounted at the rear of the engine and four wheel drive",
+                            ManufacturerId = 7,
+                            Name = "Rustic Rubber Mouse",
+                            PriceCents = 720L,
+                            Sku = "3710816295435",
+                            Stock = 28
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CategoryId = 4,
+                            Created = new DateTime(2025, 10, 7, 17, 38, 25, 957, DateTimeKind.Local).AddTicks(5760),
+                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
+                            ManufacturerId = 7,
+                            Name = "Sleek Rubber Shirt",
+                            PriceCents = 5796L,
+                            Sku = "5878720457795",
+                            Stock = 77
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CategoryId = 3,
+                            Created = new DateTime(2025, 10, 7, 7, 58, 12, 736, DateTimeKind.Local).AddTicks(7503),
+                            Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
+                            ManufacturerId = 4,
+                            Name = "Rustic Frozen Cheese",
+                            PriceCents = 7613L,
+                            Sku = "2194736302694",
+                            Stock = 85
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CategoryId = 5,
+                            Created = new DateTime(2025, 10, 7, 20, 33, 0, 750, DateTimeKind.Local).AddTicks(2752),
+                            Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
+                            ManufacturerId = 8,
+                            Name = "Tasty Rubber Cheese",
+                            PriceCents = 2690L,
+                            Sku = "4774445955367",
+                            Stock = 70
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CategoryId = 11,
+                            Created = new DateTime(2025, 10, 7, 1, 22, 48, 682, DateTimeKind.Local).AddTicks(3278),
+                            Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
+                            ManufacturerId = 3,
+                            Name = "Licensed Plastic Mouse",
+                            PriceCents = 8485L,
+                            Sku = "4409989205134",
+                            Stock = 40
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CategoryId = 5,
+                            Created = new DateTime(2025, 10, 7, 15, 8, 34, 427, DateTimeKind.Local).AddTicks(3766),
+                            Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
+                            ManufacturerId = 7,
+                            Name = "Unbranded Wooden Gloves",
+                            PriceCents = 9720L,
+                            Sku = "4633141672124",
+                            Stock = 30
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CategoryId = 8,
+                            Created = new DateTime(2025, 10, 7, 11, 3, 47, 217, DateTimeKind.Local).AddTicks(6803),
+                            Description = "The beautiful range of Apple Naturalé that has an exciting mix of natural ingredients. With the Goodness of 100% Natural Ingredients",
+                            ManufacturerId = 8,
+                            Name = "Handcrafted Rubber Cheese",
+                            PriceCents = 9886L,
+                            Sku = "4022643445921",
+                            Stock = 85
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CategoryId = 1,
+                            Created = new DateTime(2025, 10, 7, 5, 59, 49, 302, DateTimeKind.Local).AddTicks(3975),
+                            Description = "The Football Is Good For Training And Recreational Purposes",
+                            ManufacturerId = 1,
+                            Name = "Incredible Soft Soap",
+                            PriceCents = 9758L,
+                            Sku = "3390380658258",
+                            Stock = 57
                         });
                 });
 
@@ -230,13 +516,13 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2025, 10, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Created = new DateTime(2025, 10, 7, 1, 30, 43, 32, DateTimeKind.Local).AddTicks(3517),
                             Email = "Rogelio_Hamill@hotmail.com",
                             Name = "Rogelio",
                             Role = 0,
@@ -245,75 +531,113 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2025, 10, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "June.Bahringer@gmail.com",
-                            Name = "June",
-                            Role = 1,
-                            Surname = "Bahringer"
+                            Created = new DateTime(2025, 10, 7, 4, 16, 17, 116, DateTimeKind.Local).AddTicks(6454),
+                            Email = "Merle.Lakin@yahoo.com",
+                            Name = "Merle",
+                            Role = 0,
+                            Surname = "Lakin"
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2025, 10, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Henrietta_Wintheiser24@gmail.com",
-                            Name = "Henrietta",
-                            Role = 0,
-                            Surname = "Wintheiser"
+                            Created = new DateTime(2025, 10, 7, 9, 11, 48, 850, DateTimeKind.Local).AddTicks(1722),
+                            Email = "Richard.Wuckert@gmail.com",
+                            Name = "Richard",
+                            Role = 1,
+                            Surname = "Wuckert"
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2025, 10, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Amber.Lockman78@hotmail.com",
-                            Name = "Amber",
+                            Created = new DateTime(2025, 10, 7, 9, 40, 30, 269, DateTimeKind.Local).AddTicks(6309),
+                            Email = "Victoria_Satterfield67@gmail.com",
+                            Name = "Victoria",
                             Role = 1,
-                            Surname = "Lockman"
+                            Surname = "Satterfield"
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2025, 10, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Nicolas57@hotmail.com",
-                            Name = "Nicolas",
-                            Role = 0,
-                            Surname = "Marks"
+                            Created = new DateTime(2025, 10, 7, 9, 22, 15, 770, DateTimeKind.Local).AddTicks(467),
+                            Email = "Irene38@yahoo.com",
+                            Name = "Irene",
+                            Role = 1,
+                            Surname = "Kiehn"
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2025, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Bernard49@hotmail.com",
-                            Name = "Bernard",
+                            Created = new DateTime(2025, 10, 7, 9, 25, 16, 313, DateTimeKind.Local).AddTicks(7519),
+                            Email = "Josephine.Schaefer79@yahoo.com",
+                            Name = "Josephine",
                             Role = 1,
-                            Surname = "Turner"
+                            Surname = "Schaefer"
                         },
                         new
                         {
                             Id = 7,
-                            Created = new DateTime(2025, 10, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Cecilia.Hegmann@hotmail.com",
-                            Name = "Cecilia",
+                            Created = new DateTime(2025, 10, 7, 10, 23, 45, 194, DateTimeKind.Local).AddTicks(9627),
+                            Email = "Ora52@yahoo.com",
+                            Name = "Ora",
                             Role = 0,
-                            Surname = "Hegmann"
+                            Surname = "Mante"
                         },
                         new
                         {
                             Id = 8,
-                            Created = new DateTime(2025, 10, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Bernard32@yahoo.com",
-                            Name = "Bernard",
-                            Role = 1,
-                            Surname = "Brakus"
+                            Created = new DateTime(2025, 10, 7, 7, 5, 49, 598, DateTimeKind.Local).AddTicks(8486),
+                            Email = "Willis.Thiel@yahoo.com",
+                            Name = "Willis",
+                            Role = 0,
+                            Surname = "Thiel"
                         },
                         new
                         {
                             Id = 9,
-                            Created = new DateTime(2025, 10, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Sylvia73@hotmail.com",
-                            Name = "Sylvia",
-                            Role = 0,
-                            Surname = "Schumm"
+                            Created = new DateTime(2025, 10, 7, 6, 45, 35, 474, DateTimeKind.Local).AddTicks(6935),
+                            Email = "Gilbert.Roberts58@hotmail.com",
+                            Name = "Gilbert",
+                            Role = 1,
+                            Surname = "Roberts"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Created = new DateTime(2025, 10, 7, 2, 39, 23, 707, DateTimeKind.Local).AddTicks(3686),
+                            Email = "Trevor_Reinger@hotmail.com",
+                            Name = "Trevor",
+                            Role = 1,
+                            Surname = "Reinger"
                         });
+                });
+
+            modelBuilder.Entity("Domain.Models.Product", b =>
+                {
+                    b.HasOne("Domain.Models.Category", "Category")
+                        .WithMany("Products")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Models.Manufacturer", "Manufacturer")
+                        .WithMany("Products")
+                        .HasForeignKey("ManufacturerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("Manufacturer");
+                });
+
+            modelBuilder.Entity("Domain.Models.Category", b =>
+                {
+                    b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Domain.Models.Manufacturer", b =>
+                {
+                    b.Navigation("Products");
                 });
 #pragma warning restore 612, 618
         }
