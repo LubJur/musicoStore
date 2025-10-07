@@ -1,10 +1,13 @@
-﻿using Domain.Models;
+﻿using Bogus;
+using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Data
 {
     public static class DataInitializer
     {
+        private const int SeedInt = 1234;
+        
         private static readonly string[] CategoryNames =
         [
             "Electric Guitars", "Acoustic Guitars", "Bass Guitars", "Drum Kits", 
@@ -14,6 +17,8 @@ namespace DataAccessLayer.Data
 
         public static void Seed(this ModelBuilder modelBuilder)
         {
+            Randomizer.Seed = new Random(SeedInt);
+            
             var users = PrepareUserModels();
             var categories = PrepareCategoryModels();
             var manufacturers = PrepareManufacturerModels();
@@ -60,6 +65,7 @@ namespace DataAccessLayer.Data
         private static List<Manufacturer> PrepareManufacturerModels()
         {
             var faker = new Bogus.Faker();
+            
             var result = new List<Manufacturer>();
             for (int i = 1; i <= 10; i++)
             {
