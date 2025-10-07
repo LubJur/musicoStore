@@ -29,7 +29,10 @@ public class UserService : IUserService
     public async Task<UserDto?> CreateUserAsync(UserDto userDto)
     {
         var newUser = userDto.Adapt<User>();
+
         var user = await _userRepository.Add(newUser);
+        await _userRepository.SaveAsync();
+
         return user.Entity.Adapt<UserDto>();
     }
 
@@ -40,6 +43,8 @@ public class UserService : IUserService
             return false;
 
         userDto.Adapt(found);
+        await _userRepository.SaveAsync();
+
         return true;
     }
 
@@ -50,11 +55,8 @@ public class UserService : IUserService
             return false;
         
         _userRepository.Delete(found);
-        return true;
-    }
-    
-    public async Task SaveAsync(bool save)
-    {
         await _userRepository.SaveAsync();
+
+        return true;
     }
 }
