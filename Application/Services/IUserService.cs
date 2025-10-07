@@ -2,7 +2,7 @@ using Application.DTOs;
 
 namespace Application.Services;
 
-public interface IUserService : IBaseService
+public interface IUserService
 {
     public Task<UserDto?> GetByIdAsync(int id);
 

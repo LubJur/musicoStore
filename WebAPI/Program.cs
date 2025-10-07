@@ -1,5 +1,7 @@
+using Application.Abstractions;
 using Application.Services;
 using DataAccessLayer.Data;
+using Domain.Models;
 using Infrastructure.Repository;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,9 +22,13 @@ builder.Services.AddDbContext<MusicoDbContext>(options =>
 });
 
 
+// Register Repositories
+builder.Services.AddScoped<IRepository<User>, UserRepository>();
+builder.Services.AddScoped<IRepository<Category>, CategoryRepository>();
+
 // Register Services
-builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 
 builder.Services.AddControllers();
@@ -31,6 +37,14 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+// TODO: Delete later
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<MusicoDbContext>();
+    db.Database.EnsureDeleted();
+    db.Database.EnsureCreated();
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

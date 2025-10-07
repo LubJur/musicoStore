@@ -1,16 +1,15 @@
 using Application.Abstractions;
 using Application.DTOs;
 using Domain.Models;
-using Infrastructure.Repository;
 using Mapster;
 
 namespace Application.Services;
 
 public class UserService : IUserService
 {
-    private readonly IUserRepository _userRepository;
+    private readonly IRepository<User> _userRepository;
     
-    public UserService(IUserRepository userRepository)
+    public UserService(IRepository<User> userRepository)
     {
         _userRepository = userRepository;
     }
@@ -30,7 +29,10 @@ public class UserService : IUserService
     public async Task<UserDto?> CreateUserAsync(UserDto userDto)
     {
         var newUser = userDto.Adapt<User>();
+
         var user = await _userRepository.Add(newUser);
+        await _userRepository.SaveAsync();
+
         return user.Entity.Adapt<UserDto>();
     }
 
@@ -39,11 +41,10 @@ public class UserService : IUserService
         var found = await _userRepository.GetById(id);
         if (found == null)
             return false;
-        
-        found.Email = userDto.Email;
-        found.Name = userDto.Name;
-        found.Surname = userDto.Surname;
-        found.Role = userDto.Role;
+
+        userDto.Adapt(found);
+        await _userRepository.SaveAsync();
+
         return true;
     }
 
@@ -54,11 +55,8 @@ public class UserService : IUserService
             return false;
         
         _userRepository.Delete(found);
-        return true;
-    }
-    
-    public async Task SaveAsync(bool save)
-    {
         await _userRepository.SaveAsync();
+
+        return true;
     }
 }
