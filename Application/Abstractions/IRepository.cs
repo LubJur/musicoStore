@@ -9,6 +9,8 @@ namespace Application.Abstractions
         void Delete(TEntity entity);
         ValueTask<TEntity?> GetById(int id);
         Task<List<TEntity>> GetAllAsync();
+
+        // TODO: Extract this to UnitOfWork maybe?
         Task SaveAsync();
     }
 
