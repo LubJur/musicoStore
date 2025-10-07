@@ -21,6 +21,186 @@ namespace DAL.Migrations.Sqlite.Migrations
                 .HasAnnotation("Proxies:CheckEquality", false)
                 .HasAnnotation("Proxies:LazyLoading", true);
 
+            modelBuilder.Entity("Domain.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Created = new DateTime(2025, 8, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Electric Guitars"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Created = new DateTime(2025, 8, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Acoustic Guitars"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Created = new DateTime(2025, 8, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Bass Guitars"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Created = new DateTime(2025, 8, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Drum Kits"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Created = new DateTime(2025, 8, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Digital Pianos"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Created = new DateTime(2025, 8, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Synthesizers"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Created = new DateTime(2025, 8, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Audio Interfaces"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Created = new DateTime(2025, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Microphones"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Created = new DateTime(2025, 8, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Headphones"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Created = new DateTime(2025, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Mixers"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Created = new DateTime(2025, 8, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Speakers"
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Models.Manufacturer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Manufacturers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Country = "Bahrain",
+                            Created = new DateTime(2025, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Anderson - Schaden"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Country = "Zimbabwe",
+                            Created = new DateTime(2025, 9, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Little LLC"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Country = "French Guiana",
+                            Created = new DateTime(2025, 9, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Johnson LLC"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Country = "Saint Barthelemy",
+                            Created = new DateTime(2025, 9, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Schowalter LLC"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Country = "Fiji",
+                            Created = new DateTime(2025, 9, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Nicolas - Reinger"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Country = "Maldives",
+                            Created = new DateTime(2025, 9, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Schmitt LLC"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Country = "Swaziland",
+                            Created = new DateTime(2025, 9, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Simonis - Hartmann"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Country = "Hong Kong",
+                            Created = new DateTime(2025, 9, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Feil LLC"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Country = "French Southern Territories",
+                            Created = new DateTime(2025, 9, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Greenfelder - Cremin"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Country = "Comoros",
+                            Created = new DateTime(2025, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Schumm Inc"
+                        });
+                });
+
             modelBuilder.Entity("Domain.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -50,89 +230,89 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Olivia26@gmail.com",
-                            Name = "Olivia",
+                            Created = new DateTime(2025, 10, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "Rogelio_Hamill@hotmail.com",
+                            Name = "Rogelio",
                             Role = 0,
-                            Surname = "Crooks"
+                            Surname = "Hamill"
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Beth_Waters12@hotmail.com",
-                            Name = "Beth",
+                            Created = new DateTime(2025, 10, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "June.Bahringer@gmail.com",
+                            Name = "June",
                             Role = 1,
-                            Surname = "Waters"
+                            Surname = "Bahringer"
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Claudia95@hotmail.com",
-                            Name = "Claudia",
+                            Created = new DateTime(2025, 10, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "Henrietta_Wintheiser24@gmail.com",
+                            Name = "Henrietta",
                             Role = 0,
-                            Surname = "Dare"
+                            Surname = "Wintheiser"
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Micheal_Mayert@yahoo.com",
-                            Name = "Micheal",
+                            Created = new DateTime(2025, 10, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "Amber.Lockman78@hotmail.com",
+                            Name = "Amber",
                             Role = 1,
-                            Surname = "Mayert"
+                            Surname = "Lockman"
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Estelle_OConner@yahoo.com",
-                            Name = "Estelle",
+                            Created = new DateTime(2025, 10, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "Nicolas57@hotmail.com",
+                            Name = "Nicolas",
                             Role = 0,
-                            Surname = "O'Conner"
+                            Surname = "Marks"
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Megan_Cruickshank91@hotmail.com",
-                            Name = "Megan",
+                            Created = new DateTime(2025, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "Bernard49@hotmail.com",
+                            Name = "Bernard",
                             Role = 1,
-                            Surname = "Cruickshank"
+                            Surname = "Turner"
                         },
                         new
                         {
                             Id = 7,
-                            Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Sarah_Zulauf@gmail.com",
-                            Name = "Sarah",
+                            Created = new DateTime(2025, 10, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "Cecilia.Hegmann@hotmail.com",
+                            Name = "Cecilia",
                             Role = 0,
-                            Surname = "Zulauf"
+                            Surname = "Hegmann"
                         },
                         new
                         {
                             Id = 8,
-                            Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Erika_Harris@gmail.com",
-                            Name = "Erika",
+                            Created = new DateTime(2025, 10, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "Bernard32@yahoo.com",
+                            Name = "Bernard",
                             Role = 1,
-                            Surname = "Harris"
+                            Surname = "Brakus"
                         },
                         new
                         {
                             Id = 9,
-                            Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "Marcella_Walker50@hotmail.com",
-                            Name = "Marcella",
+                            Created = new DateTime(2025, 10, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "Sylvia73@hotmail.com",
+                            Name = "Sylvia",
                             Role = 0,
-                            Surname = "Walker"
+                            Surname = "Schumm"
                         });
                 });
 #pragma warning restore 612, 618
