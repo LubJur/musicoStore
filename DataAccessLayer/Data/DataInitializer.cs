@@ -7,7 +7,7 @@ namespace DataAccessLayer.Data
     public static class DataInitializer
     {
         private const int SeedInt = 1234;
-        private static readonly Faker F = new Faker();
+        private static readonly Faker F = new();
 
         private static readonly string[] CategoryNames =
         [

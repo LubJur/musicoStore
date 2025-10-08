@@ -26,10 +26,10 @@ builder.Services.AddDbContext<MusicoDbContext>(options =>
 
 
 // Register Repositories
-builder.Services.AddScoped<IRepository<User>, UserRepository>();
-builder.Services.AddScoped<IRepository<Category>, CategoryRepository>();
-builder.Services.AddScoped<IRepository<Manufacturer>, ManufacturerRepository>();
-builder.Services.AddScoped<IRepository<Product>, ProductRepository>();
+builder.Services.AddScoped<IRepository<User>, BaseRepository<User>>();
+builder.Services.AddScoped<IRepository<Category>, BaseRepository<Category>>();
+builder.Services.AddScoped<IRepository<Manufacturer>, BaseRepository<Manufacturer>>();
+builder.Services.AddScoped<IRepository<Product>, BaseRepository<Product>>();
 
 // Register Services
 builder.Services.AddScoped<IUserService, UserService>();
