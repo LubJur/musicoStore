@@ -13,7 +13,7 @@ namespace DataAccessLayer.Data
         [
             "Electric Guitars", "Acoustic Guitars", "Bass Guitars", "Drum Kits",
             "Digital Pianos", "Synthesizers", "Audio Interfaces", "Microphones", "Headphones",
-            "Mixers","Speakers"
+            "Mixers", "Speakers"
         ];
 
         public static void Seed(this ModelBuilder modelBuilder)
@@ -21,6 +21,7 @@ namespace DataAccessLayer.Data
             Randomizer.Seed = new Random(SeedInt);
 
             var users = PrepareUserModels(10);
+            var carts = PrepareCartsModels(10);
             var categories = PrepareCategoryModels();
             var manufacturers = PrepareManufacturerModels(10);
             var products = PrepareProductModels(20);
@@ -29,6 +30,7 @@ namespace DataAccessLayer.Data
             modelBuilder.Entity<Category>().HasData(categories);
             modelBuilder.Entity<Manufacturer>().HasData(manufacturers);
             modelBuilder.Entity<Product>().HasData(products);
+            modelBuilder.Entity<Cart>().HasData(carts);
         }
 
         private static List<User> PrepareUserModels(int amount)
@@ -47,7 +49,24 @@ namespace DataAccessLayer.Data
                     Role = F.Random.Enum<UserRole>(),
                 });
             }
+
             return result;
+        }
+
+
+        private static List<Cart> PrepareCartsModels(int amount)
+        {
+            var carts = new List<Cart>();
+            for (int i = 1; i <= amount; i++)
+            {
+                carts.Add(new Cart
+                {
+                    Id = i,
+                    UserId = i
+                });
+            }
+
+            return carts;
         }
 
         private static List<Category> PrepareCategoryModels()
@@ -62,6 +81,7 @@ namespace DataAccessLayer.Data
                     Name = CategoryNames[i - 1],
                 });
             }
+
             return result;
         }
 
@@ -78,6 +98,7 @@ namespace DataAccessLayer.Data
                     Country = F.Address.Country()
                 });
             }
+
             return result;
         }
 
@@ -99,6 +120,7 @@ namespace DataAccessLayer.Data
                     CategoryId = F.Random.Number(1, CategoryNames.Length)
                 });
             }
+
             return result;
         }
     }
