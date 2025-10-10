@@ -6,7 +6,7 @@ namespace WebAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class UserController(IUserService userService) : Controller
+public class UserController(IUserService userService) : ControllerBase
 {
 
     [HttpGet]
@@ -60,5 +60,12 @@ public class UserController(IUserService userService) : Controller
             return NotFound();
 
         return Ok();
+    }
+    
+    [HttpPut]
+    [Route("{userId}/address")]
+    public async Task<IActionResult> UpdateUserAddress(int userId, AddressDto model)
+    {
+        return Ok(model);
     }
 }
