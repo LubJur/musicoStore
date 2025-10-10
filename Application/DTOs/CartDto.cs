@@ -2,7 +2,7 @@
 {
     public class CartDto
     {
-        public IEnumerable<CartItemDto>? Items { get; set; } = [];
+        public IEnumerable<ProductItemDto>? Items { get; set; } = [];
         public decimal TotalPrice { get; set; } = 0;
     }
 }

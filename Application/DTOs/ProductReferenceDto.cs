@@ -1,6 +1,6 @@
 ﻿namespace Application.DTOs
 {
-    public class ProductCartDto
+    public class ProductReferenceDto
     {
         public int Id { get; set; }
         public required string Name { get; set; }

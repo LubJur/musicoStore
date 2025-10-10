@@ -18,7 +18,7 @@ builder.Services.AddDbContext<MusicoDbContext>(options =>
     var path = Path.Combine(Environment.GetFolderPath(folder), "Musico.db");
 
     options
-        .UseSqlite($"Data Source={path}", 
+        .UseSqlite($"Data Source={path}",
             x => x.MigrationsAssembly("DAL.Migrations.Sqlite"))
         .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
         .UseLazyLoadingProxies();
@@ -38,10 +38,15 @@ builder.Services.AddScoped<IManufacturerService, ManufacturerService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c => { c.UseInlineDefinitionsForEnums(); });
 
 TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductMapping).Assembly);
 
