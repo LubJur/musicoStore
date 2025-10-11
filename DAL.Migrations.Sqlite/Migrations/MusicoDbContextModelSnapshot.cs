@@ -84,61 +84,61 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5790),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2360),
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5960),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2530),
                             UserId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5960),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
                             UserId = 3
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5960),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
                             UserId = 4
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5970),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
                             UserId = 5
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5970),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
                             UserId = 6
                         },
                         new
                         {
                             Id = 7,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5970),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
                             UserId = 7
                         },
                         new
                         {
                             Id = 8,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5970),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2550),
                             UserId = 8
                         },
                         new
                         {
                             Id = 9,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5980),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2550),
                             UserId = 9
                         },
                         new
                         {
                             Id = 10,
-                            Created = new DateTime(2025, 10, 11, 1, 43, 35, 265, DateTimeKind.Local).AddTicks(5980),
+                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2550),
                             UserId = 10
                         });
                 });
@@ -164,67 +164,67 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2025, 10, 10, 18, 24, 32, 774, DateTimeKind.Local).AddTicks(9779),
+                            Created = new DateTime(2025, 10, 11, 17, 16, 9, 721, DateTimeKind.Local).AddTicks(6319),
                             Name = "Electric Guitars"
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2025, 10, 10, 8, 23, 38, 44, DateTimeKind.Local).AddTicks(3671),
+                            Created = new DateTime(2025, 10, 11, 7, 15, 14, 991, DateTimeKind.Local).AddTicks(211),
                             Name = "Acoustic Guitars"
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2025, 10, 10, 16, 25, 46, 59, DateTimeKind.Local).AddTicks(6732),
+                            Created = new DateTime(2025, 10, 11, 15, 17, 23, 6, DateTimeKind.Local).AddTicks(3272),
                             Name = "Bass Guitars"
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2025, 10, 10, 8, 30, 26, 706, DateTimeKind.Local).AddTicks(7262),
+                            Created = new DateTime(2025, 10, 11, 7, 22, 3, 653, DateTimeKind.Local).AddTicks(3802),
                             Name = "Drum Kits"
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2025, 10, 11, 1, 24, 1, 739, DateTimeKind.Local).AddTicks(4746),
+                            Created = new DateTime(2025, 10, 12, 0, 15, 38, 686, DateTimeKind.Local).AddTicks(1286),
                             Name = "Digital Pianos"
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2025, 10, 10, 8, 19, 46, 532, DateTimeKind.Local).AddTicks(5690),
+                            Created = new DateTime(2025, 10, 11, 7, 11, 23, 479, DateTimeKind.Local).AddTicks(2230),
                             Name = "Synthesizers"
                         },
                         new
                         {
                             Id = 7,
-                            Created = new DateTime(2025, 10, 10, 10, 47, 34, 98, DateTimeKind.Local).AddTicks(2358),
+                            Created = new DateTime(2025, 10, 11, 9, 39, 11, 44, DateTimeKind.Local).AddTicks(8898),
                             Name = "Audio Interfaces"
                         },
                         new
                         {
                             Id = 8,
-                            Created = new DateTime(2025, 10, 10, 10, 48, 8, 991, DateTimeKind.Local).AddTicks(9512),
+                            Created = new DateTime(2025, 10, 11, 9, 39, 45, 938, DateTimeKind.Local).AddTicks(6052),
                             Name = "Microphones"
                         },
                         new
                         {
                             Id = 9,
-                            Created = new DateTime(2025, 10, 10, 22, 4, 31, 350, DateTimeKind.Local).AddTicks(4461),
+                            Created = new DateTime(2025, 10, 11, 20, 56, 8, 297, DateTimeKind.Local).AddTicks(991),
                             Name = "Headphones"
                         },
                         new
                         {
                             Id = 10,
-                            Created = new DateTime(2025, 10, 10, 18, 22, 38, 878, DateTimeKind.Local).AddTicks(7730),
+                            Created = new DateTime(2025, 10, 11, 17, 14, 15, 825, DateTimeKind.Local).AddTicks(4270),
                             Name = "Mixers"
                         },
                         new
                         {
                             Id = 11,
-                            Created = new DateTime(2025, 10, 10, 17, 31, 51, 516, DateTimeKind.Local).AddTicks(1817),
+                            Created = new DateTime(2025, 10, 11, 16, 23, 28, 462, DateTimeKind.Local).AddTicks(8357),
                             Name = "Speakers"
                         });
                 });
@@ -255,70 +255,70 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 1,
                             Country = "Anguilla",
-                            Created = new DateTime(2025, 10, 10, 11, 41, 45, 241, DateTimeKind.Local).AddTicks(8445),
+                            Created = new DateTime(2025, 10, 11, 10, 33, 22, 188, DateTimeKind.Local).AddTicks(4975),
                             Name = "Harris Group"
                         },
                         new
                         {
                             Id = 2,
                             Country = "Moldova",
-                            Created = new DateTime(2025, 10, 10, 19, 9, 43, 334, DateTimeKind.Local).AddTicks(5105),
+                            Created = new DateTime(2025, 10, 11, 18, 1, 20, 281, DateTimeKind.Local).AddTicks(1555),
                             Name = "Wunsch LLC"
                         },
                         new
                         {
                             Id = 3,
                             Country = "Uruguay",
-                            Created = new DateTime(2025, 10, 10, 14, 25, 9, 992, DateTimeKind.Local).AddTicks(1553),
+                            Created = new DateTime(2025, 10, 11, 13, 16, 46, 938, DateTimeKind.Local).AddTicks(7983),
                             Name = "Schmitt, Abshire and Sanford"
                         },
                         new
                         {
                             Id = 4,
                             Country = "Luxembourg",
-                            Created = new DateTime(2025, 10, 10, 5, 44, 35, 226, DateTimeKind.Local).AddTicks(8282),
+                            Created = new DateTime(2025, 10, 11, 4, 36, 12, 173, DateTimeKind.Local).AddTicks(4692),
                             Name = "Kris Group"
                         },
                         new
                         {
                             Id = 5,
                             Country = "Sweden",
-                            Created = new DateTime(2025, 10, 11, 0, 47, 9, 25, DateTimeKind.Local).AddTicks(9783),
+                            Created = new DateTime(2025, 10, 11, 23, 38, 45, 972, DateTimeKind.Local).AddTicks(6233),
                             Name = "Leannon Group"
                         },
                         new
                         {
                             Id = 6,
                             Country = "Bahamas",
-                            Created = new DateTime(2025, 10, 10, 5, 52, 37, 716, DateTimeKind.Local).AddTicks(4422),
+                            Created = new DateTime(2025, 10, 11, 4, 44, 14, 663, DateTimeKind.Local).AddTicks(822),
                             Name = "Kuhic Inc"
                         },
                         new
                         {
                             Id = 7,
                             Country = "Virgin Islands, U.S.",
-                            Created = new DateTime(2025, 10, 10, 4, 46, 16, 221, DateTimeKind.Local).AddTicks(3253),
+                            Created = new DateTime(2025, 10, 11, 3, 37, 53, 167, DateTimeKind.Local).AddTicks(9633),
                             Name = "Adams - Emard"
                         },
                         new
                         {
                             Id = 8,
                             Country = "Isle of Man",
-                            Created = new DateTime(2025, 10, 10, 17, 55, 5, 633, DateTimeKind.Local).AddTicks(9974),
+                            Created = new DateTime(2025, 10, 11, 16, 46, 42, 580, DateTimeKind.Local).AddTicks(6364),
                             Name = "Kiehn - Hartmann"
                         },
                         new
                         {
                             Id = 9,
                             Country = "Saint Vincent and the Grenadines",
-                            Created = new DateTime(2025, 10, 10, 12, 29, 29, 984, DateTimeKind.Local).AddTicks(5342),
+                            Created = new DateTime(2025, 10, 11, 11, 21, 6, 931, DateTimeKind.Local).AddTicks(1722),
                             Name = "Huel Group"
                         },
                         new
                         {
                             Id = 10,
                             Country = "Iceland",
-                            Created = new DateTime(2025, 10, 10, 11, 42, 11, 267, DateTimeKind.Local).AddTicks(455),
+                            Created = new DateTime(2025, 10, 11, 10, 33, 48, 213, DateTimeKind.Local).AddTicks(6825),
                             Name = "Feil, Rutherford and Schamberger"
                         });
                 });
@@ -393,7 +393,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 1,
                             CategoryId = 9,
-                            Created = new DateTime(2025, 10, 10, 9, 33, 30, 919, DateTimeKind.Local).AddTicks(6366),
+                            Created = new DateTime(2025, 10, 11, 8, 25, 7, 866, DateTimeKind.Local).AddTicks(2456),
                             Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
                             ManufacturerId = 3,
                             Name = "Practical Fresh Towels",
@@ -405,7 +405,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 2,
                             CategoryId = 3,
-                            Created = new DateTime(2025, 10, 10, 22, 13, 20, 27, DateTimeKind.Local).AddTicks(8649),
+                            Created = new DateTime(2025, 10, 11, 21, 4, 56, 974, DateTimeKind.Local).AddTicks(5269),
                             Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
                             ManufacturerId = 6,
                             Name = "Practical Frozen Bacon",
@@ -417,7 +417,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 3,
                             CategoryId = 10,
-                            Created = new DateTime(2025, 10, 10, 4, 27, 45, 322, DateTimeKind.Local).AddTicks(2093),
+                            Created = new DateTime(2025, 10, 11, 3, 19, 22, 268, DateTimeKind.Local).AddTicks(8763),
                             Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
                             ManufacturerId = 1,
                             Name = "Generic Steel Chicken",
@@ -429,7 +429,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 4,
                             CategoryId = 6,
-                            Created = new DateTime(2025, 10, 10, 17, 44, 51, 818, DateTimeKind.Local).AddTicks(9275),
+                            Created = new DateTime(2025, 10, 11, 16, 36, 28, 765, DateTimeKind.Local).AddTicks(5945),
                             Description = "The automobile layout consists of a front-engine design, with transaxle-type transmissions mounted at the rear of the engine and four wheel drive",
                             ManufacturerId = 7,
                             Name = "Refined Soft Mouse",
@@ -441,7 +441,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 5,
                             CategoryId = 2,
-                            Created = new DateTime(2025, 10, 10, 21, 9, 26, 185, DateTimeKind.Local).AddTicks(7944),
+                            Created = new DateTime(2025, 10, 11, 20, 1, 3, 132, DateTimeKind.Local).AddTicks(4614),
                             Description = "The Football Is Good For Training And Recreational Purposes",
                             ManufacturerId = 10,
                             Name = "Sleek Rubber Bacon",
@@ -453,7 +453,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 6,
                             CategoryId = 4,
-                            Created = new DateTime(2025, 10, 10, 6, 26, 4, 795, DateTimeKind.Local).AddTicks(9687),
+                            Created = new DateTime(2025, 10, 11, 5, 17, 41, 742, DateTimeKind.Local).AddTicks(6337),
                             Description = "The Apollotech B340 is an affordable wireless mouse with reliable connectivity, 12 months battery life and modern design",
                             ManufacturerId = 4,
                             Name = "Licensed Steel Pizza",
@@ -465,7 +465,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 7,
                             CategoryId = 5,
-                            Created = new DateTime(2025, 10, 10, 21, 32, 8, 947, DateTimeKind.Local).AddTicks(9949),
+                            Created = new DateTime(2025, 10, 11, 20, 23, 45, 894, DateTimeKind.Local).AddTicks(6609),
                             Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
                             ManufacturerId = 8,
                             Name = "Fantastic Soft Keyboard",
@@ -477,7 +477,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 8,
                             CategoryId = 4,
-                            Created = new DateTime(2025, 10, 10, 17, 32, 49, 414, DateTimeKind.Local).AddTicks(4930),
+                            Created = new DateTime(2025, 10, 11, 16, 24, 26, 361, DateTimeKind.Local).AddTicks(1580),
                             Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
                             ManufacturerId = 2,
                             Name = "Incredible Metal Mouse",
@@ -489,7 +489,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 9,
                             CategoryId = 7,
-                            Created = new DateTime(2025, 10, 11, 1, 21, 9, 631, DateTimeKind.Local).AddTicks(3548),
+                            Created = new DateTime(2025, 10, 12, 0, 12, 46, 578, DateTimeKind.Local).AddTicks(198),
                             Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
                             ManufacturerId = 8,
                             Name = "Tasty Steel Chicken",
@@ -501,7 +501,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 10,
                             CategoryId = 5,
-                            Created = new DateTime(2025, 10, 10, 15, 27, 39, 182, DateTimeKind.Local).AddTicks(2099),
+                            Created = new DateTime(2025, 10, 11, 14, 19, 16, 128, DateTimeKind.Local).AddTicks(8739),
                             Description = "The Nagasaki Lander is the trademarked name of several series of Nagasaki sport bikes, that started with the 1984 ABC800J",
                             ManufacturerId = 7,
                             Name = "Licensed Granite Chair",
@@ -513,7 +513,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 11,
                             CategoryId = 5,
-                            Created = new DateTime(2025, 10, 10, 8, 17, 10, 100, DateTimeKind.Local).AddTicks(2915),
+                            Created = new DateTime(2025, 10, 11, 7, 8, 47, 46, DateTimeKind.Local).AddTicks(9555),
                             Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
                             ManufacturerId = 5,
                             Name = "Incredible Soft Computer",
@@ -525,7 +525,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 12,
                             CategoryId = 11,
-                            Created = new DateTime(2025, 10, 10, 20, 37, 57, 706, DateTimeKind.Local).AddTicks(1824),
+                            Created = new DateTime(2025, 10, 11, 19, 29, 34, 652, DateTimeKind.Local).AddTicks(8454),
                             Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
                             ManufacturerId = 10,
                             Name = "Unbranded Granite Sausages",
@@ -537,7 +537,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 13,
                             CategoryId = 10,
-                            Created = new DateTime(2025, 10, 10, 14, 3, 23, 630, DateTimeKind.Local).AddTicks(8823),
+                            Created = new DateTime(2025, 10, 11, 12, 55, 0, 577, DateTimeKind.Local).AddTicks(5453),
                             Description = "The automobile layout consists of a front-engine design, with transaxle-type transmissions mounted at the rear of the engine and four wheel drive",
                             ManufacturerId = 7,
                             Name = "Rustic Rubber Mouse",
@@ -549,7 +549,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 14,
                             CategoryId = 4,
-                            Created = new DateTime(2025, 10, 10, 19, 46, 27, 408, DateTimeKind.Local).AddTicks(8481),
+                            Created = new DateTime(2025, 10, 11, 18, 38, 4, 355, DateTimeKind.Local).AddTicks(5101),
                             Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
                             ManufacturerId = 7,
                             Name = "Sleek Rubber Shirt",
@@ -561,7 +561,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 15,
                             CategoryId = 3,
-                            Created = new DateTime(2025, 10, 10, 10, 6, 14, 188, DateTimeKind.Local).AddTicks(86),
+                            Created = new DateTime(2025, 10, 11, 8, 57, 51, 134, DateTimeKind.Local).AddTicks(6696),
                             Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
                             ManufacturerId = 4,
                             Name = "Rustic Frozen Cheese",
@@ -573,7 +573,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 16,
                             CategoryId = 5,
-                            Created = new DateTime(2025, 10, 10, 22, 41, 2, 201, DateTimeKind.Local).AddTicks(5312),
+                            Created = new DateTime(2025, 10, 11, 21, 32, 39, 148, DateTimeKind.Local).AddTicks(1962),
                             Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
                             ManufacturerId = 8,
                             Name = "Tasty Rubber Cheese",
@@ -585,7 +585,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 17,
                             CategoryId = 11,
-                            Created = new DateTime(2025, 10, 10, 3, 30, 50, 133, DateTimeKind.Local).AddTicks(5921),
+                            Created = new DateTime(2025, 10, 11, 2, 22, 27, 80, DateTimeKind.Local).AddTicks(2471),
                             Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
                             ManufacturerId = 3,
                             Name = "Licensed Plastic Mouse",
@@ -597,7 +597,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 18,
                             CategoryId = 5,
-                            Created = new DateTime(2025, 10, 10, 17, 16, 35, 878, DateTimeKind.Local).AddTicks(6402),
+                            Created = new DateTime(2025, 10, 11, 16, 8, 12, 825, DateTimeKind.Local).AddTicks(2942),
                             Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
                             ManufacturerId = 7,
                             Name = "Unbranded Wooden Gloves",
@@ -609,7 +609,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 19,
                             CategoryId = 8,
-                            Created = new DateTime(2025, 10, 10, 13, 11, 48, 668, DateTimeKind.Local).AddTicks(9433),
+                            Created = new DateTime(2025, 10, 11, 12, 3, 25, 615, DateTimeKind.Local).AddTicks(5963),
                             Description = "The beautiful range of Apple Naturalé that has an exciting mix of natural ingredients. With the Goodness of 100% Natural Ingredients",
                             ManufacturerId = 8,
                             Name = "Handcrafted Rubber Cheese",
@@ -621,7 +621,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         {
                             Id = 20,
                             CategoryId = 1,
-                            Created = new DateTime(2025, 10, 10, 8, 7, 50, 753, DateTimeKind.Local).AddTicks(6589),
+                            Created = new DateTime(2025, 10, 11, 6, 59, 27, 700, DateTimeKind.Local).AddTicks(3119),
                             Description = "The Football Is Good For Training And Recreational Purposes",
                             ManufacturerId = 1,
                             Name = "Incredible Soft Soap",
@@ -720,7 +720,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2025, 10, 10, 3, 38, 44, 491, DateTimeKind.Local).AddTicks(7858),
+                            Created = new DateTime(2025, 10, 11, 2, 30, 21, 438, DateTimeKind.Local).AddTicks(5408),
                             Email = "Rogelio_Hamill@hotmail.com",
                             Name = "Rogelio",
                             Role = 0,
@@ -729,7 +729,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2025, 10, 10, 6, 24, 18, 574, DateTimeKind.Local).AddTicks(1704),
+                            Created = new DateTime(2025, 10, 11, 5, 15, 55, 520, DateTimeKind.Local).AddTicks(8774),
                             Email = "Merle.Lakin@yahoo.com",
                             Name = "Merle",
                             Role = 0,
@@ -738,7 +738,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2025, 10, 10, 11, 19, 50, 307, DateTimeKind.Local).AddTicks(2320),
+                            Created = new DateTime(2025, 10, 11, 10, 11, 27, 253, DateTimeKind.Local).AddTicks(9340),
                             Email = "Richard.Wuckert@gmail.com",
                             Name = "Richard",
                             Role = 1,
@@ -747,7 +747,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2025, 10, 10, 11, 48, 31, 726, DateTimeKind.Local).AddTicks(5959),
+                            Created = new DateTime(2025, 10, 11, 10, 40, 8, 673, DateTimeKind.Local).AddTicks(2929),
                             Email = "Victoria_Satterfield67@gmail.com",
                             Name = "Victoria",
                             Role = 1,
@@ -756,7 +756,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2025, 10, 10, 11, 30, 17, 226, DateTimeKind.Local).AddTicks(8478),
+                            Created = new DateTime(2025, 10, 11, 10, 21, 54, 173, DateTimeKind.Local).AddTicks(5378),
                             Email = "Irene38@yahoo.com",
                             Name = "Irene",
                             Role = 1,
@@ -765,7 +765,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2025, 10, 10, 11, 33, 17, 770, DateTimeKind.Local).AddTicks(3151),
+                            Created = new DateTime(2025, 10, 11, 10, 24, 54, 716, DateTimeKind.Local).AddTicks(9991),
                             Email = "Josephine.Schaefer79@yahoo.com",
                             Name = "Josephine",
                             Role = 1,
@@ -774,7 +774,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 7,
-                            Created = new DateTime(2025, 10, 10, 12, 31, 46, 651, DateTimeKind.Local).AddTicks(3465),
+                            Created = new DateTime(2025, 10, 11, 11, 23, 23, 598, DateTimeKind.Local).AddTicks(265),
                             Email = "Ora52@yahoo.com",
                             Name = "Ora",
                             Role = 0,
@@ -783,7 +783,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 8,
-                            Created = new DateTime(2025, 10, 10, 9, 13, 51, 55, DateTimeKind.Local).AddTicks(897),
+                            Created = new DateTime(2025, 10, 11, 8, 5, 28, 1, DateTimeKind.Local).AddTicks(7627),
                             Email = "Willis.Thiel@yahoo.com",
                             Name = "Willis",
                             Role = 0,
@@ -792,7 +792,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 9,
-                            Created = new DateTime(2025, 10, 10, 8, 53, 36, 930, DateTimeKind.Local).AddTicks(8425),
+                            Created = new DateTime(2025, 10, 11, 7, 45, 13, 877, DateTimeKind.Local).AddTicks(5045),
                             Email = "Gilbert.Roberts58@hotmail.com",
                             Name = "Gilbert",
                             Role = 1,
@@ -801,7 +801,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 10,
-                            Created = new DateTime(2025, 10, 10, 4, 47, 25, 163, DateTimeKind.Local).AddTicks(4064),
+                            Created = new DateTime(2025, 10, 11, 3, 39, 2, 110, DateTimeKind.Local).AddTicks(634),
                             Email = "Trevor_Reinger@hotmail.com",
                             Name = "Trevor",
                             Role = 1,

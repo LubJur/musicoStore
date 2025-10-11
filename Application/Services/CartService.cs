@@ -1,0 +1,187 @@
+using Application.Abstractions;
+using Application.DTOs;
+using Application.Services.Interfaces;
+using Application.Services.Result;
+using Domain.Enums;
+using Domain.Models;
+using Mapster;
+
+namespace Application.Services;
+
+public class CartService : ICartService
+{
+    private readonly IRepository<User> _userRepository;
+    private readonly IRepository<Cart> _cartRepository;
+    private readonly IRepository<Order> _orderRepository;
+    private readonly IRepository<Product> _productRepository;
+
+    public CartService(
+        IRepository<User> userRepository,
+        IRepository<Order> orderRepository,
+        IRepository<Product> productRepository,
+        IRepository<Cart> cartRepository)
+    {
+        _userRepository = userRepository;
+        _orderRepository = orderRepository;
+        _productRepository = productRepository;
+        _cartRepository = cartRepository;
+    }
+
+    public async Task<CartDto?> GetByUserId(int userId)
+    {
+        var user = await _userRepository.GetById(userId);
+        return user?.Cart?.Adapt<CartDto>();
+    }
+
+    public async Task<ServiceResult<OrderDto>> CreateOrderFromCart(int userId, CreateOrderRequestDto model)
+    {
+        var inputError = ValidateOrderInput<OrderDto>(model);
+        if (inputError != null) return inputError;
+
+        var cart = (await _userRepository.GetById(userId))?.Cart;
+        if (cart == null)
+            return ServiceResult<OrderDto>.Fail(ServiceErrorType.NotFound, "User not found");
+
+        var itemsError = ValidateCartItems<OrderDto>(cart, model);
+        if (itemsError != null) return itemsError;
+
+        var selectedItems = cart.ProductItems.Where(i => model.ItemIds.Contains(i.Id)).ToList();
+        var stockError = ValidateStock<OrderDto>(selectedItems);
+        if (stockError != null) return stockError;
+
+        var order = new Order
+        {
+            UserId = userId,
+            OrderStatus = OrderStatus.Created,
+            Items = selectedItems.Select(i => new ProductItemInOrder
+            {
+                ProductId = i.ProductId,
+                Quantity = i.Quantity
+            }).ToList()
+        };
+
+        foreach (var cartItem in selectedItems)
+        {
+            cart.ProductItems.Remove(cartItem);
+        }
+
+        await _orderRepository.Add(order);
+        await _orderRepository.SaveAsync();
+        await _cartRepository.SaveAsync();
+
+        return ServiceResult<OrderDto>.Ok(order.Adapt<OrderDto>());
+    }
+
+    public async Task<ServiceResult<CartDto>> AddProductToCart(int userId, AddToCartRequestDto model)
+    {
+        var quantityError = ValidateAddToCartInput<CartDto>(model);
+        if (quantityError != null) return quantityError;
+
+        var cart = (await _userRepository.GetById(userId))?.Cart;
+        if (cart == null)
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found.");
+
+        var product = await _productRepository.GetById(model.ProductId);
+        if (product == null)
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "Product not found.");
+
+        var stockError = ValidateAddToCartStock<CartDto>(product, model);
+        if (stockError != null) return stockError;
+
+        var existingItem = cart.ProductItems.FirstOrDefault(i => i.ProductId == model.ProductId);
+
+        if (existingItem != null)
+        {
+            var newQuantity = existingItem.Quantity + model.Quantity;
+            var existingItemError = ValidateExistingCartItem<CartDto>(product, existingItem, model, newQuantity);
+            if (existingItemError != null) return existingItemError;
+
+            existingItem.Quantity = newQuantity;
+        }
+        else
+        {
+            cart.ProductItems.Add(new ProductItemInCart
+            {
+                ProductId = model.ProductId,
+                Quantity = model.Quantity,
+                Cart = cart
+            });
+        }
+
+        await _cartRepository.SaveAsync();
+
+        return ServiceResult<CartDto>.Ok(cart.Adapt<CartDto>());
+    }
+
+
+    #region Validation helpers
+
+    private static ServiceResult<T>? ValidateOrderInput<T>(CreateOrderRequestDto model)
+    {
+        if (!model.ItemIds.Any())
+            return ServiceResult<T>.Fail(ServiceErrorType.BadRequest, "No items selected.");
+
+        return model.ItemIds.Distinct().Count() != model.ItemIds.Count()
+            ? ServiceResult<T>.Fail(ServiceErrorType.BadRequest, "Duplicate item IDs are not allowed.")
+            : null;
+    }
+
+    private static ServiceResult<T>? ValidateCartItems<T>(Cart cart, CreateOrderRequestDto model)
+    {
+        if (cart.ProductItems.Count == 0)
+            return ServiceResult<T>.Fail(ServiceErrorType.BadRequest, "Cart is empty.");
+
+        var cartItemIds = cart.ProductItems.Select(i => i.Id).ToHashSet();
+        var invalidIds = model.ItemIds.Where(id => !cartItemIds.Contains(id)).ToList();
+
+        if (invalidIds.Count != 0)
+            return ServiceResult<T>.Fail(ServiceErrorType.NotFound,
+                $"Some items are not in your cart: {string.Join(", ", invalidIds)}");
+
+        return null;
+    }
+
+    private static ServiceResult<T>? ValidateStock<T>(IEnumerable<ProductItemInCart> items)
+    {
+        var outOfStock = items
+            .Where(i => i.Product == null || i.Product.Stock < i.Quantity)
+            .Select(i =>
+                $"{i.Product?.Name ?? $"Product#{i.ProductId}"} (requested {i.Quantity}, available {i.Product?.Stock ?? 0})")
+            .ToList();
+
+        if (outOfStock.Count != 0)
+            return ServiceResult<T>.Fail(ServiceErrorType.BadRequest,
+                $"Insufficient stock for: {string.Join("; ", outOfStock)}");
+
+        return null;
+    }
+
+
+    private static ServiceResult<T>? ValidateAddToCartInput<T>(AddToCartRequestDto model)
+    {
+        return model.Quantity <= 0 ? ServiceResult<T>.Fail(ServiceErrorType.BadRequest, "Quantity must be greater than zero.") : null;
+    }
+
+    private static ServiceResult<T>? ValidateAddToCartStock<T>(Product product, AddToCartRequestDto model)
+    {
+        if (product.Stock < model.Quantity)
+            return ServiceResult<T>.Fail(ServiceErrorType.BadRequest,
+                $"Not enough stock for product '{product.Name}'. Available: {product.Stock}.");
+
+        return null;
+    }
+
+    private static ServiceResult<T>? ValidateExistingCartItem<T>(
+        Product product,
+        ProductItemInCart existingItem,
+        AddToCartRequestDto model,
+        int newQuantity)
+    {
+        if (newQuantity <= product.Stock) return null;
+        var available = product.Stock - existingItem.Quantity;
+        return ServiceResult<T>.Fail(ServiceErrorType.BadRequest,
+            $"Cannot add {model.Quantity} more of '{product.Name}'. Only {available} left in stock.");
+    }
+
+    #endregion
+}

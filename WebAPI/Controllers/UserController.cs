@@ -28,7 +28,7 @@ public class UserController(IUserService userService) : ControllerBase
         return Ok(users);
     }
     
-    [HttpPut]
+    [HttpPost]
     [Route("create")]
     public async Task<IActionResult> Create(UserDto model)
     {
