@@ -9,7 +9,7 @@ namespace Application.Services;
 public class UserService : IUserService
 {
     private readonly IRepository<User> _userRepository;
-    
+
     public UserService(IRepository<User> userRepository)
     {
         _userRepository = userRepository;
@@ -54,10 +54,31 @@ public class UserService : IUserService
         var found = await _userRepository.GetById(id);
         if (found == null)
             return false;
-        
+
         _userRepository.Delete(found);
         await _userRepository.SaveAsync();
 
         return true;
+    }
+
+    public async Task<bool> UpdateUserAddress(int userId, AddressDto model)
+    {
+        var user = await _userRepository.GetById(userId);
+        if (user == null)
+            return false;
+
+        user.Address ??= new Address
+        {
+            UserId = user.Id
+        };
+        model.Adapt(user.Address);
+        await _userRepository.SaveAsync();
+        return true;
+    }
+
+    public async Task<AddressDto?> GetUserAddress(int userId)
+    {
+        var user = await _userRepository.GetById(userId);
+        return user?.Address?.Adapt<AddressDto>();
     }
 }

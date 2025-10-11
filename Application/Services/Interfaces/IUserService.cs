@@ -13,4 +13,6 @@ public interface IUserService
     public Task<bool> UpdateUserAsync(int id, UserDto userDto);
     
     public Task<bool> DeleteAsync(int id);
+    Task<bool> UpdateUserAddress(int userId, AddressDto model);
+    Task<AddressDto?> GetUserAddress(int userId);
 }

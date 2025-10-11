@@ -62,10 +62,26 @@ public class UserController(IUserService userService) : ControllerBase
         return Ok();
     }
     
+    [HttpGet]
+    [Route("{userId}/address")]
+    public async Task<IActionResult> GetUserAddress(int userId)
+    {
+        var address = await userService.GetUserAddress(userId);
+        if (address == null)
+            return NotFound();
+
+        return Ok(address);
+    }
+    
     [HttpPut]
     [Route("{userId}/address")]
     public async Task<IActionResult> UpdateUserAddress(int userId, AddressDto model)
     {
-        return Ok(model);
+        
+        var updated = await userService.UpdateUserAddress(userId, model);
+        if (!updated)
+            return NotFound();
+        
+        return Ok();
     }
 }
