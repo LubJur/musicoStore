@@ -1,8 +1,12 @@
 ﻿using Application.Abstractions;
 using Application.DTOs;
+using Application.Query;
 using Application.Services.Interfaces;
+using Application.Services.Result;
 using Domain.Models;
+using Infrastructure.Query;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services
 {
@@ -19,6 +23,21 @@ namespace Application.Services
         {
             var model = await _repository.GetById(id);
             return model?.Adapt<ProductDto>();
+        }
+
+        public async Task<ServiceResult<PagedResponse<ProductDto>>> GetFilteredAsync(ProductQueryParameters parameters)
+        {
+            var queryBuilder = new ProductQueryBuilder(_repository.AsQueryable());
+
+            var filteredQuery = queryBuilder.ApplyFilters(parameters);
+            var sortedQuery = ProductQueryBuilder.ApplySorting(filteredQuery, parameters.SortBy, parameters.SortOrder);
+
+            var totalCount = await sortedQuery.CountAsync();
+            var pagedQuery = ProductQueryBuilder.ApplyPagination(sortedQuery, parameters.PageNumber, parameters.PageSize);
+            var items = await pagedQuery.ProjectToType<ProductDto>().ToListAsync();
+
+            return ServiceResult<PagedResponse<ProductDto>>.Ok(
+                new PagedResponse<ProductDto>(items, totalCount, parameters.PageNumber, parameters.PageSize));
         }
 
         public async Task<List<ProductDto>> GetAllAsync()
