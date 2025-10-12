@@ -4,10 +4,7 @@ public enum OrderStatus
 {
     Created,
     Cancelled,
-    Denied,
-    Confirmed,
-    InProgress,
-    Failed,
-    InDelivery,
+    Reserved,
+    InTransit,
     Completed
 }
