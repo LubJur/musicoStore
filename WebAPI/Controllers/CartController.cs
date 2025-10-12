@@ -12,11 +12,8 @@ namespace WebAPI.Controllers
         [Route("{userId}")]
         public async Task<IActionResult> GetById(int userId)
         {
-            var cart = await cartService.GetByUserId(userId);
-            if (cart == null)
-                return NotFound();
-
-            return Ok(cart);
+            var result = await cartService.GetByUserId(userId);
+            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
         }
 
         [HttpPost]

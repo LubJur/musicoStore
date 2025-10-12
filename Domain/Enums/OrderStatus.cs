@@ -3,7 +3,7 @@ namespace Domain.Enums;
 public enum OrderStatus
 {
     Created,
-    Canceled,
+    Cancelled,
     Denied,
     Confirmed,
     InProgress,

@@ -27,10 +27,12 @@ public class CartService : ICartService
         _cartRepository = cartRepository;
     }
 
-    public async Task<CartDto?> GetByUserId(int userId)
+    public async Task<ServiceResult<CartDto>> GetByUserId(int userId)
     {
         var user = await _userRepository.GetById(userId);
-        return user?.Cart?.Adapt<CartDto>();
+        return user?.Cart == null
+            ? ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found")
+            : ServiceResult<CartDto>.Ok(user.Cart.Adapt<CartDto>());
     }
 
     public async Task<ServiceResult<OrderDto>> CreateOrderFromCart(int userId, CreateOrderRequestDto model)
@@ -159,7 +161,9 @@ public class CartService : ICartService
 
     private static ServiceResult<T>? ValidateAddToCartInput<T>(AddToCartRequestDto model)
     {
-        return model.Quantity <= 0 ? ServiceResult<T>.Fail(ServiceErrorType.BadRequest, "Quantity must be greater than zero.") : null;
+        return model.Quantity <= 0
+            ? ServiceResult<T>.Fail(ServiceErrorType.BadRequest, "Quantity must be greater than zero.")
+            : null;
     }
 
     private static ServiceResult<T>? ValidateAddToCartStock<T>(Product product, AddToCartRequestDto model)

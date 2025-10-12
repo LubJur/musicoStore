@@ -34,5 +34,10 @@ namespace Infrastructure.Repository
         {
             return dbContext.SaveChangesAsync();
         }
+
+        public IQueryable<TEntity> AsQueryable()
+        {
+            return _set.AsQueryable();
+        }
     }
 }

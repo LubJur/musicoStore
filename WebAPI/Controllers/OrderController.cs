@@ -1,4 +1,5 @@
 using Application.DTOs;
+using Application.Services.Interfaces;
 using Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,32 +7,30 @@ namespace WebAPI.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class OrderController : ControllerBase
+    public class OrderController(IOrderService orderService) : BaseController
     {
         [HttpGet]
         [Route("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            return Ok(new OrderDto());
+            var result = await orderService.GetById(id);
+            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
         }
 
         [HttpGet]
         [Route("fetchAll")]
         public async Task<IActionResult> Fetch([FromQuery] OrderQueryParameters queryParameters)
         {
-            var response = new PagedResponse<OrderDto>([new OrderDto(), new OrderDto()], 2, 0, 2);
-
-            return Ok(response);
+            var result = await orderService.Fetch(queryParameters);
+            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
         }
 
         [HttpPut]
         [Route("{id}/status")]
         public async Task<IActionResult> ChangeOrderStatus(int id, [FromQuery] OrderStatus orderStatus)
         {
-            return Ok(new OrderDto
-            {
-                OrderStatus = orderStatus
-            });
+            var result = await orderService.ChangeOrderStatus(id, orderStatus);
+            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
         }
     }
 }
