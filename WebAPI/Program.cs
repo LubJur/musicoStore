@@ -2,11 +2,13 @@ using Application.Abstractions;
 using Application.Services;
 using Application.Services.Interfaces;
 using Application.Mappers;
+using Application.Middleware;
 using DataAccessLayer.Data;
 using Domain.Models;
 using Infrastructure.Repository;
 using Microsoft.EntityFrameworkCore;
 using Mapster;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -50,7 +52,36 @@ builder.Services.AddControllers()
     });
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c => { c.UseInlineDefinitionsForEnums(); });
+builder.Services.AddSwaggerGen(c =>
+{
+    c.UseInlineDefinitionsForEnums();
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Your API", Version = "v1" });
+
+    // Configure Swagger to accept a static token
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Description = "Enter the API key as follows: Bearer YourHardcodedToken",
+        Name = "Authorization",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer"
+    });
+
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            []
+        }
+    });
+});
 
 TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductMapping).Assembly);
 TypeAdapterConfig.GlobalSettings.Scan(typeof(CartMapping).Assembly);
@@ -77,6 +108,10 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+app.UseMiddleware<TokenAuthenticationMiddleware>();
+app.UseMiddleware<RequestLoggingMiddleware>();
+app.UseMiddleware<RequestTimingMiddleware>();
 
 app.MapControllers();
 
