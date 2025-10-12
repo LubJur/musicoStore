@@ -3,7 +3,7 @@ using Application.DTOs;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Query;
+namespace Application.Query;
 
 public class OrderQueryBuilder
 {
