@@ -1,9 +1,14 @@
-﻿namespace Domain.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Domain.Models
 {
     public class Product : BaseEntity
     {
+        [MaxLength(255)]
         public string Sku { get; set; }
+        [MaxLength(255)]
         public string Name { get; set; }
+        [MaxLength(1000)]
         public string? Description { get; set; }
         public long PriceCents { get; set; }
         public int Stock { get; set; }
