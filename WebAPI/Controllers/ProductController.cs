@@ -27,6 +27,14 @@ namespace WebAPI.Controllers
             return Ok(entities);
         }
 
+        [HttpGet]
+        [Route("filter")]
+        public async Task<IActionResult> FilteredFetch([FromQuery] ProductQueryParameters parameters)
+        {
+            var entities = await service.GetFilteredAsync(parameters);
+            return entities.Success ? Ok(entities.Data) : NotFound();
+        }
+
         [HttpPut]
         [Route("create")]
         public async Task<IActionResult> Create(ProductDto dto)

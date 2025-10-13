@@ -1,4 +1,5 @@
 ﻿using Application.DTOs;
+using Application.Services.Result;
 
 namespace Application.Services.Interfaces
 {
@@ -7,6 +8,8 @@ namespace Application.Services.Interfaces
         public Task<ProductDto?> GetByIdAsync(int id);
 
         public Task<List<ProductDto>> GetAllAsync();
+
+        public Task<ServiceResult<PagedResponse<ProductDto>>> GetFilteredAsync(ProductQueryParameters parameters);
 
         public Task<ProductDto?> CreateAsync(ProductDto dDto);
 

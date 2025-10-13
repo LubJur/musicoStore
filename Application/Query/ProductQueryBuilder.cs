@@ -1,0 +1,80 @@
+using Application.DTOs;
+using Domain.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
+
+
+namespace Application.Query;
+
+public class ProductQueryBuilder
+{
+    private readonly IQueryable<Product> _query;
+
+    public ProductQueryBuilder(IQueryable<Product> source)
+    {
+        _query = source;
+    }
+
+    public IQueryable<Product> ApplyFilters(ProductQueryParameters parameters)
+    {
+        IQueryable<Product> query = _query
+            .Include(x => x.Manufacturer)
+            .Include(x => x.Category);
+
+        if (parameters.Sku != null)
+            query = query.Where(p =>p.Sku.Contains(parameters.Sku));
+
+        if (parameters.Name != null)
+            query = query.Where(p => p.Name.Contains(parameters.Name));
+
+        if (parameters.Description != null)
+            query = query.Where(p => p.Description != null && p.Description.Contains(parameters.Description));
+
+        if (parameters.PriceCentsMin.HasValue)
+            query = query.Where(p => p.PriceCents >= parameters.PriceCentsMin);
+
+        if (parameters.PriceCentsMax.HasValue)
+            query = query.Where(p => p.PriceCents <= parameters.PriceCentsMax);
+
+        if (parameters.StockMin.HasValue)
+            query = query.Where(p => p.Stock >= parameters.StockMin);
+
+        if (parameters.StockMax.HasValue)
+            query = query.Where(p => p.Stock <= parameters.StockMin);
+        
+        if (parameters.Manufacturers.Length > 0)
+            query = query.Where(p => p.Manufacturer != null 
+                                     && parameters.Manufacturers.Contains(p.Manufacturer.Name));
+
+        if (parameters.Categories.Length > 0)
+            query = query.Where(p => p.Category != null 
+                                     && parameters.Categories.Contains(p.Category.Name));
+        return query;
+    }
+    
+    public static IQueryable<Product> ApplySorting(IQueryable<Product> query, string? sortBy, SortDirection direction)
+    {
+        if (string.IsNullOrWhiteSpace(sortBy))
+            sortBy = "Created";
+
+        var parameter = Expression.Parameter(typeof(Product), "p");
+
+        var propertyAccess = sortBy.Contains('.')
+            ? sortBy.Split('.').Aggregate((Expression)parameter, Expression.PropertyOrField)
+            : Expression.PropertyOrField(parameter, sortBy);
+
+        var orderByExp = Expression.Lambda(propertyAccess, parameter);
+        var methodName = direction == SortDirection.Asc ? "OrderBy" : "OrderByDescending";
+
+        var resultExp = Expression.Call(typeof(Queryable), methodName,
+            [typeof(Product), propertyAccess.Type],
+            query.Expression, Expression.Quote(orderByExp));
+
+        return query.Provider.CreateQuery<Product>(resultExp);
+    }
+    
+    public static IQueryable<Product> ApplyPagination(IQueryable<Product> query, int pageNumber, int pageSize)
+    {
+        return query.Skip((pageNumber - 1) * pageSize).Take(pageSize);
+    }
+}
