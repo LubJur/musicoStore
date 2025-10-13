@@ -15,7 +15,7 @@ public class ProductQueryParameters : PaginationParameters
     
     public int? StockMin { get; set; }
     public int? StockMax { get; set; }
-    
-    public string[]? Manufacturers { get; set; }
-    public string[]? Categories { get; set; }
+
+    public string[] Manufacturers { get; set; } = [];
+    public string[] Categories { get; set; } = [];
 }

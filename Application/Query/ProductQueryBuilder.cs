@@ -42,11 +42,13 @@ public class ProductQueryBuilder
         if (parameters.StockMax.HasValue)
             query = query.Where(p => p.Stock <= parameters.StockMin);
         
-        if (parameters.Manufacturers != null && parameters.Manufacturers.Length > 0)
-            query = query.Where(p => p.Manufacturer != null && parameters.Manufacturers.Contains(p.Manufacturer.Name));
+        if (parameters.Manufacturers.Length > 0)
+            query = query.Where(p => p.Manufacturer != null 
+                                     && parameters.Manufacturers.Contains(p.Manufacturer.Name));
 
-        if (parameters.Categories != null && parameters.Categories.Length > 0)
-            query = query.Where(p => p.Category != null && parameters.Categories.Contains(p.Category.Name));
+        if (parameters.Categories.Length > 0)
+            query = query.Where(p => p.Category != null 
+                                     && parameters.Categories.Contains(p.Category.Name));
         return query;
     }
     
