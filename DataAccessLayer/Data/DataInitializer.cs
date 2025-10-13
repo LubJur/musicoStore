@@ -1,4 +1,5 @@
 ﻿using Bogus;
+using Domain.Enums;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -62,7 +63,8 @@ namespace DataAccessLayer.Data
                 carts.Add(new Cart
                 {
                     Id = i,
-                    UserId = i
+                    UserId = i,
+                    Created = F.Date.Recent()
                 });
             }
 
