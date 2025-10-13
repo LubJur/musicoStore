@@ -1,4 +1,4 @@
-﻿using Application.DTOs;
+﻿using Application.DTOs.Category;
 using Application.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -29,7 +29,7 @@ namespace WebAPI.Controllers
 
         [HttpPut]
         [Route("create")]
-        public async Task<IActionResult> Create(CategoryDto dto)
+        public async Task<IActionResult> Create(CategoryBaseDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
@@ -41,7 +41,7 @@ namespace WebAPI.Controllers
 
         [HttpPatch]
         [Route("update/{id}")]
-        public async Task<IActionResult> Update(int id, CategoryDto dto)
+        public async Task<IActionResult> Update(int id, CategoryBaseDto dto)
         {
             var updated = await service.UpdateAsync(id, dto);
             if (!updated)
