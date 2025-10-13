@@ -41,7 +41,7 @@ public class ProductQueryBuilder
             query = query.Where(p => p.Stock >= parameters.StockMin);
 
         if (parameters.StockMax.HasValue)
-            query = query.Where(p => p.Stock <= parameters.StockMin);
+            query = query.Where(p => p.Stock <= parameters.StockMax);
         
         if (parameters.Manufacturers.Length > 0)
             query = query.Where(p => p.Manufacturer != null 
