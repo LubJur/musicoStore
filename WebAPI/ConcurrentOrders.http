@@ -1,0 +1,110 @@
+@baseUrl = http://localhost:5069/api
+@token = Bearer YourHardcodedToken
+@user1Id = 1
+@user2Id = 2
+
+### Get available products (pick first one)
+# This request fetches products and stores the first product's ID and stock count.
+
+GET {{baseUrl}}/Product/fetchAll
+Accept: application/json
+Authorization: {{token}}
+
+> {%
+  const first = response.body[0];
+  client.global.set("productId", first.id);
+  client.global.set("availableStock", first.stock);
+  console.log(`Selected product: ${first.name} (id=${first.id}, stock=${first.stock})`);
+%}
+
+
+### User 1 adds product to cart
+
+POST {{baseUrl}}/Cart/{{user1Id}}/cart/add
+Accept: application/json
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "productId": {{productId}},
+  "quantity": {{availableStock}}
+}
+
+> {%
+  const cart = response.body;
+  const itemId = cart.items?.[0]?.id;
+  client.global.set("user1ItemId", itemId);
+  console.log(`User1 cart item id: ${itemId}`);
+%}
+
+
+### User 1 orders their cart
+
+POST {{baseUrl}}/Cart/{{user1Id}}/order
+Accept: application/json
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "itemIds": [ {{user1ItemId}} ]
+}
+
+> {%
+  const order = response.body;
+  const orderId = order.id;
+  client.global.set("user1OrderId", orderId);
+  console.log(`User1 order id: ${orderId}`);
+%}
+
+
+### User 2 adds the same product to cart
+
+POST {{baseUrl}}/Cart/{{user2Id}}/cart/add
+Accept: application/json
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "productId": {{productId}},
+  "quantity": {{availableStock}}
+}
+
+> {%
+  const cart = response.body;
+  const itemId = cart.items?.[0]?.id;
+  client.global.set("user2ItemId", itemId);
+  console.log(`User2 cart item id: ${itemId}`);
+%}
+
+
+### User 2 orders their cart
+
+POST {{baseUrl}}/Cart/{{user2Id}}/order
+Accept: application/json
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "itemIds": [ {{user2ItemId}} ]
+}
+
+> {%
+  const order = response.body;
+  const orderId = order.id;
+  client.global.set("user2OrderId", orderId);
+  console.log(`User2 order id: ${orderId}`);
+%}
+
+
+### User 1 completes their order (stock reduced)
+
+PUT {{baseUrl}}/Order/{{user1OrderId}}/status?orderStatus=Completed
+Accept: application/json
+Authorization: {{token}}
+
+
+### User 2 tries to complete their order (should fail due to insufficient stock)
+
+PUT {{baseUrl}}/Order/{{user2OrderId}}/status?orderStatus=Completed
+Accept: application/json
+Authorization: {{token}}

@@ -64,6 +64,17 @@ public class OrderService : IOrderService
 
         if (orderStatus == OrderStatus.Completed)
         {
+            var insufficientStock = order.Items
+                .Where(i => i.Product != null && i.Product.Stock < i.Quantity)
+                .Select(i => $"{i.Product!.Name} (available: {i.Product.Stock}, required: {i.Quantity})")
+                .ToList();
+
+            if (insufficientStock.Count > 0)
+            {
+                return ServiceResult<OrderDto>.Fail(ServiceErrorType.Conflict,
+                    $"Cannot complete order — insufficient stock for: {string.Join("; ", insufficientStock)}");
+            }
+
             foreach (var item in order.Items)
             {
                 if (item.Product != null)

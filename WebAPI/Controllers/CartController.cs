@@ -30,5 +30,20 @@ namespace WebAPI.Controllers
             var result = await cartService.AddProductToCart(userId, model);
             return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
         }
+
+        [HttpPut("{userId}/cart/{itemId}/quantity")]
+        public async Task<IActionResult> ChangeProductQuantityInCart(int userId, int itemId,
+            [FromQuery] int newQuantity)
+        {
+            var result = await cartService.ChangeProductQuantityInCart(userId, itemId, newQuantity);
+            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
+        }
+
+        [HttpDelete("{userId}/cart/{itemId}/remove")]
+        public async Task<IActionResult> RemoveProductFromCart(int userId, int itemId)
+        {
+            var result = await cartService.RemoveProductFromCart(userId, itemId);
+            return !result.Success ? FromServiceErrorResult(result) : NoContent();
+        }
     }
 }

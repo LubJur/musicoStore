@@ -115,6 +115,49 @@ public class CartService : ICartService
         return ServiceResult<CartDto>.Ok(cart.Adapt<CartDto>());
     }
 
+    public async Task<ServiceResult<CartDto>> ChangeProductQuantityInCart(int userId, int itemId, int newQuantity)
+    {
+        var quantityError = ValidateChangeQuantityInput<CartDto>(newQuantity);
+        if (quantityError != null) return quantityError;
+
+        var cart = (await _userRepository.GetById(userId))?.Cart;
+        if (cart == null)
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found.");
+
+        var item = cart.ProductItems.FirstOrDefault(i => i.Id == itemId);
+        var itemError = ValidateCartItemExists<CartDto>(item);
+        if (itemError != null) return itemError;
+
+        var product = await _productRepository.GetById(item!.ProductId);
+        if (product == null)
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "Product not found.");
+
+        if (newQuantity > product.Stock)
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.BadRequest,
+                $"Not enough stock for product '{product.Name}'. Available: {product.Stock}.");
+
+        item.Quantity = newQuantity;
+        await _cartRepository.SaveAsync();
+
+        return ServiceResult<CartDto>.Ok(cart.Adapt<CartDto>());
+    }
+
+    public async Task<ServiceResult<object>> RemoveProductFromCart(int userId, int itemId)
+    {
+        var cart = (await _userRepository.GetById(userId))?.Cart;
+        if (cart == null)
+            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found.");
+        var item = cart.ProductItems.FirstOrDefault(i => i.Id == itemId);
+
+        var itemError = ValidateCartItemExists<object>(item);
+        if (itemError != null) return itemError;
+
+        cart.ProductItems.Remove(item!);
+        await _cartRepository.SaveAsync();
+
+        return ServiceResult<object>.Ok(new { });
+    }
+
 
     #region Validation helpers
 
@@ -175,6 +218,13 @@ public class CartService : ICartService
         return null;
     }
 
+    private static ServiceResult<T>? ValidateChangeQuantityInput<T>(int newQuantity)
+    {
+        return newQuantity <= 0
+            ? ServiceResult<T>.Fail(ServiceErrorType.BadRequest, "Quantity must be greater than zero.")
+            : null;
+    }
+
     private static ServiceResult<T>? ValidateExistingCartItem<T>(
         Product product,
         ProductItemInCart existingItem,
@@ -185,6 +235,13 @@ public class CartService : ICartService
         var available = product.Stock - existingItem.Quantity;
         return ServiceResult<T>.Fail(ServiceErrorType.BadRequest,
             $"Cannot add {model.Quantity} more of '{product.Name}'. Only {available} left in stock.");
+    }
+
+    private static ServiceResult<T>? ValidateCartItemExists<T>(ProductItemInCart? item)
+    {
+        return item == null
+            ? ServiceResult<T>.Fail(ServiceErrorType.NotFound, "Cart item not found.")
+            : null;
     }
 
     #endregion
