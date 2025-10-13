@@ -1,5 +1,6 @@
 using Application.Abstractions;
-using Application.DTOs;
+using Application.DTOs.Order;
+using Application.DTOs.Pagination;
 using Application.Query;
 using Application.Services.Interfaces;
 using Application.Services.Result;

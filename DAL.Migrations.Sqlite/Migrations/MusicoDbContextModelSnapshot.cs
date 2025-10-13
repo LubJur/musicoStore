@@ -84,61 +84,61 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2360),
+                            Created = new DateTime(2025, 10, 9, 16, 40, 57, 509, DateTimeKind.Utc).AddTicks(2759),
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2530),
+                            Created = new DateTime(2025, 10, 9, 6, 40, 2, 778, DateTimeKind.Utc).AddTicks(6501),
                             UserId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
+                            Created = new DateTime(2025, 10, 9, 14, 42, 10, 793, DateTimeKind.Utc).AddTicks(9552),
                             UserId = 3
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
+                            Created = new DateTime(2025, 10, 9, 6, 46, 51, 441, DateTimeKind.Utc).AddTicks(82),
                             UserId = 4
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
+                            Created = new DateTime(2025, 10, 9, 23, 40, 26, 473, DateTimeKind.Utc).AddTicks(7556),
                             UserId = 5
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
+                            Created = new DateTime(2025, 10, 9, 6, 36, 11, 266, DateTimeKind.Utc).AddTicks(8500),
                             UserId = 6
                         },
                         new
                         {
                             Id = 7,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2540),
+                            Created = new DateTime(2025, 10, 9, 9, 3, 58, 832, DateTimeKind.Utc).AddTicks(5158),
                             UserId = 7
                         },
                         new
                         {
                             Id = 8,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2550),
+                            Created = new DateTime(2025, 10, 9, 9, 4, 33, 726, DateTimeKind.Utc).AddTicks(2312),
                             UserId = 8
                         },
                         new
                         {
                             Id = 9,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2550),
+                            Created = new DateTime(2025, 10, 9, 20, 20, 56, 84, DateTimeKind.Utc).AddTicks(7251),
                             UserId = 9
                         },
                         new
                         {
                             Id = 10,
-                            Created = new DateTime(2025, 10, 12, 0, 35, 12, 212, DateTimeKind.Local).AddTicks(2550),
+                            Created = new DateTime(2025, 10, 9, 16, 39, 3, 613, DateTimeKind.Utc).AddTicks(520),
                             UserId = 10
                         });
                 });
@@ -164,67 +164,67 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2025, 10, 11, 17, 16, 9, 721, DateTimeKind.Local).AddTicks(6319),
+                            Created = new DateTime(2025, 10, 9, 15, 48, 16, 250, DateTimeKind.Utc).AddTicks(4607),
                             Name = "Electric Guitars"
                         },
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2025, 10, 11, 7, 15, 14, 991, DateTimeKind.Local).AddTicks(211),
+                            Created = new DateTime(2025, 10, 9, 9, 58, 9, 976, DateTimeKind.Utc).AddTicks(175),
                             Name = "Acoustic Guitars"
                         },
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2025, 10, 11, 15, 17, 23, 6, DateTimeKind.Local).AddTicks(3272),
+                            Created = new DateTime(2025, 10, 9, 22, 31, 35, 725, DateTimeKind.Utc).AddTicks(2880),
                             Name = "Bass Guitars"
                         },
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2025, 10, 11, 7, 22, 3, 653, DateTimeKind.Local).AddTicks(3802),
+                            Created = new DateTime(2025, 10, 9, 16, 4, 29, 904, DateTimeKind.Utc).AddTicks(1219),
                             Name = "Drum Kits"
                         },
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2025, 10, 12, 0, 15, 38, 686, DateTimeKind.Local).AddTicks(1286),
+                            Created = new DateTime(2025, 10, 9, 4, 37, 54, 941, DateTimeKind.Utc).AddTicks(1452),
                             Name = "Digital Pianos"
                         },
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2025, 10, 11, 7, 11, 23, 479, DateTimeKind.Local).AddTicks(2230),
+                            Created = new DateTime(2025, 10, 9, 23, 19, 4, 821, DateTimeKind.Utc).AddTicks(3625),
                             Name = "Synthesizers"
                         },
                         new
                         {
                             Id = 7,
-                            Created = new DateTime(2025, 10, 11, 9, 39, 11, 44, DateTimeKind.Local).AddTicks(8898),
+                            Created = new DateTime(2025, 10, 9, 17, 26, 8, 68, DateTimeKind.Utc).AddTicks(4635),
                             Name = "Audio Interfaces"
                         },
                         new
                         {
                             Id = 8,
-                            Created = new DateTime(2025, 10, 11, 9, 39, 45, 938, DateTimeKind.Local).AddTicks(6052),
+                            Created = new DateTime(2025, 10, 9, 23, 50, 36, 416, DateTimeKind.Utc).AddTicks(9774),
                             Name = "Microphones"
                         },
                         new
                         {
                             Id = 9,
-                            Created = new DateTime(2025, 10, 11, 20, 56, 8, 297, DateTimeKind.Local).AddTicks(991),
+                            Created = new DateTime(2025, 10, 9, 0, 26, 5, 857, DateTimeKind.Utc).AddTicks(7315),
                             Name = "Headphones"
                         },
                         new
                         {
                             Id = 10,
-                            Created = new DateTime(2025, 10, 11, 17, 14, 15, 825, DateTimeKind.Local).AddTicks(4270),
+                            Created = new DateTime(2025, 10, 9, 8, 18, 0, 687, DateTimeKind.Utc).AddTicks(6277),
                             Name = "Mixers"
                         },
                         new
                         {
                             Id = 11,
-                            Created = new DateTime(2025, 10, 11, 16, 23, 28, 462, DateTimeKind.Local).AddTicks(8357),
+                            Created = new DateTime(2025, 10, 9, 10, 5, 35, 675, DateTimeKind.Utc).AddTicks(8332),
                             Name = "Speakers"
                         });
                 });
@@ -254,72 +254,72 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 1,
-                            Country = "Anguilla",
-                            Created = new DateTime(2025, 10, 11, 10, 33, 22, 188, DateTimeKind.Local).AddTicks(4975),
-                            Name = "Harris Group"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Country = "Moldova",
-                            Created = new DateTime(2025, 10, 11, 18, 1, 20, 281, DateTimeKind.Local).AddTicks(1555),
-                            Name = "Wunsch LLC"
-                        },
-                        new
-                        {
-                            Id = 3,
                             Country = "Uruguay",
-                            Created = new DateTime(2025, 10, 11, 13, 16, 46, 938, DateTimeKind.Local).AddTicks(7983),
+                            Created = new DateTime(2025, 10, 9, 12, 41, 34, 726, DateTimeKind.Utc).AddTicks(593),
                             Name = "Schmitt, Abshire and Sanford"
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 2,
                             Country = "Luxembourg",
-                            Created = new DateTime(2025, 10, 11, 4, 36, 12, 173, DateTimeKind.Local).AddTicks(4692),
+                            Created = new DateTime(2025, 10, 9, 4, 0, 59, 960, DateTimeKind.Utc).AddTicks(7222),
                             Name = "Kris Group"
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 3,
                             Country = "Sweden",
-                            Created = new DateTime(2025, 10, 11, 23, 38, 45, 972, DateTimeKind.Local).AddTicks(6233),
+                            Created = new DateTime(2025, 10, 9, 23, 3, 33, 759, DateTimeKind.Utc).AddTicks(8663),
                             Name = "Leannon Group"
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 4,
                             Country = "Bahamas",
-                            Created = new DateTime(2025, 10, 11, 4, 44, 14, 663, DateTimeKind.Local).AddTicks(822),
+                            Created = new DateTime(2025, 10, 9, 4, 9, 2, 450, DateTimeKind.Utc).AddTicks(3202),
                             Name = "Kuhic Inc"
                         },
                         new
                         {
-                            Id = 7,
+                            Id = 5,
                             Country = "Virgin Islands, U.S.",
-                            Created = new DateTime(2025, 10, 11, 3, 37, 53, 167, DateTimeKind.Local).AddTicks(9633),
+                            Created = new DateTime(2025, 10, 9, 3, 2, 40, 955, DateTimeKind.Utc).AddTicks(1973),
                             Name = "Adams - Emard"
                         },
                         new
                         {
-                            Id = 8,
+                            Id = 6,
                             Country = "Isle of Man",
-                            Created = new DateTime(2025, 10, 11, 16, 46, 42, 580, DateTimeKind.Local).AddTicks(6364),
+                            Created = new DateTime(2025, 10, 9, 16, 11, 30, 367, DateTimeKind.Utc).AddTicks(8644),
                             Name = "Kiehn - Hartmann"
                         },
                         new
                         {
-                            Id = 9,
+                            Id = 7,
                             Country = "Saint Vincent and the Grenadines",
-                            Created = new DateTime(2025, 10, 11, 11, 21, 6, 931, DateTimeKind.Local).AddTicks(1722),
+                            Created = new DateTime(2025, 10, 9, 10, 45, 54, 718, DateTimeKind.Utc).AddTicks(3962),
                             Name = "Huel Group"
                         },
                         new
                         {
-                            Id = 10,
+                            Id = 8,
                             Country = "Iceland",
-                            Created = new DateTime(2025, 10, 11, 10, 33, 48, 213, DateTimeKind.Local).AddTicks(6825),
+                            Created = new DateTime(2025, 10, 9, 9, 58, 36, 0, DateTimeKind.Utc).AddTicks(9015),
                             Name = "Feil, Rutherford and Schamberger"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Country = "Sierra Leone",
+                            Created = new DateTime(2025, 10, 9, 7, 49, 55, 653, DateTimeKind.Utc).AddTicks(3146),
+                            Name = "Shanahan - Little"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Country = "Somalia",
+                            Created = new DateTime(2025, 10, 9, 4, 30, 31, 851, DateTimeKind.Utc).AddTicks(2530),
+                            Name = "Dach and Sons"
                         });
                 });
 
@@ -392,242 +392,242 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 1,
-                            CategoryId = 9,
-                            Created = new DateTime(2025, 10, 11, 8, 25, 7, 866, DateTimeKind.Local).AddTicks(2456),
-                            Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
-                            ManufacturerId = 3,
-                            Name = "Practical Fresh Towels",
-                            PriceCents = 7990L,
-                            Sku = "8801484555473",
-                            Stock = 63
+                            CategoryId = 11,
+                            Created = new DateTime(2025, 10, 9, 12, 6, 1, 194, DateTimeKind.Utc).AddTicks(1183),
+                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
+                            ManufacturerId = 2,
+                            Name = "Sleek Granite Soap",
+                            PriceCents = 78L,
+                            Sku = "4777627149882",
+                            Stock = 27
                         },
                         new
                         {
                             Id = 2,
-                            CategoryId = 3,
-                            Created = new DateTime(2025, 10, 11, 21, 4, 56, 974, DateTimeKind.Local).AddTicks(5269),
-                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
-                            ManufacturerId = 6,
-                            Name = "Practical Frozen Bacon",
-                            PriceCents = 1758L,
-                            Sku = "8602197361012",
-                            Stock = 51
+                            CategoryId = 5,
+                            Created = new DateTime(2025, 10, 9, 6, 52, 53, 209, DateTimeKind.Utc).AddTicks(9172),
+                            Description = "New ABC 13 9370, 13.3, 5th Gen CoreA5-8250U, 8GB RAM, 256GB SSD, power UHD Graphics, OS 10 Home, OS Office A & J 2016",
+                            ManufacturerId = 10,
+                            Name = "Incredible Metal Mouse",
+                            PriceCents = 3434L,
+                            Sku = "0161552860785",
+                            Stock = 79
                         },
                         new
                         {
                             Id = 3,
-                            CategoryId = 10,
-                            Created = new DateTime(2025, 10, 11, 3, 19, 22, 268, DateTimeKind.Local).AddTicks(8763),
-                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
-                            ManufacturerId = 1,
-                            Name = "Generic Steel Chicken",
-                            PriceCents = 9351L,
-                            Sku = "8237941565080",
-                            Stock = 12
+                            CategoryId = 7,
+                            Created = new DateTime(2025, 10, 9, 20, 29, 42, 8, DateTimeKind.Utc).AddTicks(4066),
+                            Description = "The Apollotech B340 is an affordable wireless mouse with reliable connectivity, 12 months battery life and modern design",
+                            ManufacturerId = 2,
+                            Name = "Awesome Rubber Hat",
+                            PriceCents = 3566L,
+                            Sku = "0879108387180",
+                            Stock = 61
                         },
                         new
                         {
                             Id = 4,
-                            CategoryId = 6,
-                            Created = new DateTime(2025, 10, 11, 16, 36, 28, 765, DateTimeKind.Local).AddTicks(5945),
-                            Description = "The automobile layout consists of a front-engine design, with transaxle-type transmissions mounted at the rear of the engine and four wheel drive",
-                            ManufacturerId = 7,
-                            Name = "Refined Soft Mouse",
-                            PriceCents = 9939L,
-                            Sku = "8336161652898",
-                            Stock = 45
+                            CategoryId = 3,
+                            Created = new DateTime(2025, 10, 9, 21, 16, 30, 928, DateTimeKind.Utc).AddTicks(6781),
+                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
+                            ManufacturerId = 10,
+                            Name = "Handcrafted Granite Ball",
+                            PriceCents = 170L,
+                            Sku = "8919464155701",
+                            Stock = 32
                         },
                         new
                         {
                             Id = 5,
-                            CategoryId = 2,
-                            Created = new DateTime(2025, 10, 11, 20, 1, 3, 132, DateTimeKind.Local).AddTicks(4614),
-                            Description = "The Football Is Good For Training And Recreational Purposes",
-                            ManufacturerId = 10,
-                            Name = "Sleek Rubber Bacon",
-                            PriceCents = 178L,
-                            Sku = "0603923535729",
-                            Stock = 84
+                            CategoryId = 11,
+                            Created = new DateTime(2025, 10, 9, 14, 45, 1, 935, DateTimeKind.Utc).AddTicks(105),
+                            Description = "The slim & simple Maple Gaming Keyboard from Dev Byte comes with a sleek body and 7- Color RGB LED Back-lighting for smart functionality",
+                            ManufacturerId = 7,
+                            Name = "Awesome Cotton Towels",
+                            PriceCents = 2368L,
+                            Sku = "7250891880813",
+                            Stock = 96
                         },
                         new
                         {
                             Id = 6,
-                            CategoryId = 4,
-                            Created = new DateTime(2025, 10, 11, 5, 17, 41, 742, DateTimeKind.Local).AddTicks(6337),
-                            Description = "The Apollotech B340 is an affordable wireless mouse with reliable connectivity, 12 months battery life and modern design",
-                            ManufacturerId = 4,
-                            Name = "Licensed Steel Pizza",
-                            PriceCents = 8110L,
-                            Sku = "1229696341320",
-                            Stock = 73
+                            CategoryId = 11,
+                            Created = new DateTime(2025, 10, 9, 7, 41, 50, 324, DateTimeKind.Utc).AddTicks(3033),
+                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
+                            ManufacturerId = 6,
+                            Name = "Fantastic Cotton Keyboard",
+                            PriceCents = 863L,
+                            Sku = "3238732137115",
+                            Stock = 64
                         },
                         new
                         {
                             Id = 7,
-                            CategoryId = 5,
-                            Created = new DateTime(2025, 10, 11, 20, 23, 45, 894, DateTimeKind.Local).AddTicks(6609),
-                            Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
-                            ManufacturerId = 8,
-                            Name = "Fantastic Soft Keyboard",
-                            PriceCents = 9394L,
-                            Sku = "1706596633651",
-                            Stock = 40
+                            CategoryId = 3,
+                            Created = new DateTime(2025, 10, 9, 9, 19, 45, 713, DateTimeKind.Utc).AddTicks(9222),
+                            Description = "The Apollotech B340 is an affordable wireless mouse with reliable connectivity, 12 months battery life and modern design",
+                            ManufacturerId = 2,
+                            Name = "Handcrafted Plastic Shirt",
+                            PriceCents = 3609L,
+                            Sku = "6599473327195",
+                            Stock = 5
                         },
                         new
                         {
                             Id = 8,
-                            CategoryId = 4,
-                            Created = new DateTime(2025, 10, 11, 16, 24, 26, 361, DateTimeKind.Local).AddTicks(1580),
-                            Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
-                            ManufacturerId = 2,
-                            Name = "Incredible Metal Mouse",
-                            PriceCents = 9692L,
-                            Sku = "9430121686431",
-                            Stock = 56
+                            CategoryId = 10,
+                            Created = new DateTime(2025, 10, 9, 21, 20, 46, 482, DateTimeKind.Utc).AddTicks(4319),
+                            Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
+                            ManufacturerId = 5,
+                            Name = "Handcrafted Fresh Tuna",
+                            PriceCents = 6707L,
+                            Sku = "4379513090614",
+                            Stock = 68
                         },
                         new
                         {
                             Id = 9,
-                            CategoryId = 7,
-                            Created = new DateTime(2025, 10, 12, 0, 12, 46, 578, DateTimeKind.Local).AddTicks(198),
-                            Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
-                            ManufacturerId = 8,
-                            Name = "Tasty Steel Chicken",
-                            PriceCents = 1710L,
-                            Sku = "1766483598005",
-                            Stock = 29
+                            CategoryId = 11,
+                            Created = new DateTime(2025, 10, 9, 16, 15, 35, 841, DateTimeKind.Utc).AddTicks(855),
+                            Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
+                            ManufacturerId = 3,
+                            Name = "Awesome Frozen Pizza",
+                            PriceCents = 2635L,
+                            Sku = "0091275475044",
+                            Stock = 23
                         },
                         new
                         {
                             Id = 10,
-                            CategoryId = 5,
-                            Created = new DateTime(2025, 10, 11, 14, 19, 16, 128, DateTimeKind.Local).AddTicks(8739),
-                            Description = "The Nagasaki Lander is the trademarked name of several series of Nagasaki sport bikes, that started with the 1984 ABC800J",
-                            ManufacturerId = 7,
-                            Name = "Licensed Granite Chair",
-                            PriceCents = 8637L,
-                            Sku = "4722298603362",
-                            Stock = 66
-                        },
-                        new
-                        {
-                            Id = 11,
-                            CategoryId = 5,
-                            Created = new DateTime(2025, 10, 11, 7, 8, 47, 46, DateTimeKind.Local).AddTicks(9555),
-                            Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
-                            ManufacturerId = 5,
-                            Name = "Incredible Soft Computer",
-                            PriceCents = 6768L,
-                            Sku = "9732772475151",
-                            Stock = 100
-                        },
-                        new
-                        {
-                            Id = 12,
-                            CategoryId = 11,
-                            Created = new DateTime(2025, 10, 11, 19, 29, 34, 652, DateTimeKind.Local).AddTicks(8454),
-                            Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
-                            ManufacturerId = 10,
-                            Name = "Unbranded Granite Sausages",
-                            PriceCents = 4701L,
-                            Sku = "8573436027474",
-                            Stock = 97
-                        },
-                        new
-                        {
-                            Id = 13,
-                            CategoryId = 10,
-                            Created = new DateTime(2025, 10, 11, 12, 55, 0, 577, DateTimeKind.Local).AddTicks(5453),
-                            Description = "The automobile layout consists of a front-engine design, with transaxle-type transmissions mounted at the rear of the engine and four wheel drive",
-                            ManufacturerId = 7,
-                            Name = "Rustic Rubber Mouse",
-                            PriceCents = 720L,
-                            Sku = "3710816295435",
+                            CategoryId = 9,
+                            Created = new DateTime(2025, 10, 9, 3, 46, 3, 234, DateTimeKind.Utc).AddTicks(628),
+                            Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
+                            ManufacturerId = 8,
+                            Name = "Generic Steel Gloves",
+                            PriceCents = 3489L,
+                            Sku = "3648663737092",
                             Stock = 28
                         },
                         new
                         {
-                            Id = 14,
+                            Id = 11,
                             CategoryId = 4,
-                            Created = new DateTime(2025, 10, 11, 18, 38, 4, 355, DateTimeKind.Local).AddTicks(5101),
+                            Created = new DateTime(2025, 10, 9, 17, 36, 41, 653, DateTimeKind.Utc).AddTicks(5607),
+                            Description = "The Football Is Good For Training And Recreational Purposes",
+                            ManufacturerId = 5,
+                            Name = "Practical Soft Soap",
+                            PriceCents = 7486L,
+                            Sku = "1566944294985",
+                            Stock = 38
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CategoryId = 3,
+                            Created = new DateTime(2025, 10, 9, 8, 39, 49, 705, DateTimeKind.Utc).AddTicks(3923),
                             Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
-                            ManufacturerId = 7,
-                            Name = "Sleek Rubber Shirt",
-                            PriceCents = 5796L,
-                            Sku = "5878720457795",
-                            Stock = 77
+                            ManufacturerId = 9,
+                            Name = "Small Concrete Chicken",
+                            PriceCents = 1387L,
+                            Sku = "4794999415230",
+                            Stock = 7
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CategoryId = 3,
+                            Created = new DateTime(2025, 10, 9, 8, 12, 44, 925, DateTimeKind.Utc).AddTicks(3893),
+                            Description = "The beautiful range of Apple Naturalé that has an exciting mix of natural ingredients. With the Goodness of 100% Natural Ingredients",
+                            ManufacturerId = 8,
+                            Name = "Gorgeous Frozen Hat",
+                            PriceCents = 7619L,
+                            Sku = "4310268246352",
+                            Stock = 86
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CategoryId = 5,
+                            Created = new DateTime(2025, 10, 9, 23, 7, 49, 474, DateTimeKind.Utc).AddTicks(698),
+                            Description = "New ABC 13 9370, 13.3, 5th Gen CoreA5-8250U, 8GB RAM, 256GB SSD, power UHD Graphics, OS 10 Home, OS Office A & J 2016",
+                            ManufacturerId = 8,
+                            Name = "Sleek Granite Fish",
+                            PriceCents = 10000L,
+                            Sku = "7975763619727",
+                            Stock = 40
                         },
                         new
                         {
                             Id = 15,
-                            CategoryId = 3,
-                            Created = new DateTime(2025, 10, 11, 8, 57, 51, 134, DateTimeKind.Local).AddTicks(6696),
+                            CategoryId = 6,
+                            Created = new DateTime(2025, 10, 9, 7, 47, 52, 663, DateTimeKind.Utc).AddTicks(2756),
                             Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
-                            ManufacturerId = 4,
-                            Name = "Rustic Frozen Cheese",
-                            PriceCents = 7613L,
-                            Sku = "2194736302694",
-                            Stock = 85
+                            ManufacturerId = 5,
+                            Name = "Incredible Steel Bike",
+                            PriceCents = 7049L,
+                            Sku = "6987832196740",
+                            Stock = 40
                         },
                         new
                         {
                             Id = 16,
-                            CategoryId = 5,
-                            Created = new DateTime(2025, 10, 11, 21, 32, 39, 148, DateTimeKind.Local).AddTicks(1962),
-                            Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
-                            ManufacturerId = 8,
-                            Name = "Tasty Rubber Cheese",
-                            PriceCents = 2690L,
-                            Sku = "4774445955367",
-                            Stock = 70
+                            CategoryId = 10,
+                            Created = new DateTime(2025, 10, 9, 11, 37, 26, 147, DateTimeKind.Utc).AddTicks(7370),
+                            Description = "The Nagasaki Lander is the trademarked name of several series of Nagasaki sport bikes, that started with the 1984 ABC800J",
+                            ManufacturerId = 10,
+                            Name = "Tasty Rubber Soap",
+                            PriceCents = 480L,
+                            Sku = "3662774983148",
+                            Stock = 96
                         },
                         new
                         {
                             Id = 17,
-                            CategoryId = 11,
-                            Created = new DateTime(2025, 10, 11, 2, 22, 27, 80, DateTimeKind.Local).AddTicks(2471),
-                            Description = "Andy shoes are designed to keeping in mind durability as well as trends, the most stylish range of shoes & sandals",
-                            ManufacturerId = 3,
-                            Name = "Licensed Plastic Mouse",
-                            PriceCents = 8485L,
-                            Sku = "4409989205134",
-                            Stock = 40
+                            CategoryId = 6,
+                            Created = new DateTime(2025, 10, 9, 1, 54, 22, 449, DateTimeKind.Utc).AddTicks(6045),
+                            Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
+                            ManufacturerId = 2,
+                            Name = "Intelligent Wooden Hat",
+                            PriceCents = 3109L,
+                            Sku = "1398329391343",
+                            Stock = 30
                         },
                         new
                         {
                             Id = 18,
                             CategoryId = 5,
-                            Created = new DateTime(2025, 10, 11, 16, 8, 12, 825, DateTimeKind.Local).AddTicks(2942),
-                            Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
+                            Created = new DateTime(2025, 10, 9, 20, 23, 23, 287, DateTimeKind.Utc).AddTicks(3466),
+                            Description = "Ergonomic executive chair upholstered in bonded black leather and PVC padded seat and back for all-day comfort and support",
                             ManufacturerId = 7,
-                            Name = "Unbranded Wooden Gloves",
-                            PriceCents = 9720L,
-                            Sku = "4633141672124",
-                            Stock = 30
+                            Name = "Generic Soft Mouse",
+                            PriceCents = 2300L,
+                            Sku = "1269364565740",
+                            Stock = 28
                         },
                         new
                         {
                             Id = 19,
-                            CategoryId = 8,
-                            Created = new DateTime(2025, 10, 11, 12, 3, 25, 615, DateTimeKind.Local).AddTicks(5963),
-                            Description = "The beautiful range of Apple Naturalé that has an exciting mix of natural ingredients. With the Goodness of 100% Natural Ingredients",
-                            ManufacturerId = 8,
-                            Name = "Handcrafted Rubber Cheese",
-                            PriceCents = 9886L,
-                            Sku = "4022643445921",
-                            Stock = 85
+                            CategoryId = 10,
+                            Created = new DateTime(2025, 10, 9, 16, 45, 6, 310, DateTimeKind.Utc).AddTicks(4210),
+                            Description = "The slim & simple Maple Gaming Keyboard from Dev Byte comes with a sleek body and 7- Color RGB LED Back-lighting for smart functionality",
+                            ManufacturerId = 4,
+                            Name = "Practical Cotton Towels",
+                            PriceCents = 9690L,
+                            Sku = "9289876737635",
+                            Stock = 10
                         },
                         new
                         {
                             Id = 20,
-                            CategoryId = 1,
-                            Created = new DateTime(2025, 10, 11, 6, 59, 27, 700, DateTimeKind.Local).AddTicks(3119),
-                            Description = "The Football Is Good For Training And Recreational Purposes",
-                            ManufacturerId = 1,
-                            Name = "Incredible Soft Soap",
-                            PriceCents = 9758L,
-                            Sku = "3390380658258",
-                            Stock = 57
+                            CategoryId = 11,
+                            Created = new DateTime(2025, 10, 9, 21, 39, 37, 903, DateTimeKind.Utc).AddTicks(4531),
+                            Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
+                            ManufacturerId = 8,
+                            Name = "Generic Granite Bacon",
+                            PriceCents = 2685L,
+                            Sku = "2559500508137",
+                            Stock = 5
                         });
                 });
 
@@ -720,7 +720,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 1,
-                            Created = new DateTime(2025, 10, 11, 2, 30, 21, 438, DateTimeKind.Local).AddTicks(5408),
+                            Created = new DateTime(2025, 10, 9, 1, 55, 9, 227, DateTimeKind.Utc).AddTicks(4638),
                             Email = "Rogelio_Hamill@hotmail.com",
                             Name = "Rogelio",
                             Role = 0,
@@ -729,7 +729,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 2,
-                            Created = new DateTime(2025, 10, 11, 5, 15, 55, 520, DateTimeKind.Local).AddTicks(8774),
+                            Created = new DateTime(2025, 10, 9, 4, 40, 43, 309, DateTimeKind.Utc).AddTicks(914),
                             Email = "Merle.Lakin@yahoo.com",
                             Name = "Merle",
                             Role = 0,
@@ -738,7 +738,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 3,
-                            Created = new DateTime(2025, 10, 11, 10, 11, 27, 253, DateTimeKind.Local).AddTicks(9340),
+                            Created = new DateTime(2025, 10, 9, 9, 36, 15, 42, DateTimeKind.Utc).AddTicks(910),
                             Email = "Richard.Wuckert@gmail.com",
                             Name = "Richard",
                             Role = 1,
@@ -747,7 +747,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 4,
-                            Created = new DateTime(2025, 10, 11, 10, 40, 8, 673, DateTimeKind.Local).AddTicks(2929),
+                            Created = new DateTime(2025, 10, 9, 10, 4, 56, 461, DateTimeKind.Utc).AddTicks(4009),
                             Email = "Victoria_Satterfield67@gmail.com",
                             Name = "Victoria",
                             Role = 1,
@@ -756,7 +756,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 5,
-                            Created = new DateTime(2025, 10, 11, 10, 21, 54, 173, DateTimeKind.Local).AddTicks(5378),
+                            Created = new DateTime(2025, 10, 9, 9, 46, 41, 961, DateTimeKind.Utc).AddTicks(6038),
                             Email = "Irene38@yahoo.com",
                             Name = "Irene",
                             Role = 1,
@@ -765,7 +765,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 6,
-                            Created = new DateTime(2025, 10, 11, 10, 24, 54, 716, DateTimeKind.Local).AddTicks(9991),
+                            Created = new DateTime(2025, 10, 9, 9, 49, 42, 505, DateTimeKind.Utc).AddTicks(221),
                             Email = "Josephine.Schaefer79@yahoo.com",
                             Name = "Josephine",
                             Role = 1,
@@ -774,7 +774,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 7,
-                            Created = new DateTime(2025, 10, 11, 11, 23, 23, 598, DateTimeKind.Local).AddTicks(265),
+                            Created = new DateTime(2025, 10, 9, 10, 48, 11, 386, DateTimeKind.Utc).AddTicks(115),
                             Email = "Ora52@yahoo.com",
                             Name = "Ora",
                             Role = 0,
@@ -783,7 +783,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 8,
-                            Created = new DateTime(2025, 10, 11, 8, 5, 28, 1, DateTimeKind.Local).AddTicks(7627),
+                            Created = new DateTime(2025, 10, 9, 7, 30, 15, 789, DateTimeKind.Utc).AddTicks(7077),
                             Email = "Willis.Thiel@yahoo.com",
                             Name = "Willis",
                             Role = 0,
@@ -792,7 +792,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 9,
-                            Created = new DateTime(2025, 10, 11, 7, 45, 13, 877, DateTimeKind.Local).AddTicks(5045),
+                            Created = new DateTime(2025, 10, 9, 7, 10, 1, 665, DateTimeKind.Utc).AddTicks(4135),
                             Email = "Gilbert.Roberts58@hotmail.com",
                             Name = "Gilbert",
                             Role = 1,
@@ -801,7 +801,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 10,
-                            Created = new DateTime(2025, 10, 11, 3, 39, 2, 110, DateTimeKind.Local).AddTicks(634),
+                            Created = new DateTime(2025, 10, 9, 3, 3, 49, 897, DateTimeKind.Utc).AddTicks(9334),
                             Email = "Trevor_Reinger@hotmail.com",
                             Name = "Trevor",
                             Role = 1,

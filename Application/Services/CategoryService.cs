@@ -1,5 +1,5 @@
 ﻿using Application.Abstractions;
-using Application.DTOs;
+using Application.DTOs.Category;
 using Application.Services.Interfaces;
 using Domain.Models;
 using Mapster;
@@ -27,7 +27,7 @@ namespace Application.Services
             return models.Adapt<List<CategoryDto>>();
         }
 
-        public async Task<CategoryDto?> CreateAsync(CategoryDto dto)
+        public async Task<CategoryDto?> CreateAsync(CategoryBaseDto dto)
         {
             var model = dto.Adapt<Category>();
 
@@ -37,7 +37,7 @@ namespace Application.Services
             return entity.Entity.Adapt<CategoryDto>();
         }
 
-        public async Task<bool> UpdateAsync(int id, CategoryDto dto)
+        public async Task<bool> UpdateAsync(int id, CategoryBaseDto dto)
         {
             var found = await _repository.GetById(id);
             if (found == null)

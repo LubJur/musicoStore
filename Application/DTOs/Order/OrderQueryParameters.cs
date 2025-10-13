@@ -1,6 +1,7 @@
+using Application.DTOs.Pagination;
 using Domain.Enums;
 
-namespace Application.DTOs;
+namespace Application.DTOs.Order;
 
 public class OrderQueryParameters : PaginationParameters
 {

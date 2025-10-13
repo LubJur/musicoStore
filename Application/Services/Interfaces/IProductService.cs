@@ -1,4 +1,5 @@
-﻿using Application.DTOs;
+﻿using Application.DTOs.Pagination;
+using Application.DTOs.Product;
 using Application.Services.Result;
 
 namespace Application.Services.Interfaces

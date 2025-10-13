@@ -1,4 +1,5 @@
 ﻿using Bogus;
+using Domain.Enums;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,7 +8,8 @@ namespace DataAccessLayer.Data
     public static class DataInitializer
     {
         private const int SeedInt = 1234;
-        private static readonly Faker F = new();
+        private static Faker? F;
+        private static readonly DateTime refDate = new(2025, 10, 10, 0, 0, 0, DateTimeKind.Utc);
 
         private static readonly string[] CategoryNames =
         [
@@ -19,6 +21,7 @@ namespace DataAccessLayer.Data
         public static void Seed(this ModelBuilder modelBuilder)
         {
             Randomizer.Seed = new Random(SeedInt);
+            F = new();
 
             var users = PrepareUserModels(10);
             var carts = PrepareCartsModels(10);
@@ -42,7 +45,7 @@ namespace DataAccessLayer.Data
                 result.Add(new User
                 {
                     Id = i,
-                    Created = F.Date.Recent(),
+                    Created = F.Date.Recent(refDate: refDate),
                     Name = person.FirstName,
                     Surname = person.LastName,
                     Email = person.Email,
@@ -62,7 +65,8 @@ namespace DataAccessLayer.Data
                 carts.Add(new Cart
                 {
                     Id = i,
-                    UserId = i
+                    UserId = i,
+                    Created = F.Date.Recent(refDate: refDate)
                 });
             }
 
@@ -77,7 +81,7 @@ namespace DataAccessLayer.Data
                 result.Add(new Category
                 {
                     Id = i,
-                    Created = F.Date.Recent(),
+                    Created = F.Date.Recent(refDate: refDate),
                     Name = CategoryNames[i - 1],
                 });
             }
@@ -93,7 +97,7 @@ namespace DataAccessLayer.Data
                 result.Add(new Manufacturer
                 {
                     Id = i,
-                    Created = F.Date.Recent(),
+                    Created = F.Date.Recent(refDate: refDate),
                     Name = F.Company.CompanyName(),
                     Country = F.Address.Country()
                 });
@@ -110,7 +114,7 @@ namespace DataAccessLayer.Data
                 result.Add(new Product
                 {
                     Id = i,
-                    Created = F.Date.Recent(),
+                    Created = F.Date.Recent(refDate: refDate),
                     Name = F.Commerce.ProductName(),
                     Sku = F.Commerce.Ean13(),
                     Description = F.Commerce.ProductDescription(),

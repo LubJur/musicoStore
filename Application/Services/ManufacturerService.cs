@@ -1,5 +1,5 @@
 ﻿using Application.Abstractions;
-using Application.DTOs;
+using Application.DTOs.Manufacturer;
 using Application.Services.Interfaces;
 using Domain.Models;
 using Mapster;
@@ -27,7 +27,7 @@ namespace Application.Services
             return models.Adapt<List<ManufacturerDto>>();
         }
 
-        public async Task<ManufacturerDto?> CreateAsync(ManufacturerDto dto)
+        public async Task<ManufacturerDto?> CreateAsync(ManufacturerBaseDto dto)
         {
             var model = dto.Adapt<Manufacturer>();
 
@@ -37,7 +37,7 @@ namespace Application.Services
             return entity.Entity.Adapt<ManufacturerDto>();
         }
 
-        public async Task<bool> UpdateAsync(int id, ManufacturerDto dto)
+        public async Task<bool> UpdateAsync(int id, ManufacturerBaseDto dto)
         {
             var found = await _repository.GetById(id);
             if (found == null)

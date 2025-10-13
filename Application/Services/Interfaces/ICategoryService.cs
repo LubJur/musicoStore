@@ -1,4 +1,4 @@
-﻿using Application.DTOs;
+﻿using Application.DTOs.Category;
 
 namespace Application.Services.Interfaces
 {
@@ -8,9 +8,9 @@ namespace Application.Services.Interfaces
 
         public Task<List<CategoryDto>> GetAllAsync();
 
-        public Task<CategoryDto?> CreateAsync(CategoryDto dDto);
+        public Task<CategoryDto?> CreateAsync(CategoryBaseDto dDto);
 
-        public Task<bool> UpdateAsync(int id, CategoryDto dto);
+        public Task<bool> UpdateAsync(int id, CategoryBaseDto dto);
 
         public Task<bool> DeleteAsync(int id);
     }

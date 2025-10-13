@@ -90,12 +90,10 @@ TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductItemMapping).Assembly);
 
 var app = builder.Build();
 
-// TODO: Delete later
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<MusicoDbContext>();
-    db.Database.EnsureDeleted();
-    db.Database.EnsureCreated();
+    db.Database.Migrate();
 }
 
 // Configure the HTTP request pipeline.

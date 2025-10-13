@@ -1,4 +1,5 @@
-using Application.DTOs;
+using Application.DTOs.Order;
+using Application.DTOs.Pagination;
 using Application.Services.Result;
 using Domain.Enums;
 

@@ -1,10 +1,10 @@
 ﻿using Application.Abstractions;
-using Application.DTOs;
+using Application.DTOs.Pagination;
+using Application.DTOs.Product;
 using Application.Query;
 using Application.Services.Interfaces;
 using Application.Services.Result;
 using Domain.Models;
-using Infrastructure.Query;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 

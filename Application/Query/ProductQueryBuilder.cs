@@ -1,4 +1,5 @@
-using Application.DTOs;
+using Application.DTOs.Pagination;
+using Application.DTOs.Product;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
@@ -40,7 +41,7 @@ public class ProductQueryBuilder
             query = query.Where(p => p.Stock >= parameters.StockMin);
 
         if (parameters.StockMax.HasValue)
-            query = query.Where(p => p.Stock <= parameters.StockMin);
+            query = query.Where(p => p.Stock <= parameters.StockMax);
         
         if (parameters.Manufacturers.Length > 0)
             query = query.Where(p => p.Manufacturer != null 
