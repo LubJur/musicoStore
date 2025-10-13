@@ -8,7 +8,7 @@ namespace Domain.Models
         public string Sku { get; set; }
         [MaxLength(255)]
         public string Name { get; set; }
-        [MaxLength(1000)]
+        [MaxLength(1024)]
         public string? Description { get; set; }
         public long PriceCents { get; set; }
         public int Stock { get; set; }
