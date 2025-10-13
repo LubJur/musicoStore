@@ -1,4 +1,6 @@
-﻿namespace Application.DTOs
+﻿using Application.DTOs.Product;
+
+namespace Application.DTOs
 {
     public class CategoryDto
     {

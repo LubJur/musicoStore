@@ -1,6 +1,7 @@
+using Application.DTOs.Pagination;
 using Domain.Models;
 
-namespace Application.DTOs;
+namespace Application.DTOs.Product;
 
 public class ProductQueryParameters : PaginationParameters
 {

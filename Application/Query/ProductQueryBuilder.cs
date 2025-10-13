@@ -1,4 +1,5 @@
-using Application.DTOs;
+using Application.DTOs.Pagination;
+using Application.DTOs.Product;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;

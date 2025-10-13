@@ -1,4 +1,4 @@
-namespace Application.DTOs;
+namespace Application.DTOs.Pagination;
 
 public class PaginationParameters
 {
@@ -10,7 +10,7 @@ public class PaginationParameters
     public int PageSize
     {
         get => _pageSize;
-        set => _pageSize = (value > MaxPageSize) ? MaxPageSize : value;
+        set => _pageSize = value > MaxPageSize ? MaxPageSize : value;
     }
 
     public string? SortBy { get; set; }

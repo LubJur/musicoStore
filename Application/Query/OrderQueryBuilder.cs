@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
-using Application.DTOs;
+using Application.DTOs.Order;
+using Application.DTOs.Pagination;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 

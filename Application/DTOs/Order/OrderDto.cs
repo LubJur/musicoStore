@@ -1,6 +1,7 @@
-﻿using Domain.Enums;
+﻿using Application.DTOs.Product;
+using Domain.Enums;
 
-namespace Application.DTOs
+namespace Application.DTOs.Order
 {
     public class OrderDto
     {
