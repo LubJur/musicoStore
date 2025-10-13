@@ -13,9 +13,5 @@
 
         public int CategoryId { get; set; }
         public virtual Category? Category { get; set; }
-
-        // TODO
-        // public ICollection<CartItem> CartItems
-        // public ICollection<OrderItem> OrderItems
     }
 }

@@ -12,6 +12,7 @@ namespace Application.Abstractions
 
         // TODO: Extract this to UnitOfWork maybe?
         Task SaveAsync();
+        IQueryable<TEntity> AsQueryable();
     }
 
 }
