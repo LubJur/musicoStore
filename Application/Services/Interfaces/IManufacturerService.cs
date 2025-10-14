@@ -1,17 +1,20 @@
-﻿using Application.DTOs.Manufacturer;
+using Application.DTOs;
+using Application.DTOs.Manufacturer;
+using Application.Services.Result;
+using ManufacturerDto = Application.DTOs.Manufacturer.ManufacturerDto;
 
 namespace Application.Services.Interfaces
 {
     public interface IManufacturerService
     {
-        public Task<ManufacturerDto?> GetByIdAsync(int id);
+        public Task<ServiceResult<ManufacturerDto>> GetByIdAsync(int id);
 
-        public Task<List<ManufacturerDto>> GetAllAsync();
+        public Task<ServiceResult<ArrayResponseDto<ManufacturerDto>>> GetAllAsync();
 
-        public Task<ManufacturerDto?> CreateAsync(ManufacturerBaseDto dDto);
+        public Task<ServiceResult<ManufacturerDto>> CreateAsync(ManufacturerBaseDto dDto);
 
-        public Task<bool> UpdateAsync(int id, ManufacturerBaseDto dto);
+        public Task<ServiceResult<object>> UpdateAsync(int id, ManufacturerBaseDto dto);
 
-        public Task<bool> DeleteAsync(int id);
+        public Task<ServiceResult<object>> DeleteAsync(int id);
     }
 }

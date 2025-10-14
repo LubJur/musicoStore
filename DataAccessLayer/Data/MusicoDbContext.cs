@@ -50,7 +50,7 @@ namespace DataAccessLayer.Data
                 .HasOne(c => c.User)
                 .WithOne(u => u.Cart)
                 .HasForeignKey<Cart>(c => c.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Cart>()
                 .HasMany(c => c.ProductItems)
@@ -62,7 +62,7 @@ namespace DataAccessLayer.Data
                 .HasOne(a => a.User)
                 .WithOne(u => u.Address)
                 .HasForeignKey<Address>(a => a.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Seed();
         }
