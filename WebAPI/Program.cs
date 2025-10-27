@@ -2,13 +2,13 @@ using Application.Abstractions;
 using Application.Services;
 using Application.Services.Interfaces;
 using Application.Mappers;
-using Application.Middleware;
 using DataAccessLayer.Data;
 using Domain.Models;
 using Infrastructure.Repository;
 using Microsoft.EntityFrameworkCore;
 using Mapster;
 using Microsoft.OpenApi.Models;
+using WebAPI.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 

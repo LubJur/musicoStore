@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Application.Middleware;
+namespace WebAPI.Middleware;
 
 public class TokenAuthenticationMiddleware
 {

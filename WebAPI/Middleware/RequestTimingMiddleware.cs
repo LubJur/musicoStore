@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace Application.Middleware;
+namespace WebAPI.Middleware;
 
 public class RequestTimingMiddleware
 {

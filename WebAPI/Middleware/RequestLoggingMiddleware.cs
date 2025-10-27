@@ -1,4 +1,4 @@
-namespace Application.Middleware;
+namespace WebAPI.Middleware;
 
 public class RequestLoggingMiddleware
 {
