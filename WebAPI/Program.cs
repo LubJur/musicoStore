@@ -17,7 +17,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<MusicoDbContext>(options =>
 {
     var folder = Environment.SpecialFolder.LocalApplicationData;
-    var path = Path.Combine(Environment.GetFolderPath(folder), "Musico.db");
+    var dbPath = builder.Configuration.GetValue<string>("AppSettings:DatabasePath");
+    var path = Path.Combine(Environment.GetFolderPath(folder), dbPath ?? "Database.db");
 
     options
         .UseSqlite($"Data Source={path}",
