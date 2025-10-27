@@ -30,7 +30,6 @@ public class UserService : IUserService
     public async Task<UserDto?> CreateUserAsync(UserDto userDto)
     {
         var newUser = userDto.Adapt<User>();
-        newUser.Address = new Address();
         newUser.Cart = new Cart();
 
         var user = await _userRepository.Add(newUser);
@@ -71,7 +70,11 @@ public class UserService : IUserService
 
         user.Address ??= new Address
         {
-            UserId = user.Id
+            UserId = user.Id,
+            ZipCode = null!,  // uses null suppression because it is adapted right after
+            Street = null!,
+            City = null!,
+            Country = null!
         };
         model.Adapt(user.Address);
         await _userRepository.SaveAsync();

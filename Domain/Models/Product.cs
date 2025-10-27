@@ -5,9 +5,9 @@ namespace Domain.Models
     public class Product : BaseEntity
     {
         [MaxLength(255)]
-        public string Sku { get; set; }
+        public required string Sku { get; set; }
         [MaxLength(255)]
-        public string Name { get; set; }
+        public required string Name { get; set; }
         [MaxLength(1024)]
         public string? Description { get; set; }
         public long PriceCents { get; set; }
