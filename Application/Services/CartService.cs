@@ -9,28 +9,16 @@ using Mapster;
 
 namespace Application.Services;
 
-public class CartService : ICartService
+public class CartService(
+    IRepository<User> userRepository,
+    IRepository<Order> orderRepository,
+    IRepository<Product> productRepository,
+    IRepository<Cart> cartRepository)
+    : ICartService
 {
-    private readonly IRepository<User> _userRepository;
-    private readonly IRepository<Cart> _cartRepository;
-    private readonly IRepository<Order> _orderRepository;
-    private readonly IRepository<Product> _productRepository;
-
-    public CartService(
-        IRepository<User> userRepository,
-        IRepository<Order> orderRepository,
-        IRepository<Product> productRepository,
-        IRepository<Cart> cartRepository)
-    {
-        _userRepository = userRepository;
-        _orderRepository = orderRepository;
-        _productRepository = productRepository;
-        _cartRepository = cartRepository;
-    }
-
     public async Task<ServiceResult<CartDto>> GetByUserId(int userId)
     {
-        var user = await _userRepository.GetById(userId);
+        var user = await userRepository.GetById(userId);
         return user?.Cart == null
             ? ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found")
             : ServiceResult<CartDto>.Ok(user.Cart.Adapt<CartDto>());
@@ -41,7 +29,7 @@ public class CartService : ICartService
         var inputError = ValidateOrderInput<OrderDto>(model);
         if (inputError != null) return inputError;
 
-        var cart = (await _userRepository.GetById(userId))?.Cart;
+        var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
             return ServiceResult<OrderDto>.Fail(ServiceErrorType.NotFound, "User not found");
 
@@ -68,9 +56,9 @@ public class CartService : ICartService
             cart.ProductItems.Remove(cartItem);
         }
 
-        await _orderRepository.Add(order);
-        await _orderRepository.SaveAsync();
-        await _cartRepository.SaveAsync();
+        await orderRepository.Add(order);
+        await orderRepository.SaveAsync();
+        await cartRepository.SaveAsync();
 
         return ServiceResult<OrderDto>.Ok(order.Adapt<OrderDto>());
     }
@@ -80,11 +68,11 @@ public class CartService : ICartService
         var quantityError = ValidateAddToCartInput<CartDto>(model);
         if (quantityError != null) return quantityError;
 
-        var cart = (await _userRepository.GetById(userId))?.Cart;
+        var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
             return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found.");
 
-        var product = await _productRepository.GetById(model.ProductId);
+        var product = await productRepository.GetById(model.ProductId);
         if (product == null)
             return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "Product not found.");
 
@@ -111,7 +99,7 @@ public class CartService : ICartService
             });
         }
 
-        await _cartRepository.SaveAsync();
+        await cartRepository.SaveAsync();
 
         return ServiceResult<CartDto>.Ok(cart.Adapt<CartDto>());
     }
@@ -121,7 +109,7 @@ public class CartService : ICartService
         var quantityError = ValidateChangeQuantityInput<CartDto>(newQuantity);
         if (quantityError != null) return quantityError;
 
-        var cart = (await _userRepository.GetById(userId))?.Cart;
+        var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
             return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found.");
 
@@ -129,7 +117,7 @@ public class CartService : ICartService
         var itemError = ValidateCartItemExists<CartDto>(item);
         if (itemError != null) return itemError;
 
-        var product = await _productRepository.GetById(item!.ProductId);
+        var product = await productRepository.GetById(item!.ProductId);
         if (product == null)
             return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "Product not found.");
 
@@ -138,14 +126,14 @@ public class CartService : ICartService
                 $"Not enough stock for product '{product.Name}'. Available: {product.Stock}.");
 
         item.Quantity = newQuantity;
-        await _cartRepository.SaveAsync();
+        await cartRepository.SaveAsync();
 
         return ServiceResult<CartDto>.Ok(cart.Adapt<CartDto>());
     }
 
     public async Task<ServiceResult<object>> RemoveProductFromCart(int userId, int itemId)
     {
-        var cart = (await _userRepository.GetById(userId))?.Cart;
+        var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
             return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found.");
         var item = cart.ProductItems.FirstOrDefault(i => i.Id == itemId);
@@ -154,7 +142,7 @@ public class CartService : ICartService
         if (itemError != null) return itemError;
 
         cart.ProductItems.Remove(item!);
-        await _cartRepository.SaveAsync();
+        await cartRepository.SaveAsync();
 
         return ServiceResult<object>.Ok(new { });
     }

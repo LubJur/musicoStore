@@ -10,24 +10,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services
 {
-    public class ProductService : IProductService
+    public class ProductService(IRepository<Product> repository) : IProductService
     {
-        private readonly IRepository<Product> _repository;
-
-        public ProductService(IRepository<Product> repository)
-        {
-            _repository = repository;
-        }
-
         public async Task<ProductDto?> GetByIdAsync(int id)
         {
-            var model = await _repository.GetById(id);
+            var model = await repository.GetById(id);
             return model?.Adapt<ProductDto>();
         }
 
         public async Task<ServiceResult<PagedResponse<ProductDto>>> GetFilteredAsync(ProductQueryParameters parameters)
         {
-            var queryBuilder = new ProductQueryBuilder(_repository.AsQueryable());
+            var queryBuilder = new ProductQueryBuilder(repository.AsQueryable());
 
             var filteredQuery = queryBuilder.ApplyFilters(parameters);
             var sortedQuery = ProductQueryBuilder.ApplySorting(filteredQuery, parameters.SortBy, parameters.SortOrder);
@@ -42,7 +35,7 @@ namespace Application.Services
 
         public async Task<List<ProductDto>> GetAllAsync()
         {
-            var models = await _repository.GetAllAsync();
+            var models = await repository.GetAllAsync();
             return models.Adapt<List<ProductDto>>();
         }
 
@@ -51,32 +44,32 @@ namespace Application.Services
             var model = dto.Adapt<Product>();
 
 
-            var entity = await _repository.Add(model);
-            await _repository.SaveAsync();
+            var entity = await repository.Add(model);
+            await repository.SaveAsync();
 
             return entity.Entity.Adapt<ProductDto>();
         }
 
         public async Task<bool> UpdateAsync(int id, ProductDto dto)
         {
-            var found = await _repository.GetById(id);
+            var found = await repository.GetById(id);
             if (found == null)
                 return false;
 
             dto.Adapt(found);
-            await _repository.SaveAsync();
+            await repository.SaveAsync();
 
             return true;
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            var found = await _repository.GetById(id);
+            var found = await repository.GetById(id);
             if (found == null)
                 return false;
 
-            _repository.Delete(found);
-            await _repository.SaveAsync();
+            repository.Delete(found);
+            await repository.SaveAsync();
 
             return true;
         }

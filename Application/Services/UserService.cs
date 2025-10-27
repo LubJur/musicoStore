@@ -6,24 +6,17 @@ using Mapster;
 
 namespace Application.Services;
 
-public class UserService : IUserService
+public class UserService(IRepository<User> userRepository) : IUserService
 {
-    private readonly IRepository<User> _userRepository;
-
-    public UserService(IRepository<User> userRepository)
-    {
-        _userRepository = userRepository;
-    }
-
     public async Task<UserDto?> GetByIdAsync(int id)
     {
-        var user = await _userRepository.GetById(id);
+        var user = await userRepository.GetById(id);
         return user?.Adapt<UserDto>();
     }
 
     public async Task<List<UserDto>> GetAllAsync()
     {
-        var users = await _userRepository.GetAllAsync();
+        var users = await userRepository.GetAllAsync();
         return users.Adapt<List<UserDto>>();
     }
 
@@ -32,39 +25,39 @@ public class UserService : IUserService
         var newUser = userDto.Adapt<User>();
         newUser.Cart = new Cart();
 
-        var user = await _userRepository.Add(newUser);
-        await _userRepository.SaveAsync();
+        var user = await userRepository.Add(newUser);
+        await userRepository.SaveAsync();
 
         return user.Entity.Adapt<UserDto>();
     }
 
     public async Task<bool> UpdateUserAsync(int id, UserDto userDto)
     {
-        var found = await _userRepository.GetById(id);
+        var found = await userRepository.GetById(id);
         if (found == null)
             return false;
 
         userDto.Adapt(found);
-        await _userRepository.SaveAsync();
+        await userRepository.SaveAsync();
 
         return true;
     }
 
     public async Task<bool> DeleteAsync(int id)
     {
-        var found = await _userRepository.GetById(id);
+        var found = await userRepository.GetById(id);
         if (found == null)
             return false;
 
-        _userRepository.Delete(found);
-        await _userRepository.SaveAsync();
+        userRepository.Delete(found);
+        await userRepository.SaveAsync();
 
         return true;
     }
 
     public async Task<bool> UpdateUserAddress(int userId, AddressDto model)
     {
-        var user = await _userRepository.GetById(userId);
+        var user = await userRepository.GetById(userId);
         if (user == null)
             return false;
 
@@ -77,13 +70,13 @@ public class UserService : IUserService
             Country = null!
         };
         model.Adapt(user.Address);
-        await _userRepository.SaveAsync();
+        await userRepository.SaveAsync();
         return true;
     }
 
     public async Task<AddressDto?> GetUserAddress(int userId)
     {
-        var user = await _userRepository.GetById(userId);
+        var user = await userRepository.GetById(userId);
         return user?.Address?.Adapt<AddressDto>();
     }
 }

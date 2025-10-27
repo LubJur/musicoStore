@@ -2,27 +2,18 @@ using System.Net;
 
 namespace WebAPI.Middleware;
 
-public class TokenAuthenticationMiddleware
+public class TokenAuthenticationMiddleware(RequestDelegate next, ILogger<TokenAuthenticationMiddleware> logger)
 {
-    private readonly RequestDelegate _next;
-    private readonly ILogger<TokenAuthenticationMiddleware> _logger;
-
-    public TokenAuthenticationMiddleware(RequestDelegate next, ILogger<TokenAuthenticationMiddleware> logger)
-    {
-        _next = next;
-        _logger = logger;
-    }
-
     public async Task Invoke(HttpContext context)
     {
         var auth = context.Request.Headers.Authorization.FirstOrDefault();
         if (auth is "Bearer YourHardcodedToken")
         {
-            await _next(context);
+            await next(context);
             return;
         }
 
-        _logger.LogInformation("Unauthorized request: {RequestMethod} {RequestPath}", context.Request.Method,
+        logger.LogInformation("Unauthorized request: {RequestMethod} {RequestPath}", context.Request.Method,
             context.Request.Path);
         context.Response.StatusCode = (int)HttpStatusCode.Unauthorized;
     }

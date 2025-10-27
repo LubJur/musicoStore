@@ -2,25 +2,16 @@ using System.Diagnostics;
 
 namespace WebAPI.Middleware;
 
-public class RequestTimingMiddleware
+public class RequestTimingMiddleware(RequestDelegate next, ILogger<RequestTimingMiddleware> logger)
 {
-    private readonly RequestDelegate _next;
-    private readonly ILogger<RequestTimingMiddleware> _logger;
-
-    public RequestTimingMiddleware(RequestDelegate next, ILogger<RequestTimingMiddleware> logger)
-    {
-        _next = next;
-        _logger = logger;
-    }
-
     public async Task Invoke(HttpContext context)
     {
         var stopwatch = Stopwatch.StartNew();
 
-        await _next(context);
+        await next(context);
 
         stopwatch.Stop();
 
-        _logger.LogInformation("Request processed in {StopwatchElapsedMilliseconds} ms", stopwatch.ElapsedMilliseconds);
+        logger.LogInformation("Request processed in {StopwatchElapsedMilliseconds} ms", stopwatch.ElapsedMilliseconds);
     }
 }

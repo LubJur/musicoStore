@@ -11,18 +11,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services;
 
-public class OrderService : IOrderService
+public class OrderService(IRepository<Order> orderRepository) : IOrderService
 {
-    private readonly IRepository<Order> _orderRepository;
-
-    public OrderService(IRepository<Order> orderRepository)
-    {
-        _orderRepository = orderRepository;
-    }
-
     public async Task<ServiceResult<OrderDto>> GetById(int id)
     {
-        var order = await _orderRepository.GetById(id);
+        var order = await orderRepository.GetById(id);
 
         return order == null
             ? ServiceResult<OrderDto>.Fail(ServiceErrorType.NotFound, $"Order #{id} not found.")
@@ -31,7 +24,7 @@ public class OrderService : IOrderService
 
     public async Task<ServiceResult<PagedResponse<OrderOverviewDto>>> Fetch(OrderQueryParameters queryParameters)
     {
-        var queryBuilder = new OrderQueryBuilder(_orderRepository.AsQueryable());
+        var queryBuilder = new OrderQueryBuilder(orderRepository.AsQueryable());
 
         var filteredQuery = queryBuilder.ApplyFilters(queryParameters);
         var sortedQuery =
@@ -49,7 +42,7 @@ public class OrderService : IOrderService
 
     public async Task<ServiceResult<OrderDto>> ChangeOrderStatus(int id, OrderStatus orderStatus)
     {
-        var order = await _orderRepository.GetById(id);
+        var order = await orderRepository.GetById(id);
 
         if (order == null)
             return ServiceResult<OrderDto>.Fail(ServiceErrorType.NotFound, $"Order #{id} not found.");
@@ -83,7 +76,7 @@ public class OrderService : IOrderService
             }
         }
 
-        await _orderRepository.SaveAsync();
+        await orderRepository.SaveAsync();
 
         return ServiceResult<OrderDto>.Ok(order.Adapt<OrderDto>());
     }

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Data
 {
-    public class MusicoDbContext : DbContext
+    public class MusicoDbContext(DbContextOptions options) : DbContext(options)
     {
         public DbSet<User> Users { get; set; }
         public DbSet<Category> Categories { get; set; }
@@ -13,10 +13,6 @@ namespace DataAccessLayer.Data
         public DbSet<Address> Addresses { get; set; }
         public DbSet<ProductItemInCart> ProductItemsInCarts { get; set; }
         public DbSet<ProductItemInOrder> ProductItemsInOrders { get; set; }
-
-        public MusicoDbContext(DbContextOptions options) : base(options)
-        {
-        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

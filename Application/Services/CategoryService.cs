@@ -6,24 +6,17 @@ using Mapster;
 
 namespace Application.Services
 {
-    public class CategoryService : ICategoryService
+    public class CategoryService(IRepository<Category> repository) : ICategoryService
     {
-        private readonly IRepository<Category> _repository;
-
-        public CategoryService(IRepository<Category> repository)
-        {
-            _repository = repository;
-        }
-
         public async Task<CategoryDto?> GetByIdAsync(int id)
         {
-            var model = await _repository.GetById(id);
+            var model = await repository.GetById(id);
             return model?.Adapt<CategoryDto>();
         }
 
         public async Task<List<CategoryDto>> GetAllAsync()
         {
-            var models = await _repository.GetAllAsync();
+            var models = await repository.GetAllAsync();
             return models.Adapt<List<CategoryDto>>();
         }
 
@@ -31,32 +24,32 @@ namespace Application.Services
         {
             var model = dto.Adapt<Category>();
 
-            var entity = await _repository.Add(model);
-            await _repository.SaveAsync();
+            var entity = await repository.Add(model);
+            await repository.SaveAsync();
 
             return entity.Entity.Adapt<CategoryDto>();
         }
 
         public async Task<bool> UpdateAsync(int id, CategoryBaseDto dto)
         {
-            var found = await _repository.GetById(id);
+            var found = await repository.GetById(id);
             if (found == null)
                 return false;
 
             dto.Adapt(found);
-            await _repository.SaveAsync();
+            await repository.SaveAsync();
 
             return true;
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            var found = await _repository.GetById(id);
+            var found = await repository.GetById(id);
             if (found == null)
                 return false;
 
-            _repository.Delete(found);
-            await _repository.SaveAsync();
+            repository.Delete(found);
+            await repository.SaveAsync();
 
             return true;
         }
