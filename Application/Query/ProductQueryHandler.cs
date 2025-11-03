@@ -1,27 +1,35 @@
+using Application.Abstractions;
+using Application.DTOs.Order;
 using Application.DTOs.Pagination;
 using Application.DTOs.Product;
 using Domain.Models;
+using Mapster;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
 
 namespace Application.Query;
 
-public class ProductQueryBuilder
+public class ProductQueryHandler(IRepository<Product> productRepository)
 {
-    private readonly IQueryable<Product> _query;
-
-    public ProductQueryBuilder(IQueryable<Product> source)
+    public async Task<PagedResponse<ProductDto>> ExecuteAsync(ProductQueryParameters parameters)
     {
-        _query = source;
-    }
-
-    public IQueryable<Product> ApplyFilters(ProductQueryParameters parameters)
-    {
-        IQueryable<Product> query = _query
+        IQueryable<Product> query = productRepository.AsQueryable()
             .Include(x => x.Manufacturer)
             .Include(x => x.Category);
 
+        var filteredQuery = ApplyFilters(query, parameters);
+        var sortedQuery = ApplySorting(filteredQuery, parameters.SortBy, parameters.SortOrder);
+
+        var totalCount = await sortedQuery.CountAsync();
+        var pagedQuery = ApplyPagination(sortedQuery, parameters.PageNumber, parameters.PageSize);
+        var items = await pagedQuery.ProjectToType<ProductDto>().ToListAsync();
+
+        return new PagedResponse<ProductDto>(items, totalCount, parameters.PageNumber, parameters.PageSize);
+    }
+
+    private static IQueryable<Product> ApplyFilters(IQueryable<Product> query, ProductQueryParameters parameters)
+    {
         if (parameters.Sku != null)
             query = query.Where(p =>p.Sku.Contains(parameters.Sku));
 
@@ -53,7 +61,7 @@ public class ProductQueryBuilder
         return query;
     }
     
-    public static IQueryable<Product> ApplySorting(IQueryable<Product> query, string? sortBy, SortDirection direction)
+    private static IQueryable<Product> ApplySorting(IQueryable<Product> query, string? sortBy, SortDirection direction)
     {
         if (string.IsNullOrWhiteSpace(sortBy))
             sortBy = "Created";
@@ -74,7 +82,7 @@ public class ProductQueryBuilder
         return query.Provider.CreateQuery<Product>(resultExp);
     }
     
-    public static IQueryable<Product> ApplyPagination(IQueryable<Product> query, int pageNumber, int pageSize)
+    private static IQueryable<Product> ApplyPagination(IQueryable<Product> query, int pageNumber, int pageSize)
     {
         return query.Skip((pageNumber - 1) * pageSize).Take(pageSize);
     }

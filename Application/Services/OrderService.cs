@@ -7,11 +7,10 @@ using Application.Services.Result;
 using Domain.Enums;
 using Domain.Models;
 using Mapster;
-using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services;
 
-public class OrderService(IRepository<Order> orderRepository) : IOrderService
+public class OrderService(IRepository<Order> orderRepository, OrderQueryHandler queryHandler) : IOrderService
 {
     public async Task<ServiceResult<OrderDto>> GetById(int id)
     {
@@ -22,22 +21,10 @@ public class OrderService(IRepository<Order> orderRepository) : IOrderService
             : ServiceResult<OrderDto>.Ok(order.Adapt<OrderDto>());
     }
 
-    public async Task<ServiceResult<PagedResponse<OrderOverviewDto>>> Fetch(OrderQueryParameters queryParameters)
+    public async Task<ServiceResult<PagedResponse<OrderOverviewDto>>> Fetch(OrderQueryParameters parameters)
     {
-        var queryBuilder = new OrderQueryBuilder(orderRepository.AsQueryable());
-
-        var filteredQuery = queryBuilder.ApplyFilters(queryParameters);
-        var sortedQuery =
-            OrderQueryBuilder.ApplySorting(filteredQuery, queryParameters.SortBy, queryParameters.SortOrder);
-
-        var totalCount = await sortedQuery.CountAsync();
-        var pagedQuery =
-            OrderQueryBuilder.ApplyPagination(sortedQuery, queryParameters.PageNumber, queryParameters.PageSize);
-        var items = await pagedQuery.ProjectToType<OrderOverviewDto>().ToListAsync();
-
-        return ServiceResult<PagedResponse<OrderOverviewDto>>.Ok(
-            new PagedResponse<OrderOverviewDto>(items, totalCount, queryParameters.PageNumber,
-                queryParameters.PageSize));
+        var page = await queryHandler.ExecuteAsync(parameters);
+        return ServiceResult<PagedResponse<OrderOverviewDto>>.Ok(page);
     }
 
     public async Task<ServiceResult<OrderDto>> ChangeOrderStatus(int id, OrderStatus orderStatus)

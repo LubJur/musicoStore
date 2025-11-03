@@ -1,4 +1,5 @@
 ﻿using Application.Mappers;
+using Application.Query;
 using Application.Services;
 using Application.Services.Interfaces;
 using Mapster;
@@ -16,6 +17,8 @@ namespace Application.DependencyInjection
             services.AddScoped<IManufacturerService, ManufacturerService>();
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IOrderService, OrderService>();
+            services.AddScoped<OrderQueryHandler>();
+            services.AddScoped<ProductQueryHandler>();
 
             TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductMapping).Assembly);
             TypeAdapterConfig.GlobalSettings.Scan(typeof(CartMapping).Assembly);

@@ -1,4 +1,5 @@
 ﻿using Application.Abstractions;
+using Application.DTOs.Order;
 using Application.DTOs.Pagination;
 using Application.DTOs.Product;
 using Application.Query;
@@ -10,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services
 {
-    public class ProductService(IRepository<Product> repository) : IProductService
+    public class ProductService(IRepository<Product> repository, ProductQueryHandler queryHandler) : IProductService
     {
         public async Task<ProductDto?> GetByIdAsync(int id)
         {
@@ -20,17 +21,8 @@ namespace Application.Services
 
         public async Task<ServiceResult<PagedResponse<ProductDto>>> GetFilteredAsync(ProductQueryParameters parameters)
         {
-            var queryBuilder = new ProductQueryBuilder(repository.AsQueryable());
-
-            var filteredQuery = queryBuilder.ApplyFilters(parameters);
-            var sortedQuery = ProductQueryBuilder.ApplySorting(filteredQuery, parameters.SortBy, parameters.SortOrder);
-
-            var totalCount = await sortedQuery.CountAsync();
-            var pagedQuery = ProductQueryBuilder.ApplyPagination(sortedQuery, parameters.PageNumber, parameters.PageSize);
-            var items = await pagedQuery.ProjectToType<ProductDto>().ToListAsync();
-
-            return ServiceResult<PagedResponse<ProductDto>>.Ok(
-                new PagedResponse<ProductDto>(items, totalCount, parameters.PageNumber, parameters.PageSize));
+            var page = await queryHandler.ExecuteAsync(parameters);
+            return ServiceResult<PagedResponse<ProductDto>>.Ok(page);
         }
 
         public async Task<List<ProductDto>> GetAllAsync()
