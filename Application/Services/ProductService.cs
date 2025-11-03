@@ -73,16 +73,5 @@ namespace Application.Services
 
             return true;
         }
-
-
-        private static long ToCents(decimal price)
-        {
-            return (long) decimal.Round(price * 100m);
-        }
-
-        private static decimal FromCents(long cents)
-        {
-            return cents / 100m;
-        }
     }
 }
