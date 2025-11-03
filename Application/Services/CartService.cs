@@ -51,13 +51,14 @@ public class CartService(
             }).ToList()
         };
 
+        await orderRepository.Add(order);
+        await orderRepository.SaveAsync();
+
         foreach (var cartItem in selectedItems)
         {
             cart.ProductItems.Remove(cartItem);
         }
 
-        await orderRepository.Add(order);
-        await orderRepository.SaveAsync();
         await cartRepository.SaveAsync();
 
         return ServiceResult<OrderDto>.Ok(order.Adapt<OrderDto>());
