@@ -10,7 +10,9 @@ namespace Domain.Models
         public required string Name { get; set; }
         [MaxLength(1024)]
         public string? Description { get; set; }
+        [Range(0, long.MaxValue)]
         public long PriceCents { get; set; }
+        [Range(0, int.MaxValue)]
         public int Stock { get; set; }
 
         public int ManufacturerId { get; set; }
