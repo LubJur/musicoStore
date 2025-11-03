@@ -32,7 +32,9 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> FilteredFetch([FromQuery] ProductQueryParameters parameters)
         {
             var entities = await service.GetFilteredAsync(parameters);
-            return entities.Success ? Ok(entities.Data) : NotFound();
+            return entities.Success 
+                ? Ok(entities.Data) 
+                : NotFound();
         }
 
         [HttpPut]

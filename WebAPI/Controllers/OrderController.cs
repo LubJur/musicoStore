@@ -14,7 +14,9 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> GetById(int id)
         {
             var result = await orderService.GetById(id);
-            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
+            return !result.Success 
+                ? FromServiceErrorResult(result) 
+                : Ok(result.Data);
         }
 
         [HttpGet]
@@ -22,7 +24,9 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> Fetch([FromQuery] OrderQueryParameters queryParameters)
         {
             var result = await orderService.Fetch(queryParameters);
-            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
+            return !result.Success 
+                ? FromServiceErrorResult(result) 
+                : Ok(result.Data);
         }
 
         [HttpPut]
@@ -30,7 +34,9 @@ namespace WebAPI.Controllers
         public async Task<IActionResult> ChangeOrderStatus(int id, [FromQuery] OrderStatus orderStatus)
         {
             var result = await orderService.ChangeOrderStatus(id, orderStatus);
-            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
+            return !result.Success 
+                ? FromServiceErrorResult(result) 
+                : Ok(result.Data);
         }
     }
 }
