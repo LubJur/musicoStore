@@ -11,6 +11,8 @@ A music instruments and accessories store.
     http://localhost:5069
    ```
 
+### Hardcoded bearer token: "Bearer YourHardcodedToken"
+
 ## Technical overview
 
 ### Used technologies and libraries
