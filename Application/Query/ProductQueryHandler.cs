@@ -1,5 +1,4 @@
 using Application.Abstractions;
-using Application.DTOs.Order;
 using Application.DTOs.Pagination;
 using Application.DTOs.Product;
 using Domain.Models;

@@ -1,5 +1,4 @@
 ﻿using Application.Abstractions;
-using Application.DTOs.Order;
 using Application.DTOs.Pagination;
 using Application.DTOs.Product;
 using Application.Query;
@@ -7,7 +6,6 @@ using Application.Services.Interfaces;
 using Application.Services.Result;
 using Domain.Models;
 using Mapster;
-using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services
 {

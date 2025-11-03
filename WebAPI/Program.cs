@@ -1,8 +1,6 @@
 using Application.DependencyInjection;
-using Application.Mappers;
 using DataAccessLayer.Data;
 using Infrastructure.DependencyInjection;
-using Mapster;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using WebAPI.Middleware;
