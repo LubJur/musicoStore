@@ -1,12 +1,9 @@
-using Application.Abstractions;
-using Application.Services;
-using Application.Services.Interfaces;
+using Application.DependencyInjection;
 using Application.Mappers;
 using DataAccessLayer.Data;
-using Domain.Models;
-using Infrastructure.Repository;
-using Microsoft.EntityFrameworkCore;
+using Infrastructure.DependencyInjection;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using WebAPI.Middleware;
 
@@ -27,23 +24,8 @@ builder.Services.AddDbContext<MusicoDbContext>(options =>
         .UseLazyLoadingProxies();
 });
 
-
-// Register Repositories
-builder.Services.AddScoped<IRepository<User>, BaseRepository<User>>();
-builder.Services.AddScoped<IRepository<Category>, BaseRepository<Category>>();
-builder.Services.AddScoped<IRepository<Manufacturer>, BaseRepository<Manufacturer>>();
-builder.Services.AddScoped<IRepository<Product>, BaseRepository<Product>>();
-builder.Services.AddScoped<IRepository<Cart>, BaseRepository<Cart>>();
-builder.Services.AddScoped<IRepository<Order>, BaseRepository<Order>>();
-
-// Register Services
-builder.Services.AddScoped<IUserService, UserService>();
-builder.Services.AddScoped<ICartService, CartService>();
-builder.Services.AddScoped<ICategoryService, CategoryService>();
-builder.Services.AddScoped<IManufacturerService, ManufacturerService>();
-builder.Services.AddScoped<IProductService, ProductService>();
-builder.Services.AddScoped<IOrderService, OrderService>();
-
+builder.Services.AddRepositories();
+builder.Services.AddServices();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -83,11 +65,6 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
-
-TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductMapping).Assembly);
-TypeAdapterConfig.GlobalSettings.Scan(typeof(CartMapping).Assembly);
-TypeAdapterConfig.GlobalSettings.Scan(typeof(OrderMapping).Assembly);
-TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductItemMapping).Assembly);
 
 var app = builder.Build();
 
