@@ -16,4 +16,4 @@ build:
    tags:
        - shared-fi
    script:
-       - dotnet build --configuration Development
+       - dotnet build --configuration Release
