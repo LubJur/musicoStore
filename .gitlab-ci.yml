@@ -16,4 +16,4 @@ build:
    tags:
        - shared-fi
    script:
-       - dotnet build --configuration Release
+       - dotnet build --configuration Release -warnaserror
