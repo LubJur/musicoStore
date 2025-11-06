@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  webapi:
+    build:
+      context: .
+      dockerfile: WebAPI/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - DatabasePath=/app_data/Musico.db
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app_data
