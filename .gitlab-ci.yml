@@ -5,7 +5,7 @@ variables:
    DOTNET_CLI_TELEMETRY_OPTOUT: "true"
 
 before_script:
-   - dotnet restore
+   - dotnet restore MusicoStore.sln
 
 stages:
    - build
@@ -16,4 +16,4 @@ build:
    tags:
        - shared-fi
    script:
-       - dotnet build --configuration Release -warnaserror
+       - dotnet build MusicoStore.sln --configuration Release -warnaserror --no-restore
