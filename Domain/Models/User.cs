@@ -12,7 +12,7 @@ public class User : BaseEntity
     [MaxLength(255)] public required string Surname { get; set; }
 
     public UserRole Role { get; set; }
-    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
+    public virtual ICollection<Order> Orders { get; set; } = [];
     public virtual Cart? Cart { get; set; }
     public virtual Address? Address { get; set; }
 }
