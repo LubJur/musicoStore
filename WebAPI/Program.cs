@@ -12,7 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<MusicoDbContext>(options =>
 {
     var folder = Environment.SpecialFolder.LocalApplicationData;
-    var dbPath = builder.Configuration.GetValue<string>("AppSettings:DatabasePath");
+    var dbPath = builder.Configuration["DatabasePath"];
     var path = Path.Combine(Environment.GetFolderPath(folder), dbPath ?? "Database.db");
 
     options
