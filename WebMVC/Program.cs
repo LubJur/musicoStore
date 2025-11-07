@@ -8,7 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<MvcIDbContext>(o =>
-    o.UseSqlite(builder.Configuration.GetConnectionString("Identity") ?? "Data Source=../data/MvcIdentity.db"));
+    o.UseSqlite(builder.Configuration.GetConnectionString("Identity") ?? "Data Source=../data/MvcIdentity.db",
+        x => x.MigrationsAssembly("DAL.MVC.Migrations.Sqlite")));
 
 builder.Services.AddIdentity<LocalIdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<MvcIDbContext>()
