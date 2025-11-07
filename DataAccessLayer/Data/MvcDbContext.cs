@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Data
 {
-    public class MvcIdentityDbContext(DbContextOptions<MvcIdentityDbContext> options) 
+    public class MvcIDbContext(DbContextOptions<MvcIDbContext> options) 
         : IdentityDbContext<LocalIdentityUser>(options)
     {
     }
