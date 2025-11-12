@@ -15,10 +15,11 @@ public class ImageController(IImageService service) : BaseController
         return !image.Success ? FromServiceErrorResult(image) : File(image.Data!,  "image/jpg");  // if image file is not empty is checked by service
     }
     
-    [HttpGet]
-    [Route("")]
-    public async Task<IActionResult> Store()
+    [HttpPost]
+    [Route("{productId}")]
+    public async Task<IActionResult> Store(int productId, IFormFile image)
     {
-        throw new NotImplementedException();
+        var savedAsName = await service.SaveImageAsync(productId, image);
+        return !savedAsName.Success ? FromServiceErrorResult(savedAsName) : Ok(savedAsName);
     }
 }
