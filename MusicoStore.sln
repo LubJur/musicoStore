@@ -21,6 +21,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestUtilities", "TestUtilit
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.Tests", "Application.Tests\Application.Tests.csproj", "{807F307B-EB80-40DE-BCCD-42E4166A5A0A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebMVC", "WebMVC\WebMVC.csproj", "{C06C1D0A-5818-49AC-A24A-B106E313F2DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL.MVC.Migrations.Sqlite", "DAL.MVC.Migrations.Sqlite\DAL.MVC.Migrations.Sqlite.csproj", "{5523E720-8C7C-4347-B153-13D3A04B00AD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -63,6 +67,14 @@ Global
 		{807F307B-EB80-40DE-BCCD-42E4166A5A0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{807F307B-EB80-40DE-BCCD-42E4166A5A0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{807F307B-EB80-40DE-BCCD-42E4166A5A0A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C06C1D0A-5818-49AC-A24A-B106E313F2DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C06C1D0A-5818-49AC-A24A-B106E313F2DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C06C1D0A-5818-49AC-A24A-B106E313F2DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C06C1D0A-5818-49AC-A24A-B106E313F2DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5523E720-8C7C-4347-B153-13D3A04B00AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5523E720-8C7C-4347-B153-13D3A04B00AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5523E720-8C7C-4347-B153-13D3A04B00AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5523E720-8C7C-4347-B153-13D3A04B00AD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
