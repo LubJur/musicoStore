@@ -23,9 +23,8 @@ public class ImageService : IImageService
             return ServiceResult<byte[]>.Fail(ServiceErrorType.BadRequest, "Image not found");
         }
         
-        if (image.Length == 0)
-            return ServiceResult<byte[]>.Fail(ServiceErrorType.InternalError, "Image file empty");
-        
-        return ServiceResult<byte[]>.Ok(image);
+        return image.Length == 0 ? 
+            ServiceResult<byte[]>.Fail(ServiceErrorType.InternalError, "Image file empty") : 
+            ServiceResult<byte[]>.Ok(image);
     }
 }
