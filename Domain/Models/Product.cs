@@ -20,5 +20,7 @@ namespace Domain.Models
 
         public int CategoryId { get; set; }
         public virtual Category? Category { get; set; }
+        [MaxLength(1024)]
+        public string? ImagePath { get; set; }
     }
 }
