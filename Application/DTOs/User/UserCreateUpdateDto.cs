@@ -1,0 +1,11 @@
+using Domain.Enums;
+
+namespace Application.DTOs.User;
+
+public class UserCreateUpdateDto
+{
+    public required string Email { get; set; }
+    public required string Name { get; set; }
+    public required string Surname { get; set; }
+    public UserRole Role { get; set; }
+}

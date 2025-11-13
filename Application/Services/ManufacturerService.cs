@@ -1,6 +1,8 @@
 ﻿using Application.Abstractions;
+using Application.DTOs;
 using Application.DTOs.Manufacturer;
 using Application.Services.Interfaces;
+using Application.Services.Result;
 using Domain.Models;
 using Mapster;
 
@@ -8,50 +10,53 @@ namespace Application.Services
 {
     public class ManufacturerService(IRepository<Manufacturer> repository) : IManufacturerService
     {
-        public async Task<ManufacturerDto?> GetByIdAsync(int id)
+        public async Task<ServiceResult<ManufacturerDto>> GetByIdAsync(int id)
         {
             var model = await repository.GetById(id);
-            return model?.Adapt<ManufacturerDto>();
+            return model != null
+                ? ServiceResult<ManufacturerDto>.Ok(model.Adapt<ManufacturerDto>())
+                : ServiceResult<ManufacturerDto>.Fail(ServiceErrorType.NotFound, "Manufacturer not found");
         }
 
-        public async Task<List<ManufacturerDto>> GetAllAsync()
+        public async Task<ServiceResult<ArrayResponseDto<ManufacturerDto>>> GetAllAsync()
         {
             var models = await repository.GetAllAsync();
-            return models.Adapt<List<ManufacturerDto>>();
+            return ServiceResult<ArrayResponseDto<ManufacturerDto>>.Ok(
+                new ArrayResponseDto<ManufacturerDto>(models.Adapt<List<ManufacturerDto>>()));
         }
 
-        public async Task<ManufacturerDto?> CreateAsync(ManufacturerBaseDto dto)
+        public async Task<ServiceResult<ManufacturerDto>> CreateAsync(ManufacturerBaseDto dto)
         {
             var model = dto.Adapt<Manufacturer>();
 
             var entity = await repository.Add(model);
             await repository.SaveAsync();
 
-            return entity.Entity.Adapt<ManufacturerDto>();
+            return ServiceResult<ManufacturerDto>.Ok(entity.Entity.Adapt<ManufacturerDto>());
         }
 
-        public async Task<bool> UpdateAsync(int id, ManufacturerBaseDto dto)
+        public async Task<ServiceResult<object>> UpdateAsync(int id, ManufacturerBaseDto dto)
         {
             var found = await repository.GetById(id);
             if (found == null)
-                return false;
+                return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "Manufacturer not found");
 
             dto.Adapt(found);
             await repository.SaveAsync();
 
-            return true;
+            return ServiceResult<object>.Ok(new { });
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public async Task<ServiceResult<object>> DeleteAsync(int id)
         {
             var found = await repository.GetById(id);
             if (found == null)
-                return false;
+                return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "Manufacturer not found");
 
             repository.Delete(found);
             await repository.SaveAsync();
 
-            return true;
+            return ServiceResult<object>.Ok(new { });
         }
     }
 }

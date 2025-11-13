@@ -1,17 +1,19 @@
-﻿using Application.DTOs.Category;
+using Application.DTOs;
+using Application.DTOs.Category;
+using Application.Services.Result;
 
 namespace Application.Services.Interfaces
 {
     public interface ICategoryService
     {
-        public Task<CategoryDto?> GetByIdAsync(int id);
+        public Task<ServiceResult<CategoryDto>> GetByIdAsync(int id);
 
-        public Task<List<CategoryDto>> GetAllAsync();
+        public Task<ServiceResult<ArrayResponseDto<CategoryDto>>> GetAllAsync();
 
-        public Task<CategoryDto?> CreateAsync(CategoryBaseDto dDto);
+        public Task<ServiceResult<CategoryDto>> CreateAsync(CategoryBaseDto dDto);
 
-        public Task<bool> UpdateAsync(int id, CategoryBaseDto dto);
+        public Task<ServiceResult<object>> UpdateAsync(int id, CategoryBaseDto dto);
 
-        public Task<bool> DeleteAsync(int id);
+        public Task<ServiceResult<object>> DeleteAsync(int id);
     }
 }

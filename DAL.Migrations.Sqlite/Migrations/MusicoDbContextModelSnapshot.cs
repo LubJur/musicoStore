@@ -28,12 +28,10 @@ namespace DAL.Migrations.Sqlite.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("City")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Country")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
@@ -41,7 +39,6 @@ namespace DAL.Migrations.Sqlite.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Street")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
@@ -49,7 +46,6 @@ namespace DAL.Migrations.Sqlite.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("ZipCode")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
@@ -154,6 +150,7 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -237,6 +234,7 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.Property<string>("Country")
                         .IsRequired()
+                        .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("Created")
@@ -244,6 +242,7 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -358,6 +357,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Description")
+                        .HasMaxLength(1024)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("ManufacturerId")
@@ -365,6 +365,7 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<long>("PriceCents")
@@ -372,6 +373,7 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.Property<string>("Sku")
                         .IsRequired()
+                        .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Stock")
@@ -814,7 +816,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                     b.HasOne("Domain.Models.User", "User")
                         .WithOne("Address")
                         .HasForeignKey("Domain.Models.Address", "UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
@@ -825,7 +827,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                     b.HasOne("Domain.Models.User", "User")
                         .WithOne("Cart")
                         .HasForeignKey("Domain.Models.Cart", "UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");

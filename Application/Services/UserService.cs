@@ -1,6 +1,8 @@
 using Application.Abstractions;
 using Application.DTOs;
+using Application.DTOs.User;
 using Application.Services.Interfaces;
+using Application.Services.Result;
 using Domain.Models;
 using Mapster;
 
@@ -8,19 +10,21 @@ namespace Application.Services;
 
 public class UserService(IRepository<User> userRepository) : IUserService
 {
-    public async Task<UserDto?> GetByIdAsync(int id)
+    public async Task<ServiceResult<UserDto>> GetByIdAsync(int id)
     {
         var user = await userRepository.GetById(id);
-        return user?.Adapt<UserDto>();
+        return user != null
+            ? ServiceResult<UserDto>.Ok(user.Adapt<UserDto>())
+            : ServiceResult<UserDto>.Fail(ServiceErrorType.NotFound, "User not found");
     }
 
-    public async Task<List<UserDto>> GetAllAsync()
+    public async Task<ServiceResult<ArrayResponseDto<UserDto>>> GetAllAsync()
     {
         var users = await userRepository.GetAllAsync();
-        return users.Adapt<List<UserDto>>();
+        return ServiceResult<ArrayResponseDto<UserDto>>.Ok(new ArrayResponseDto<UserDto>(users.Adapt<List<UserDto>>()));
     }
 
-    public async Task<UserDto?> CreateUserAsync(UserDto userDto)
+    public async Task<ServiceResult<UserDto>> CreateUserAsync(UserCreateUpdateDto userDto)
     {
         var newUser = userDto.Adapt<User>();
         newUser.Cart = new Cart();
@@ -28,38 +32,38 @@ public class UserService(IRepository<User> userRepository) : IUserService
         var user = await userRepository.Add(newUser);
         await userRepository.SaveAsync();
 
-        return user.Entity.Adapt<UserDto>();
+        return ServiceResult<UserDto>.Ok(user.Entity.Adapt<UserDto>());
     }
 
-    public async Task<bool> UpdateUserAsync(int id, UserDto userDto)
+    public async Task<ServiceResult<object>> UpdateUserAsync(int id, UserCreateUpdateDto userDto)
     {
         var found = await userRepository.GetById(id);
         if (found == null)
-            return false;
+            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found");
 
         userDto.Adapt(found);
         await userRepository.SaveAsync();
 
-        return true;
+        return ServiceResult<object>.Ok(new { });
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<ServiceResult<object>> DeleteAsync(int id)
     {
         var found = await userRepository.GetById(id);
         if (found == null)
-            return false;
+            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found");
 
         userRepository.Delete(found);
         await userRepository.SaveAsync();
 
-        return true;
+        return ServiceResult<object>.Ok(new { });
     }
 
-    public async Task<bool> UpdateUserAddress(int userId, AddressDto model)
+    public async Task<ServiceResult<object>> UpdateUserAddress(int userId, AddressDto model)
     {
         var user = await userRepository.GetById(userId);
         if (user == null)
-            return false;
+            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found");
 
         user.Address ??= new Address
         {
@@ -71,12 +75,14 @@ public class UserService(IRepository<User> userRepository) : IUserService
         };
         model.Adapt(user.Address);
         await userRepository.SaveAsync();
-        return true;
+        return ServiceResult<object>.Ok(new { });
     }
 
-    public async Task<AddressDto?> GetUserAddress(int userId)
+    public async Task<ServiceResult<AddressDto>> GetUserAddress(int userId)
     {
         var user = await userRepository.GetById(userId);
-        return user?.Address?.Adapt<AddressDto>();
+        return user?.Address != null
+            ? ServiceResult<AddressDto>.Ok(user.Address.Adapt<AddressDto>())
+            : ServiceResult<AddressDto>.Fail(ServiceErrorType.NotFound, "User address not found");
     }
 }
