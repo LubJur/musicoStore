@@ -65,7 +65,7 @@ namespace Application.Tests.Services
             var service = scope.ServiceProvider.GetRequiredService<IUserService>();
             var dto = await service.GetByIdAsync(999);
 
-            Assert.Null(dto);
+            Assert.Null(dto.Data);
         }
 
         [Fact]
