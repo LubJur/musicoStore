@@ -1,6 +1,6 @@
-using Application.DTOs;
 using Application.Services.Interfaces;
 using Application.Abstractions;
+using Application.DTOs.User;
 using Domain.Enums;
 using Domain.Models;
 using Microsoft.Extensions.DependencyInjection;
@@ -45,10 +45,10 @@ namespace Application.Tests.Services
             var dto = await service.GetByIdAsync(42);
 
             Assert.NotNull(dto);
-            Assert.Equal("jane@example.com", dto!.Email);
-            Assert.Equal("Jane", dto.Name);
-            Assert.Equal("Doe", dto.Surname);
-            Assert.Equal(UserRole.Admin, dto.Role);
+            Assert.Equal("jane@example.com", dto.Data!.Email);
+            Assert.Equal("Jane", dto.Data!.Name);
+            Assert.Equal("Doe", dto.Data!.Surname);
+            Assert.Equal(UserRole.Admin, dto.Data!.Role);
         }
 
         [Fact]
@@ -78,7 +78,7 @@ namespace Application.Tests.Services
                 .AddScoped(repo)
                 .Create();
 
-            var payload = new UserDto
+            var payload = new UserCreateUpdateDto
             {
                 Email = "new@example.com",
                 Name = "New",
@@ -90,7 +90,7 @@ namespace Application.Tests.Services
             var service = scope.ServiceProvider.GetRequiredService<IUserService>();
             var ok = await service.UpdateUserAsync(1, payload);
 
-            Assert.False(ok);
+            Assert.False(ok.Success);
             await repo.DidNotReceive().SaveAsync();
         }
 
@@ -112,7 +112,7 @@ namespace Application.Tests.Services
                 .AddScoped(repo)
                 .Create();
 
-            var update = new UserDto
+            var update = new UserCreateUpdateDto
             {
                 Email = "new@example.com",
                 Name = "New",
@@ -124,7 +124,7 @@ namespace Application.Tests.Services
             var service = scope.ServiceProvider.GetRequiredService<IUserService>();
             var ok = await service.UpdateUserAsync(5, update);
 
-            Assert.True(ok);
+            Assert.True(ok.Success);
             Assert.Equal("new@example.com", found.Email);
             Assert.Equal("New", found.Name);
             Assert.Equal("Surname", found.Surname);
