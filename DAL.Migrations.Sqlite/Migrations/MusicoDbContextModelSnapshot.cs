@@ -360,6 +360,10 @@ namespace DAL.Migrations.Sqlite.Migrations
                         .HasMaxLength(1024)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ImagePath")
+                        .HasMaxLength(1024)
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("ManufacturerId")
                         .HasColumnType("INTEGER");
 
