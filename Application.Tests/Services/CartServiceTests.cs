@@ -101,7 +101,65 @@ public class CartServiceTests
         Assert.True(resultCart.Success);
         Assert.NotNull(resultCart.Data);
         Assert.NotNull(resultCart.Data.Items);
+        Assert.Single(resultCart.Data.Items); 
+        await cartRepo.Received(1).SaveAsync();
+    }
+    
+    [Fact]
+    public async Task ChangeProductQuantity_ReturnsCartWithChangedProductQuantity_WhenProductExistsInCart()
+    {
+        var userRepo = Substitute.For<IRepository<User>>();
+        var existingUser = new User
+        {
+            Id = 1,
+            Email = "john@yahoo.com",
+            Name = "John",
+            Surname = "Smith",
+            Role = UserRole.User,
+            Cart = new Cart()
+            {
+                ProductItems =
+                [
+                    new ProductItemInCart()
+                    {
+                        Id = 1,
+                        ProductId = 1,
+                        Quantity = 1
+                    }
+                ]
+            }
+        };
+        userRepo.GetById(1).Returns(existingUser);
+        
+        var productRepo = Substitute.For<IRepository<Product>>();
+        var existingProduct = new Product
+        {
+            Id = 1,
+            Name = "Guitar",
+            PriceCents = 0,
+            Sku = "someSku",
+            Stock = 2
+        };
+        productRepo.GetById(1).Returns(existingProduct);
+        
+        var cartRepo = Substitute.For<IRepository<Cart>>();
+        
+        var sp = _serviceProviderBuilder
+            .AddScoped(userRepo)
+            .AddScoped(productRepo)
+            .AddScoped(cartRepo)
+            .AddScoped(Substitute.For<IRepository<Order>>())
+            .Create();
+        using var scope = sp.CreateScope();
+        var service = scope.ServiceProvider.GetRequiredService<ICartService>();
+        
+        var resultCart = await service.ChangeProductQuantityInCart(1, 1, 2);
+        
+        Assert.True(resultCart.Success);
+        Assert.NotNull(resultCart.Data);
+        Assert.NotNull(resultCart.Data.Items);
         Assert.Single(resultCart.Data.Items);
+        Assert.Equal(2, resultCart.Data.Items.First().Quantity);
         await cartRepo.Received(1).SaveAsync();
     }
 }
