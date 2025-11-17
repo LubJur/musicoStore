@@ -2,7 +2,7 @@
 
 namespace Domain.Models
 {
-    public class Product : BaseEntity
+    public class Product : AuditableEntity
     {
         [MaxLength(255)]
         public required string Sku { get; set; }
