@@ -13,6 +13,7 @@ namespace DataAccessLayer.Data
         public DbSet<Address> Addresses { get; set; }
         public DbSet<ProductItemInCart> ProductItemsInCarts { get; set; }
         public DbSet<ProductItemInOrder> ProductItemsInOrders { get; set; }
+        public DbSet<RequestLog> RequestLogs { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
