@@ -91,8 +91,8 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
-app.UseMiddleware<TokenAuthenticationMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
+app.UseMiddleware<TokenAuthenticationMiddleware>();
 app.UseMiddleware<RequestTimingMiddleware>();
 app.UseMiddleware<ResponseTypeMiddleware>();
 
