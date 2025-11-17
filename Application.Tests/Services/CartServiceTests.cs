@@ -162,4 +162,48 @@ public class CartServiceTests
         Assert.Equal(2, resultCart.Data.Items.First().Quantity);
         await cartRepo.Received(1).SaveAsync();
     }
+    
+    
+    [Fact]
+    public async Task RemoveProductFromCart_ReturnsOk_WhenProductExistsInCart()
+    {
+        var userRepo = Substitute.For<IRepository<User>>();
+        var existingUser = new User
+        {
+            Id = 1,
+            Email = "john@yahoo.com",
+            Name = "John",
+            Surname = "Smith",
+            Role = UserRole.User,
+            Cart = new Cart()
+            {
+                ProductItems =
+                [
+                    new ProductItemInCart()
+                    {
+                        Id = 1,
+                        ProductId = 1,
+                        Quantity = 1
+                    }
+                ]
+            }
+        };
+        userRepo.GetById(1).Returns(existingUser);
+        
+        var cartRepo = Substitute.For<IRepository<Cart>>();
+        
+        var sp = _serviceProviderBuilder
+            .AddScoped(userRepo)
+            .AddScoped(Substitute.For<IRepository<Product>>())
+            .AddScoped(cartRepo)
+            .AddScoped(Substitute.For<IRepository<Order>>())
+            .Create();
+        using var scope = sp.CreateScope();
+        var service = scope.ServiceProvider.GetRequiredService<ICartService>();
+        
+        var resultCart = await service.RemoveProductFromCart(1, 1);
+        
+        Assert.True(resultCart.Success);
+        await cartRepo.Received(1).SaveAsync();
+    }
 }
