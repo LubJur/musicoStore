@@ -32,7 +32,7 @@ public class UserService(IRepository<User> userRepository) : IUserService
         var user = await userRepository.Add(newUser);
         await userRepository.SaveAsync();
 
-        return ServiceResult<UserDto>.Ok(user.Entity.Adapt<UserDto>());
+        return ServiceResult<UserDto>.Ok(user.Adapt<UserDto>());
     }
 
     public async Task<ServiceResult<object>> UpdateUserAsync(int id, UserCreateUpdateDto userDto)
