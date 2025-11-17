@@ -32,7 +32,7 @@ namespace Application.Services
             var entity = await repository.Add(model);
             await repository.SaveAsync();
 
-            return ServiceResult<CategoryDto>.Ok(entity.Entity.Adapt<CategoryDto>());
+            return ServiceResult<CategoryDto>.Ok(entity.Adapt<CategoryDto>());
         }
 
         public async Task<ServiceResult<object>> UpdateAsync(int id, CategoryBaseDto dto)

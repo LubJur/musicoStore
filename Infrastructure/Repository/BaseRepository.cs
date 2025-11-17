@@ -1,8 +1,7 @@
-﻿using Domain.Models;
+﻿using Application.Abstractions;
 using DataAccessLayer.Data;
-using Application.Abstractions;
+using Domain.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace Infrastructure.Repository
 {
@@ -10,9 +9,9 @@ namespace Infrastructure.Repository
     {
         private readonly DbSet<TEntity> _set = dbContext.Set<TEntity>();
 
-        public ValueTask<EntityEntry<TEntity>> Add(TEntity entity)
+        public async ValueTask<TEntity> Add(TEntity entity)
         {
-            return _set.AddAsync(entity);
+            return (await _set.AddAsync(entity)).Entity;
         }
 
         public void Delete(TEntity entity)

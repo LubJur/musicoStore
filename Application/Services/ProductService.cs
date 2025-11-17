@@ -40,7 +40,7 @@ namespace Application.Services
             var entity = await repository.Add(model);
             await repository.SaveAsync();
 
-            return ServiceResult<ProductDto>.Ok(entity.Entity.Adapt<ProductDto>());
+            return ServiceResult<ProductDto>.Ok(entity.Adapt<ProductDto>());
         }
 
         public async Task<ServiceResult<object>> UpdateAsync(int id, ProductCreateUpdateDto dto)
