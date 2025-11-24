@@ -2,29 +2,36 @@ using Application.DTOs.Product;
 using Application.Services.Interfaces;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
+using WebMVC.Models.Category;
+using WebMVC.Models.Product;
 
 namespace WebMVC.Controllers;
 
 [Route("category")]
 public class CategoryController(IProductService productService, ICategoryService categoryService) : Controller
 {
-    private readonly IProductService _productService = productService;
-    private readonly ICategoryService _categoryService = categoryService;
-
-    [HttpGet]
+    [HttpGet("{categoryId:int}")]
     public async Task<IActionResult> ProductsInCategory(int categoryId)
     {
-        var parameters = new ProductQueryParameters
+        var filter = new ProductQueryParameters
         {
-            Categories = [
-                
-            ]
+            CategoriesIds = [categoryId]
         };
-        var found = await _productService.GetFilteredAsync();
-        if (found.Success)
+        var found = await productService.GetFilteredAsync(filter);
+        
+        var categoryName = await categoryService.GetByIdAsync(categoryId);
+
+        if (!found.Success || !categoryName.Success || categoryName.Data == null)
         {
-            return View(found.Data.Adapt<>());
+            return NotFound();
         }
-        return NotFound();
+
+        var viewModel = new ProductsInCategoryViewModel
+        {
+            CategoryName = categoryName.Data.Name,
+            Products = found.Data!.Data.Adapt<List<ProductInListViewModel>>(),
+        };
+        
+        return View(viewModel);
     }
 }
