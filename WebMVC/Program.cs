@@ -1,6 +1,11 @@
+using Application.Abstractions;
+using Application.DependencyInjection;
 using Application.Mappers;
 using DataAccessLayer.Data;
 using Domain.Models;
+using Infrastructure.Auth;
+using Infrastructure.DependencyInjection;
+using Infrastructure.Interceptor;
 using Mapster;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -9,9 +14,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+#region MVC Identity
 builder.Services.AddDbContext<MvcIDbContext>(o =>
 {
-    var dbPath = builder.Configuration["DatabasePath"];
+    var dbPath = builder.Configuration["MVCDatabasePath"];
     
     o.UseSqlite(builder.Configuration.GetConnectionString("Identity") ?? $"Data Source={dbPath}",
         x => x.MigrationsAssembly("DAL.MVC.Migrations.Sqlite"));
@@ -22,8 +29,30 @@ builder.Services.AddIdentity<LocalIdentityUser, IdentityRole>()
     .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(o => { o.LoginPath = "/Account/Login"; });
+#endregion
 
-builder.Services.AddControllersWithViews();
+
+#region API initialization
+builder.Services.AddDbContext<MusicoDbContext>((sp, options) =>
+{
+    var folder = Environment.SpecialFolder.LocalApplicationData;
+    var dbPath = builder.Configuration["DatabasePath"];
+    var path = Path.Combine(Environment.GetFolderPath(folder), dbPath ?? "Database.db");
+    var interceptor = sp.GetRequiredService<AuditInterceptor>();
+
+    options
+        .UseSqlite($"Data Source={path}",
+            x => x.MigrationsAssembly("DAL.Migrations.Sqlite"))
+        .AddInterceptors(interceptor)
+        .LogTo(s => System.Diagnostics.Debug.WriteLine(s));
+});
+
+builder.Services.AddRepositories();
+builder.Services.AddServices();
+builder.Services.AddScoped<AuditInterceptor>();
+builder.Services.AddScoped<IUserContext, UserContext>();
+#endregion
+
 
 // MAPPING
 TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductInCategoryMapper).Assembly);
