@@ -1,5 +1,7 @@
+using Application.Mappers;
 using DataAccessLayer.Data;
 using Domain.Models;
+using Mapster;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,8 +10,12 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<MvcIDbContext>(o =>
-    o.UseSqlite(builder.Configuration.GetConnectionString("Identity") ?? "Data Source=../data/MvcIdentity.db",
-        x => x.MigrationsAssembly("DAL.MVC.Migrations.Sqlite")));
+{
+    var dbPath = builder.Configuration["DatabasePath"];
+    
+    o.UseSqlite(builder.Configuration.GetConnectionString("Identity") ?? $"Data Source={dbPath}",
+        x => x.MigrationsAssembly("DAL.MVC.Migrations.Sqlite"));
+});
 
 builder.Services.AddIdentity<LocalIdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<MvcIDbContext>()
@@ -19,6 +25,8 @@ builder.Services.ConfigureApplicationCookie(o => { o.LoginPath = "/Account/Login
 
 builder.Services.AddControllersWithViews();
 
+// MAPPING
+TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductInCategoryMapper).Assembly);
 
 var app = builder.Build();
 

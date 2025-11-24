@@ -1,0 +1,44 @@
+@using WebMVC.Models.Product
+@model WebMVC.Models.Category.ProductsInCategoryViewModel
+
+@{
+    var categoryName = Model.CategoryName;
+    var products = Model.Products.ToArray();
+    Layout = null;
+}
+
+@if (products.Length != 0)
+{
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+        </tr>
+        @foreach (var product in products)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Description</td>
+                <td>@product.Price</td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <h2>There are no products in this category.</h2>
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>title</title>
+</head>
+<body>
+<div>
+      
+</div>
+</body>
+</html>
