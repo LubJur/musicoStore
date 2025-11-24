@@ -38,6 +38,7 @@ public class ProductServiceTests
 
         var sp = _spBuilder
             .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
             .Create();
 
         using var scope = sp.CreateScope();
@@ -69,6 +70,7 @@ public class ProductServiceTests
 
         var sp = _spBuilder
             .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
             .Create();
 
         using var scope = sp.CreateScope();
@@ -93,6 +95,7 @@ public class ProductServiceTests
 
         var sp = _spBuilder
             .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
             .Create();
 
         using var scope = sp.CreateScope();
@@ -121,7 +124,10 @@ public class ProductServiceTests
             ManufacturerId = 1
         };
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
@@ -146,7 +152,10 @@ public class ProductServiceTests
             });
         repo.SaveAsync().Returns(Task.CompletedTask);
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
@@ -208,7 +217,10 @@ public class ProductServiceTests
             ManufacturerId = 3
         };
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
@@ -236,7 +248,10 @@ public class ProductServiceTests
         repo.GetById(99)
             .Returns(ValueTask.FromResult<Product?>(null));
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
@@ -257,7 +272,10 @@ public class ProductServiceTests
         repo.GetById(3)
             .Returns(ValueTask.FromResult<Product?>(found));
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
