@@ -89,7 +89,7 @@ namespace TestUtilities.TestData
                 Name = "Acoustic Guitar",
                 Description = "A high-quality acoustic guitar.",
                 PriceCents = 19999,
-                CategoryId = 1,
+                PrimaryCategoryId = 1,
                 ManufacturerId = 1
             };
             var product2 = new Product
@@ -99,7 +99,7 @@ namespace TestUtilities.TestData
                 Name = "Electric Piano",
                 Description = "A versatile electric piano.",
                 PriceCents = 49999,
-                CategoryId = 2,
+                PrimaryCategoryId = 2,
                 ManufacturerId = 2
             };
             var product3 = new Product
@@ -109,7 +109,7 @@ namespace TestUtilities.TestData
                 Name = "Drum Set",
                 Description = "A complete drum set for beginners.",
                 PriceCents = 29999,
-                CategoryId = 3,
+                PrimaryCategoryId = 3,
                 ManufacturerId = 3
             };
             return [product1, product2, product3];
