@@ -108,6 +108,7 @@ namespace DataAccessLayer.Data
         private static List<Product> PrepareProductModels(int amount)
         {
             var result = new List<Product>();
+            
             for (int i = 1; i <= amount; i++)
             {
                 result.Add(new Product
@@ -120,7 +121,7 @@ namespace DataAccessLayer.Data
                     PriceCents = F.Random.Number(1, 10000),
                     Stock = F.Random.Number(0, 100),
                     ManufacturerId = F.Random.Number(1, 10),
-                    CategoryId = F.Random.Number(1, CategoryNames.Length)
+                    PrimaryCategoryId = F.Random.Number(1, CategoryNames.Length)
                 });
             }
 

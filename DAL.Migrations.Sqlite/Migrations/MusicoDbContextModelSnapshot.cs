@@ -21,6 +21,21 @@ namespace DAL.Migrations.Sqlite.Migrations
                 .HasAnnotation("Proxies:CheckEquality", false)
                 .HasAnnotation("Proxies:LazyLoading", true);
 
+            modelBuilder.Entity("CategoryProduct", b =>
+                {
+                    b.Property<int>("CategoriesId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ProductsId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("CategoriesId", "ProductsId");
+
+                    b.HasIndex("ProductsId");
+
+                    b.ToTable("CategoryProduct");
+                });
+
             modelBuilder.Entity("Domain.Models.Address", b =>
                 {
                     b.Property<int>("Id")
@@ -350,9 +365,6 @@ namespace DAL.Migrations.Sqlite.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("INTEGER");
-
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
@@ -381,6 +393,9 @@ namespace DAL.Migrations.Sqlite.Migrations
                     b.Property<long>("PriceCents")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("PrimaryCategoryId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Sku")
                         .IsRequired()
                         .HasMaxLength(255)
@@ -400,8 +415,6 @@ namespace DAL.Migrations.Sqlite.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CategoryId");
-
                     b.HasIndex("ManufacturerId");
 
                     b.HasIndex("Sku")
@@ -413,13 +426,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 1,
-                            CategoryId = 11,
                             Created = new DateTime(2025, 10, 9, 12, 6, 1, 194, DateTimeKind.Utc).AddTicks(1183),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
                             ManufacturerId = 2,
                             Name = "Sleek Granite Soap",
                             PriceCents = 78L,
+                            PrimaryCategoryId = 11,
                             Sku = "4777627149882",
                             Stock = 27,
                             UpdateCount = 0
@@ -427,13 +440,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 2,
-                            CategoryId = 5,
                             Created = new DateTime(2025, 10, 9, 6, 52, 53, 209, DateTimeKind.Utc).AddTicks(9172),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "New ABC 13 9370, 13.3, 5th Gen CoreA5-8250U, 8GB RAM, 256GB SSD, power UHD Graphics, OS 10 Home, OS Office A & J 2016",
                             ManufacturerId = 10,
                             Name = "Incredible Metal Mouse",
                             PriceCents = 3434L,
+                            PrimaryCategoryId = 5,
                             Sku = "0161552860785",
                             Stock = 79,
                             UpdateCount = 0
@@ -441,13 +454,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 3,
-                            CategoryId = 7,
                             Created = new DateTime(2025, 10, 9, 20, 29, 42, 8, DateTimeKind.Utc).AddTicks(4066),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "The Apollotech B340 is an affordable wireless mouse with reliable connectivity, 12 months battery life and modern design",
                             ManufacturerId = 2,
                             Name = "Awesome Rubber Hat",
                             PriceCents = 3566L,
+                            PrimaryCategoryId = 7,
                             Sku = "0879108387180",
                             Stock = 61,
                             UpdateCount = 0
@@ -455,13 +468,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 4,
-                            CategoryId = 3,
                             Created = new DateTime(2025, 10, 9, 21, 16, 30, 928, DateTimeKind.Utc).AddTicks(6781),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
                             ManufacturerId = 10,
                             Name = "Handcrafted Granite Ball",
                             PriceCents = 170L,
+                            PrimaryCategoryId = 3,
                             Sku = "8919464155701",
                             Stock = 32,
                             UpdateCount = 0
@@ -469,13 +482,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 5,
-                            CategoryId = 11,
                             Created = new DateTime(2025, 10, 9, 14, 45, 1, 935, DateTimeKind.Utc).AddTicks(105),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "The slim & simple Maple Gaming Keyboard from Dev Byte comes with a sleek body and 7- Color RGB LED Back-lighting for smart functionality",
                             ManufacturerId = 7,
                             Name = "Awesome Cotton Towels",
                             PriceCents = 2368L,
+                            PrimaryCategoryId = 11,
                             Sku = "7250891880813",
                             Stock = 96,
                             UpdateCount = 0
@@ -483,13 +496,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 6,
-                            CategoryId = 11,
                             Created = new DateTime(2025, 10, 9, 7, 41, 50, 324, DateTimeKind.Utc).AddTicks(3033),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
                             ManufacturerId = 6,
                             Name = "Fantastic Cotton Keyboard",
                             PriceCents = 863L,
+                            PrimaryCategoryId = 11,
                             Sku = "3238732137115",
                             Stock = 64,
                             UpdateCount = 0
@@ -497,13 +510,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 7,
-                            CategoryId = 3,
                             Created = new DateTime(2025, 10, 9, 9, 19, 45, 713, DateTimeKind.Utc).AddTicks(9222),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "The Apollotech B340 is an affordable wireless mouse with reliable connectivity, 12 months battery life and modern design",
                             ManufacturerId = 2,
                             Name = "Handcrafted Plastic Shirt",
                             PriceCents = 3609L,
+                            PrimaryCategoryId = 3,
                             Sku = "6599473327195",
                             Stock = 5,
                             UpdateCount = 0
@@ -511,13 +524,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 8,
-                            CategoryId = 10,
                             Created = new DateTime(2025, 10, 9, 21, 20, 46, 482, DateTimeKind.Utc).AddTicks(4319),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
                             ManufacturerId = 5,
                             Name = "Handcrafted Fresh Tuna",
                             PriceCents = 6707L,
+                            PrimaryCategoryId = 10,
                             Sku = "4379513090614",
                             Stock = 68,
                             UpdateCount = 0
@@ -525,13 +538,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 9,
-                            CategoryId = 11,
                             Created = new DateTime(2025, 10, 9, 16, 15, 35, 841, DateTimeKind.Utc).AddTicks(855),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
                             ManufacturerId = 3,
                             Name = "Awesome Frozen Pizza",
                             PriceCents = 2635L,
+                            PrimaryCategoryId = 11,
                             Sku = "0091275475044",
                             Stock = 23,
                             UpdateCount = 0
@@ -539,13 +552,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 10,
-                            CategoryId = 9,
                             Created = new DateTime(2025, 10, 9, 3, 46, 3, 234, DateTimeKind.Utc).AddTicks(628),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
                             ManufacturerId = 8,
                             Name = "Generic Steel Gloves",
                             PriceCents = 3489L,
+                            PrimaryCategoryId = 9,
                             Sku = "3648663737092",
                             Stock = 28,
                             UpdateCount = 0
@@ -553,13 +566,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 11,
-                            CategoryId = 4,
                             Created = new DateTime(2025, 10, 9, 17, 36, 41, 653, DateTimeKind.Utc).AddTicks(5607),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "The Football Is Good For Training And Recreational Purposes",
                             ManufacturerId = 5,
                             Name = "Practical Soft Soap",
                             PriceCents = 7486L,
+                            PrimaryCategoryId = 4,
                             Sku = "1566944294985",
                             Stock = 38,
                             UpdateCount = 0
@@ -567,13 +580,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 12,
-                            CategoryId = 3,
                             Created = new DateTime(2025, 10, 9, 8, 39, 49, 705, DateTimeKind.Utc).AddTicks(3923),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Boston's most advanced compression wear technology increases muscle oxygenation, stabilizes active muscles",
                             ManufacturerId = 9,
                             Name = "Small Concrete Chicken",
                             PriceCents = 1387L,
+                            PrimaryCategoryId = 3,
                             Sku = "4794999415230",
                             Stock = 7,
                             UpdateCount = 0
@@ -581,13 +594,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 13,
-                            CategoryId = 3,
                             Created = new DateTime(2025, 10, 9, 8, 12, 44, 925, DateTimeKind.Utc).AddTicks(3893),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "The beautiful range of Apple Naturalé that has an exciting mix of natural ingredients. With the Goodness of 100% Natural Ingredients",
                             ManufacturerId = 8,
                             Name = "Gorgeous Frozen Hat",
                             PriceCents = 7619L,
+                            PrimaryCategoryId = 3,
                             Sku = "4310268246352",
                             Stock = 86,
                             UpdateCount = 0
@@ -595,13 +608,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 14,
-                            CategoryId = 5,
                             Created = new DateTime(2025, 10, 9, 23, 7, 49, 474, DateTimeKind.Utc).AddTicks(698),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "New ABC 13 9370, 13.3, 5th Gen CoreA5-8250U, 8GB RAM, 256GB SSD, power UHD Graphics, OS 10 Home, OS Office A & J 2016",
                             ManufacturerId = 8,
                             Name = "Sleek Granite Fish",
                             PriceCents = 10000L,
+                            PrimaryCategoryId = 5,
                             Sku = "7975763619727",
                             Stock = 40,
                             UpdateCount = 0
@@ -609,13 +622,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 15,
-                            CategoryId = 6,
                             Created = new DateTime(2025, 10, 9, 7, 47, 52, 663, DateTimeKind.Utc).AddTicks(2756),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "New range of formal shirts are designed keeping you in mind. With fits and styling that will make you stand apart",
                             ManufacturerId = 5,
                             Name = "Incredible Steel Bike",
                             PriceCents = 7049L,
+                            PrimaryCategoryId = 6,
                             Sku = "6987832196740",
                             Stock = 40,
                             UpdateCount = 0
@@ -623,13 +636,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 16,
-                            CategoryId = 10,
                             Created = new DateTime(2025, 10, 9, 11, 37, 26, 147, DateTimeKind.Utc).AddTicks(7370),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "The Nagasaki Lander is the trademarked name of several series of Nagasaki sport bikes, that started with the 1984 ABC800J",
                             ManufacturerId = 10,
                             Name = "Tasty Rubber Soap",
                             PriceCents = 480L,
+                            PrimaryCategoryId = 10,
                             Sku = "3662774983148",
                             Stock = 96,
                             UpdateCount = 0
@@ -637,13 +650,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 17,
-                            CategoryId = 6,
                             Created = new DateTime(2025, 10, 9, 1, 54, 22, 449, DateTimeKind.Utc).AddTicks(6045),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
                             ManufacturerId = 2,
                             Name = "Intelligent Wooden Hat",
                             PriceCents = 3109L,
+                            PrimaryCategoryId = 6,
                             Sku = "1398329391343",
                             Stock = 30,
                             UpdateCount = 0
@@ -651,13 +664,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 18,
-                            CategoryId = 5,
                             Created = new DateTime(2025, 10, 9, 20, 23, 23, 287, DateTimeKind.Utc).AddTicks(3466),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Ergonomic executive chair upholstered in bonded black leather and PVC padded seat and back for all-day comfort and support",
                             ManufacturerId = 7,
                             Name = "Generic Soft Mouse",
                             PriceCents = 2300L,
+                            PrimaryCategoryId = 5,
                             Sku = "1269364565740",
                             Stock = 28,
                             UpdateCount = 0
@@ -665,13 +678,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 19,
-                            CategoryId = 10,
                             Created = new DateTime(2025, 10, 9, 16, 45, 6, 310, DateTimeKind.Utc).AddTicks(4210),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "The slim & simple Maple Gaming Keyboard from Dev Byte comes with a sleek body and 7- Color RGB LED Back-lighting for smart functionality",
                             ManufacturerId = 4,
                             Name = "Practical Cotton Towels",
                             PriceCents = 9690L,
+                            PrimaryCategoryId = 10,
                             Sku = "9289876737635",
                             Stock = 10,
                             UpdateCount = 0
@@ -679,13 +692,13 @@ namespace DAL.Migrations.Sqlite.Migrations
                         new
                         {
                             Id = 20,
-                            CategoryId = 11,
                             Created = new DateTime(2025, 10, 9, 21, 39, 37, 903, DateTimeKind.Utc).AddTicks(4531),
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Description = "Carbonite web goalkeeper gloves are ergonomically designed to give easy fit",
                             ManufacturerId = 8,
                             Name = "Generic Granite Bacon",
                             PriceCents = 2685L,
+                            PrimaryCategoryId = 11,
                             Sku = "2559500508137",
                             Stock = 5,
                             UpdateCount = 0
@@ -904,6 +917,21 @@ namespace DAL.Migrations.Sqlite.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CategoryProduct", b =>
+                {
+                    b.HasOne("Domain.Models.Category", null)
+                        .WithMany()
+                        .HasForeignKey("CategoriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Models.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Domain.Models.Address", b =>
                 {
                     b.HasOne("Domain.Models.User", "User")
@@ -939,19 +967,11 @@ namespace DAL.Migrations.Sqlite.Migrations
 
             modelBuilder.Entity("Domain.Models.Product", b =>
                 {
-                    b.HasOne("Domain.Models.Category", "Category")
-                        .WithMany("Products")
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Domain.Models.Manufacturer", "Manufacturer")
                         .WithMany("Products")
                         .HasForeignKey("ManufacturerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.Navigation("Category");
 
                     b.Navigation("Manufacturer");
                 });
@@ -997,11 +1017,6 @@ namespace DAL.Migrations.Sqlite.Migrations
             modelBuilder.Entity("Domain.Models.Cart", b =>
                 {
                     b.Navigation("ProductItems");
-                });
-
-            modelBuilder.Entity("Domain.Models.Category", b =>
-                {
-                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("Domain.Models.Manufacturer", b =>
