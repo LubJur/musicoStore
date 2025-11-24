@@ -18,8 +18,9 @@ namespace Domain.Models
         public int ManufacturerId { get; set; }
         public virtual Manufacturer? Manufacturer { get; set; }
 
-        public int CategoryId { get; set; }
-        public virtual Category? Category { get; set; }
+        public int PrimaryCategoryId { get; set; }
+        public virtual ICollection<Category> Categories { get; set; } = [];
+        
         [MaxLength(1024)]
         public string? ImagePath { get; set; }
     }

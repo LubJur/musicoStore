@@ -30,10 +30,8 @@ namespace DataAccessLayer.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Product>()
-                .HasOne(p => p.Category)
-                .WithMany(m => m.Products)
-                .HasForeignKey(p => p.CategoryId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .HasMany(p => p.Categories)
+                .WithMany(c => c.Products);
 
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.User)
