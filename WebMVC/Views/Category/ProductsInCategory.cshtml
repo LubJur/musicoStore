@@ -13,6 +13,7 @@
 {
     <table>
         <tr>
+            <th>Image</th>
             <th>Name</th>
             <th>Description</th>
             <th>Price</th>
@@ -20,6 +21,7 @@
         @foreach (var product in products)
         {
             <tr>
+                <td><img src="/product-images/@product.ImagePath" alt="Product image"/></td>
                 <td>@product.Name</td>
                 <td>@product.Description</td>
                 <td>@product.Price</td>
