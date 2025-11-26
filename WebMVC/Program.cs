@@ -80,8 +80,10 @@ app.UseStaticFiles();
 app.UseStaticFiles(new StaticFileOptions()
 {
     FileProvider = new PhysicalFileProvider(
-        Path.Combine(builder.Environment.ContentRootPath, "../DataAccessLayer/ImageStorage")),
-        RequestPath = new PathString("/product-images")
+        Path.Combine(builder.Environment.ContentRootPath, 
+            builder.Configuration["ProductImagesDirectory"] ?? "../DataAccessLayer/ImageStorage")),
+    
+    RequestPath = new PathString("/product-images")
 });
 
 app.UseRouting();
