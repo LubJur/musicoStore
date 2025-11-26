@@ -55,9 +55,6 @@ builder.Services.AddScoped<IUserContext, UserContext>();
 #endregion
 
 
-// MAPPING
-TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductInCategoryMapper).Assembly);
-
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
