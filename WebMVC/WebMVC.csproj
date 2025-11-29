@@ -24,8 +24,4 @@
     <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Include="wwwroot\testi_image.jpg" />
-  </ItemGroup>
-
 </Project>
