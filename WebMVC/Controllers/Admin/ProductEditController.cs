@@ -1,0 +1,60 @@
+using Application.DTOs.Product;
+using Application.Services.Interfaces;
+using Mapster;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using WebMVC.Models;
+using WebMVC.Models.Product;
+
+namespace WebMVC.Controllers.Admin;
+
+[Route("admin/product")]
+public class ProductEditController(
+    IProductService productService, 
+    IManufacturerService manufacturerService,
+    ICategoryService categoryService) : Controller
+{
+    [HttpGet]
+    [Route("{id}")]
+    public async Task<IActionResult> Index(int id)
+    {
+        var foundProduct = await productService.GetByIdAsync(id);
+        if (!foundProduct.Success || foundProduct.Data == null)
+            return View("Error");
+        var product = foundProduct.Data;
+        var model = product.Adapt<ProductEditModel>();
+
+        var manufacturers = await manufacturerService.GetAllAsync();
+        if (!manufacturers.Success || manufacturers.Data == null)
+            return View("Error");
+        foreach (var manufacturer in manufacturers.Data.Items)
+            model.Manufacturers.Add(new SelectListItem(manufacturer.Name, manufacturer.Id.ToString()));
+        
+        var categories = await categoryService.GetAllAsync();
+        if (!categories.Success || categories.Data == null)
+            return View("Error");
+        foreach (var category in categories.Data.Items)
+            model.Categories.Add(new SelectListItem(category.Name, category.Id.ToString()));
+        
+        model.ManufacturerId = product.ManufacturerId.ToString();
+        model.PrimaryCategoryId = product.PrimaryCategoryId.ToString();
+        
+        return View("~/Views/Admin/ProductEdit.cshtml", model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(ProductEditModel model)
+    {
+        if (ModelState.IsValid)
+        {
+            var updateDto = model.Adapt<ProductCreateUpdateDto>();
+            
+            var updateResult = await productService.UpdateAsync(model.Id, updateDto);
+            if (!updateResult.Success)
+                return View("Error");
+        }
+        
+        return View("~/Views/Admin/ProductEdit.cshtml", model);
+    }
+
+}
