@@ -19,12 +19,12 @@ namespace Infrastructure.Repository
             _set.Remove(entity);
         }
 
-        public ValueTask<TEntity?> GetById(int id)
+        public virtual ValueTask<TEntity?> GetById(int id)
         {
             return _set.FindAsync(id);
         }
 
-        public Task<List<TEntity>> GetAllAsync()
+        public virtual Task<List<TEntity>> GetAllAsync()
         {
             return _set.ToListAsync();
         }

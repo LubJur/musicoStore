@@ -37,6 +37,16 @@ namespace Application.Services
         {
             var model = dto.Adapt<Product>();
 
+            ICollection<Category> categories = new List<Category>();
+            foreach (var categoryId in dto.CategoriesIds)
+            {
+                var category = await categoryRepository.GetById(categoryId);
+                if (category != null)
+                    categories.Add(category);
+            }
+
+            model.Categories = categories;
+            
             var entity = await productRepository.Add(model);
             await productRepository.SaveAsync();
 

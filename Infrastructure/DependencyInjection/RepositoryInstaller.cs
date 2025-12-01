@@ -1,4 +1,5 @@
 ﻿using Application.Abstractions;
+using Domain.Models;
 using Infrastructure.Repository;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -8,6 +9,7 @@ namespace Infrastructure.DependencyInjection
     {
         public static IServiceCollection AddRepositories(this IServiceCollection services)
         {
+            services.AddScoped(typeof(IRepository<Product>), typeof(ProductRepository));
             services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
             return services;
         }
