@@ -25,8 +25,9 @@ public class ProductEditModel
     public List<SelectListItem> Manufacturers { get; set; } = [];
     
     public required string PrimaryCategoryId { get; set; }
-    public required IEnumerable<string> CategoriesIds { get; set; }
+    public required IEnumerable<string>? CategoriesIds { get; set; }
     public List<SelectListItem> Categories { get; set; } = [];
     
     public string? ImagePath { get; set; }
+    public IFormFile? InputImage { get; set; }
 }

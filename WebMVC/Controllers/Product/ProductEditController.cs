@@ -11,7 +11,8 @@ namespace WebMVC.Controllers.Product;
 public class ProductEditController(
     IProductService productService, 
     IManufacturerService manufacturerService,
-    ICategoryService categoryService) : Controller
+    ICategoryService categoryService,
+    IImageService imageService) : Controller
 {
     [HttpGet]
     [Route("{id}")]
@@ -38,7 +39,7 @@ public class ProductEditController(
         model.ManufacturerId = product.ManufacturerId.ToString();
         model.PrimaryCategoryId = product.PrimaryCategoryId.ToString();
         
-        return View("~/Views/Product/ProductEdit.cshtml", model);
+        return View("~/Views/Product/Edit.cshtml", model);
     }
 
     [HttpPost]
@@ -46,13 +47,23 @@ public class ProductEditController(
     {
         if (ModelState.IsValid)
         {
+            model.CategoriesIds ??= [];
+            if (model.InputImage != null)
+            {
+                var imageSaveResult = await imageService.SaveImageAsync(model.Id, model.InputImage);
+                if (!imageSaveResult.Success)
+                    return View("Error");
+            }
+            
             var updateDto = model.Adapt<ProductCreateUpdateDto>();
             
             var updateResult = await productService.UpdateAsync(model.Id, updateDto);
             if (!updateResult.Success)
                 return View("Error");
+            
+            return RedirectToAction("Product", "ProductDetail", new { id = model.Id });
         }
         
-        return View("~/Views/Product/ProductEdit.cshtml", model.Adapt<ProductEditModel>());
+        return View("Error");
     }
 }
