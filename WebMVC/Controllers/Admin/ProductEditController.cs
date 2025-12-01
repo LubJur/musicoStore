@@ -54,7 +54,6 @@ public class ProductEditController(
                 return View("Error");
         }
         
-        return View("~/Views/Admin/ProductEdit.cshtml", model);
+        return View("~/Views/Admin/ProductEdit.cshtml", model.Adapt<ProductEditModel>());
     }
-
 }
