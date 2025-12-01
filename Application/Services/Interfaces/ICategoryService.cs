@@ -10,6 +10,8 @@ namespace Application.Services.Interfaces
 
         public Task<ServiceResult<ArrayResponseDto<CategoryDto>>> GetAllAsync();
 
+        public Task<ServiceResult<ArrayResponseDto<CategoryDto>>> GetByIdsAsync(IEnumerable<int> ids);
+
         public Task<ServiceResult<CategoryDto>> CreateAsync(CategoryBaseDto dDto);
 
         public Task<ServiceResult<object>> UpdateAsync(int id, CategoryBaseDto dto);
