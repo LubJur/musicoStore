@@ -3,12 +3,11 @@ using Application.Services.Interfaces;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using WebMVC.Models;
 using WebMVC.Models.Product;
 
-namespace WebMVC.Controllers.Admin;
+namespace WebMVC.Controllers.Product;
 
-[Route("admin/product")]
+[Route("product/edit")]
 public class ProductEditController(
     IProductService productService, 
     IManufacturerService manufacturerService,
@@ -39,7 +38,7 @@ public class ProductEditController(
         model.ManufacturerId = product.ManufacturerId.ToString();
         model.PrimaryCategoryId = product.PrimaryCategoryId.ToString();
         
-        return View("~/Views/Admin/ProductEdit.cshtml", model);
+        return View("~/Views/Product/ProductEdit.cshtml", model);
     }
 
     [HttpPost]
@@ -54,6 +53,6 @@ public class ProductEditController(
                 return View("Error");
         }
         
-        return View("~/Views/Admin/ProductEdit.cshtml", model.Adapt<ProductEditModel>());
+        return View("~/Views/Product/ProductEdit.cshtml", model.Adapt<ProductEditModel>());
     }
 }
