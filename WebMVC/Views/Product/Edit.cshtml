@@ -22,9 +22,8 @@
 
                     <div class="text-center mb-4">
                         <img src="/product-images/@Model.ImagePath" alt="Product image" class="img-fluid rounded shadow-sm" style="max-height: 250px; object-fit: cover;" />
+                        <input asp-for="InputImage" type="file" />
                     </div>
-                    
-                    <input asp-for="InputImage" type="file" />
                     
                     <div class="col-md-6">
                         <label asp-for="Sku" class="form-label"></label>
