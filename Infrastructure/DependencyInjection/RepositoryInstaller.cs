@@ -10,6 +10,7 @@ namespace Infrastructure.DependencyInjection
         public static IServiceCollection AddRepositories(this IServiceCollection services)
         {
             services.AddScoped(typeof(IRepository<Product>), typeof(ProductRepository));
+            services.AddScoped(typeof(IRepository<Category>), typeof(CategoryRepository));
             services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
             return services;
         }
