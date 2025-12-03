@@ -5,15 +5,8 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace Infrastructure.Interceptor;
 
-public class AuditInterceptor : SaveChangesInterceptor
+public class AuditInterceptor(IUserContext user) : SaveChangesInterceptor
 {
-    private readonly IUserContext _user;
-
-    public AuditInterceptor(IUserContext user)
-    {
-        _user = user;
-    }
-
     public override InterceptionResult<int> SavingChanges(
         DbContextEventData eventData,
         InterceptionResult<int> result)
@@ -39,17 +32,17 @@ public class AuditInterceptor : SaveChangesInterceptor
 
         foreach (var entry in entries)
         {
-            var user = _user.UserId ?? "system";
+            var user1 = user.UserId ?? "system";
 
             switch (entry.State)
             {
                 case EntityState.Added:
                     entry.Entity.CreatedAt = DateTime.UtcNow;
-                    entry.Entity.CreatedBy = user;
+                    entry.Entity.CreatedBy = user1;
                     break;
                 case EntityState.Modified:
                     entry.Entity.UpdatedAt = DateTime.UtcNow;
-                    entry.Entity.UpdatedBy = user;
+                    entry.Entity.UpdatedBy = user1;
                     entry.Entity.UpdateCount++;
                     break;
                 case EntityState.Detached:
