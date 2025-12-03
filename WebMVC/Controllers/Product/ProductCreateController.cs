@@ -57,7 +57,6 @@ public class ProductCreateController(
 
 
         return await Index();
-        return View("~/Views/Product/Create.cshtml", model);
     }
 
     public IActionResult Create()
