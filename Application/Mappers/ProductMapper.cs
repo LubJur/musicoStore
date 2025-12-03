@@ -14,6 +14,12 @@ namespace Application.Mappers
 
             config.NewConfig<ProductDto, Product>()
                   .Map(d => d.PriceCents, s => ToCents(s.Price));
+            
+            config.NewConfig<Product, ProductCreateUpdateDto>()
+                  .Map(d => d.Price, s => FromCents(s.PriceCents));
+
+            config.NewConfig<ProductCreateUpdateDto, Product>()
+                  .Map(d => d.PriceCents, s => ToCents(s.Price));
         }
 
         static long ToCents(decimal price)

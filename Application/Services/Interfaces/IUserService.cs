@@ -1,18 +1,20 @@
 using Application.DTOs;
+using Application.DTOs.User;
+using Application.Services.Result;
 
 namespace Application.Services.Interfaces;
 
 public interface IUserService
 {
-    public Task<UserDto?> GetByIdAsync(int id);
+    public Task<ServiceResult<UserDto>> GetByIdAsync(int id);
 
-    public Task<List<UserDto>> GetAllAsync();
-    
-    public Task<UserDto?> CreateUserAsync(UserDto userDto);
+    public Task<ServiceResult<ArrayResponseDto<UserDto>>> GetAllAsync();
 
-    public Task<bool> UpdateUserAsync(int id, UserDto userDto);
-    
-    public Task<bool> DeleteAsync(int id);
-    Task<bool> UpdateUserAddress(int userId, AddressDto model);
-    Task<AddressDto?> GetUserAddress(int userId);
+    public Task<ServiceResult<UserDto>> CreateUserAsync(UserCreateUpdateDto userDto);
+
+    public Task<ServiceResult<object>> UpdateUserAsync(int id, UserCreateUpdateDto userDto);
+
+    public Task<ServiceResult<object>> DeleteAsync(int id);
+    Task<ServiceResult<object>> UpdateUserAddress(int userId, AddressDto model);
+    Task<ServiceResult<AddressDto>> GetUserAddress(int userId);
 }
