@@ -35,7 +35,7 @@ public class ProductCreateController(
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(ProductEditModel model)
+    public async Task<IActionResult> Create(ProductCreateModel model)
     {
         if (ModelState.IsValid)
         {
@@ -54,7 +54,13 @@ public class ProductCreateController(
             
             return RedirectToAction("Product", "ProductDetail", new { id = createResult.Data.Id});
         }
-        
-        return View("Error");
+
+
+        return await Index();
+    }
+
+    public IActionResult Create()
+    {
+        return View("~/Views/Product/Create.cshtml");
     }
 }

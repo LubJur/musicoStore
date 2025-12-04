@@ -18,6 +18,14 @@ namespace Application.Services
                 ? ServiceResult<CategoryDto>.Ok(model.Adapt<CategoryDto>())
                 : ServiceResult<CategoryDto>.Fail(ServiceErrorType.NotFound, "Category not found");
         }
+
+        public async Task<ServiceResult<CategoryDto>> GetCategoryWithProductsAsync(int id)
+        {
+            var model = await repository.GetById(id);
+            return model != null
+                ? ServiceResult<CategoryDto>.Ok(model.Adapt<CategoryProductDto>())
+                : ServiceResult<CategoryDto>.Fail(ServiceErrorType.NotFound, "Category not found");
+        }
         
         public async Task<ServiceResult<ArrayResponseDto<CategoryDto>>> GetByIdsAsync(IEnumerable<int> ids)
         {

@@ -45,6 +45,8 @@ public class ProductEditController(
     [HttpPost]
     public async Task<IActionResult> Edit(ProductEditModel model)
     {
+        //TODO: test removal of categories, if edited with 0 categories it should save like that and remove
+        // the product from these categories
         if (ModelState.IsValid)
         {
             model.CategoriesIds ??= [];
@@ -63,7 +65,12 @@ public class ProductEditController(
             
             return RedirectToAction("Product", "ProductDetail", new { id = model.Id });
         }
-        
-        return View("Error");
+
+        return RedirectToAction("Index", new { id = model.Id });
+    }
+
+    public IActionResult Edit()
+    {
+        return View("~/Views/Product/Edit.cshtml");
     }
 }
