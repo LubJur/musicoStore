@@ -15,6 +15,14 @@ namespace WebAPI.Controllers
             var result = await service.GetByIdAsync(id);
             return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
         }
+        
+        [HttpGet]
+        [Route("{id}/products")]
+        public async Task<IActionResult> GetByIdWithProducts(int id)
+        {
+            var result = await service.GetCategoryWithProductsAsync(id);
+            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
+        }
 
         [HttpGet]
         [Route("fetchAll")]

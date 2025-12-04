@@ -8,7 +8,11 @@ namespace Application.Services.Interfaces
     {
         public Task<ServiceResult<CategoryDto>> GetByIdAsync(int id);
 
+        public Task<ServiceResult<CategoryDto>> GetCategoryWithProductsAsync(int id);
+
         public Task<ServiceResult<ArrayResponseDto<CategoryDto>>> GetAllAsync();
+
+        public Task<ServiceResult<ArrayResponseDto<CategoryDto>>> GetByIdsAsync(IEnumerable<int> ids);
 
         public Task<ServiceResult<CategoryDto>> CreateAsync(CategoryBaseDto dDto);
 

@@ -15,7 +15,7 @@ namespace Application.Services.Interfaces
 
         public Task<ServiceResult<ProductDto>> CreateAsync(ProductCreateUpdateDto dDto);
 
-        public Task<ServiceResult<object>> UpdateAsync(int id, ProductCreateUpdateDto dto);
+        public Task<ServiceResult<object>> UpdateAsync(int id, ProductCreateUpdateDto updatedProduct);
 
         public Task<ServiceResult<object>> DeleteAsync(int id);
     }

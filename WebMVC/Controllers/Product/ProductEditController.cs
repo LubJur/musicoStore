@@ -1,0 +1,76 @@
+using Application.DTOs.Product;
+using Application.Services.Interfaces;
+using Mapster;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using WebMVC.Models.Product;
+
+namespace WebMVC.Controllers.Product;
+
+[Route("product/edit")]
+public class ProductEditController(
+    IProductService productService, 
+    IManufacturerService manufacturerService,
+    ICategoryService categoryService,
+    IImageService imageService) : Controller
+{
+    [HttpGet]
+    [Route("{id}")]
+    public async Task<IActionResult> Index(int id)
+    {
+        var foundProduct = await productService.GetByIdAsync(id);
+        if (!foundProduct.Success || foundProduct.Data == null)
+            return View("Error");
+        var product = foundProduct.Data;
+        var model = product.Adapt<ProductEditModel>();
+
+        var manufacturers = await manufacturerService.GetAllAsync();
+        if (!manufacturers.Success || manufacturers.Data == null)
+            return View("Error");
+        foreach (var manufacturer in manufacturers.Data.Items)
+            model.Manufacturers.Add(new SelectListItem(manufacturer.Name, manufacturer.Id.ToString()));
+        
+        var categories = await categoryService.GetAllAsync();
+        if (!categories.Success || categories.Data == null)
+            return View("Error");
+        foreach (var category in categories.Data.Items)
+            model.Categories.Add(new SelectListItem(category.Name, category.Id.ToString()));
+        
+        model.ManufacturerId = product.ManufacturerId.ToString();
+        model.PrimaryCategoryId = product.PrimaryCategoryId.ToString();
+        
+        return View("~/Views/Product/Edit.cshtml", model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(ProductEditModel model)
+    {
+        //TODO: test removal of categories, if edited with 0 categories it should save like that and remove
+        // the product from these categories
+        if (ModelState.IsValid)
+        {
+            model.CategoriesIds ??= [];
+            if (model.InputImage != null)
+            {
+                var imageSaveResult = await imageService.SaveImageAsync(model.Id, model.InputImage);
+                if (!imageSaveResult.Success)
+                    return View("Error");
+            }
+            
+            var updateDto = model.Adapt<ProductCreateUpdateDto>();
+            
+            var updateResult = await productService.UpdateAsync(model.Id, updateDto);
+            if (!updateResult.Success)
+                return View("Error");
+            
+            return RedirectToAction("Product", "ProductDetail", new { id = model.Id });
+        }
+
+        return RedirectToAction("Index", new { id = model.Id });
+    }
+
+    public IActionResult Edit()
+    {
+        return View("~/Views/Product/Edit.cshtml");
+    }
+}

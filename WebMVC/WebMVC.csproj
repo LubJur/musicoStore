@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="wwwroot\testi_image.jpg" />
+    <Folder Include="Pages\" />
   </ItemGroup>
 
 </Project>

@@ -5,6 +5,7 @@ using Application.Services.Interfaces;
 using Application.Services.Result;
 using Domain.Models;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services
 {
@@ -16,6 +17,23 @@ namespace Application.Services
             return model != null
                 ? ServiceResult<CategoryDto>.Ok(model.Adapt<CategoryDto>())
                 : ServiceResult<CategoryDto>.Fail(ServiceErrorType.NotFound, "Category not found");
+        }
+
+        public async Task<ServiceResult<CategoryDto>> GetCategoryWithProductsAsync(int id)
+        {
+            var model = await repository.GetById(id);
+            return model != null
+                ? ServiceResult<CategoryDto>.Ok(model.Adapt<CategoryProductDto>())
+                : ServiceResult<CategoryDto>.Fail(ServiceErrorType.NotFound, "Category not found");
+        }
+        
+        public async Task<ServiceResult<ArrayResponseDto<CategoryDto>>> GetByIdsAsync(IEnumerable<int> ids)
+        {
+            var models = await repository.AsQueryable()
+                .Where(c => ids.Contains(c.Id))
+                .ToListAsync();
+            return ServiceResult<ArrayResponseDto<CategoryDto>>.Ok(
+                    new ArrayResponseDto<CategoryDto>(models.Adapt<List<CategoryDto>>()));
         }
 
         public async Task<ServiceResult<ArrayResponseDto<CategoryDto>>> GetAllAsync()
