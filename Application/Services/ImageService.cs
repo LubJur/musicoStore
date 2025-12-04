@@ -3,20 +3,22 @@ using Application.Services.Interfaces;
 using Application.Services.Result;
 using Domain.Models;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
 
 namespace Application.Services;
 
 public class ImageService(
     IRepository<Product> productRepository,
-    string baseDirectoryPath = "../DataAccessLayer/ImageStorage") : IImageService
+    IConfiguration configuration) : IImageService
 {
-    private readonly HashSet<string> _allowedTypes = ["jpg", "png", "webp"];
+    private readonly string _baseDirectoryPath = configuration["ProductImagePath"] ?? "../DataAccessLayer/ImageStorage";
+    private readonly HashSet<string> _allowedTypes = ["jpg", "jpeg", "png", "webp"];
 
     public async Task<ServiceResult<byte[]>> GetByPathAsync(string path)
     {
-        var imagePath = Path.Combine(baseDirectoryPath, path);
+        var imagePath = Path.Combine(_baseDirectoryPath, path);
 
-        if (!imagePath.StartsWith(baseDirectoryPath))
+        if (!imagePath.StartsWith(_baseDirectoryPath))
             return ServiceResult<byte[]>.Fail(ServiceErrorType.BadRequest, "Path outside of allowed directory");
 
         byte[] image;
@@ -48,7 +50,7 @@ public class ImageService(
             return ServiceResult<string>.Fail(ServiceErrorType.BadRequest, "File type not allowed");
 
         var fileName = Guid.NewGuid() + "." + type;
-        var imagePath = Path.Combine(baseDirectoryPath, fileName);
+        var imagePath = Path.Combine(_baseDirectoryPath, fileName);
         
         try
         {

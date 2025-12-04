@@ -1,23 +1,63 @@
+using Application.Abstractions;
+using Application.DependencyInjection;
+using Application.Mappers;
 using DataAccessLayer.Data;
 using Domain.Models;
+using Infrastructure.Auth;
+using Infrastructure.DependencyInjection;
+using Infrastructure.Interceptor;
+using Mapster;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+#region MVC Identity
 builder.Services.AddDbContext<MvcIDbContext>(o =>
-    o.UseSqlite(builder.Configuration.GetConnectionString("Identity") ?? "Data Source=../data/MvcIdentity.db",
-        x => x.MigrationsAssembly("DAL.MVC.Migrations.Sqlite")));
+{
+    var connectionString = builder.Configuration.GetConnectionString("IdentityDbConnection");
+    if (connectionString == null)
+        throw new Exception("IdentityDbConnection not set");
+    connectionString = connectionString.Replace("{AppRoot}", builder.Environment.ContentRootPath);
+    
+    o.UseSqlite(connectionString,
+        x => x.MigrationsAssembly("DAL.MVC.Migrations.Sqlite"));
+});
 
 builder.Services.AddIdentity<LocalIdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<MvcIDbContext>()
     .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(o => { o.LoginPath = "/Account/Login"; });
+#endregion
 
-builder.Services.AddControllersWithViews();
+
+#region API initialization
+builder.Services.AddDbContext<MusicoDbContext>((sp, options) =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("ApiDbConnection");
+    if (connectionString == null)
+        throw new Exception("ApiDbConnection not set");
+    connectionString = connectionString.Replace("{AppRoot}", builder.Environment.ContentRootPath);
+    
+    var interceptor = sp.GetRequiredService<AuditInterceptor>();
+
+    options
+        .UseSqlite(connectionString,
+            x => x.MigrationsAssembly("DAL.Migrations.Sqlite"))
+        .AddInterceptors(interceptor)
+        .LogTo(s => System.Diagnostics.Debug.WriteLine(s));
+});
+
+builder.Services.AddRepositories();
+builder.Services.AddServices();
+builder.Services.AddScoped<AuditInterceptor>();
+builder.Services.AddScoped<IUserContext, UserContext>();
+#endregion
 
 
 var app = builder.Build();
@@ -38,6 +78,15 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+app.UseStaticFiles(new StaticFileOptions()
+{
+    FileProvider = new PhysicalFileProvider(
+        Path.Combine(builder.Environment.ContentRootPath, 
+            builder.Configuration["ProductImagesDirectory"] ?? "../DataAccessLayer/ImageStorage")),
+    
+    RequestPath = new PathString("/product-images")
+});
 
 app.UseRouting();
 
