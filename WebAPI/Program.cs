@@ -17,17 +17,18 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IUserContext, UserContext>();
 builder.Services.AddDbContext<MusicoDbContext>((sp, options) =>
 {
-    var folder = Environment.SpecialFolder.LocalApplicationData;
-    var dbPath = builder.Configuration["DatabasePath"];
-    var path = Path.Combine(Environment.GetFolderPath(folder), dbPath ?? "Database.db");
+    var connectionString = builder.Configuration.GetConnectionString("ApiDbConnection");
+    if (connectionString == null)
+        throw new Exception("ApiDbConnection not set");
+    connectionString = connectionString.Replace("{AppRoot}", builder.Environment.ContentRootPath);
+    
     var interceptor = sp.GetRequiredService<AuditInterceptor>();
 
     options
-        .UseSqlite($"Data Source={path}",
+        .UseSqlite(connectionString,
             x => x.MigrationsAssembly("DAL.Migrations.Sqlite"))
         .AddInterceptors(interceptor)
-        .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
-        .UseLazyLoadingProxies();
+        .LogTo(s => System.Diagnostics.Debug.WriteLine(s));
 });
 
 builder.Services.AddRepositories();
