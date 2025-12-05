@@ -13,6 +13,7 @@ public class UserRepository(MusicoDbContext dbContext) : BaseRepository<User>(db
         return await _set
             .Include(u => u.Cart)
             .ThenInclude(c => c!.ProductItems)
+            .ThenInclude(pi => pi.Product)
             .FirstOrDefaultAsync(u => u.Id == id);
     }
 }

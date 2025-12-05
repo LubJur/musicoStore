@@ -44,11 +44,11 @@ public class CartService(
         {
             UserId = userId,
             OrderStatus = OrderStatus.Created,
-            Items = selectedItems.Select(i => new ProductItemInOrder
+            Items = [.. selectedItems.Select(i => new ProductItemInOrder
             {
                 ProductId = i.ProductId,
                 Quantity = i.Quantity
-            }).ToList()
+            })]
         };
 
         await orderRepository.Add(order);

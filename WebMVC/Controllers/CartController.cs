@@ -21,6 +21,7 @@ namespace WebMVC.Controllers
 
             if (identityUser == null)
             {
+                TempData["Error"] = "Please log in.";
                 return RedirectToAction("Login", "Account");
             }
 
@@ -54,6 +55,37 @@ namespace WebMVC.Controllers
             }
 
             return RedirectToAction("Index", "Catalog");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var identityUser = await userManager.GetUserAsync(User);
+
+            if (identityUser == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var allUsers = await userRepository.GetAllAsync();
+            var domainUser = allUsers.FirstOrDefault(u => u.IdentityId == identityUser.Id);
+
+            if (domainUser == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            var result = await cartService.GetByUserId(domainUser.Id);
+
+            if (result.Success)
+            {
+                return View(result.Data);
+            }
+            else
+            {
+                TempData["Error"] = result.ErrorMessage ?? "Could not retrieve cart.";
+                return View(new CartDto());
+            }
         }
     }
 }
