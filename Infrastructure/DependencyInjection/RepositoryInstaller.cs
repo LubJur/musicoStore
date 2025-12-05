@@ -11,6 +11,7 @@ namespace Infrastructure.DependencyInjection
         {
             services.AddScoped(typeof(IRepository<Product>), typeof(ProductRepository));
             services.AddScoped(typeof(IRepository<Category>), typeof(CategoryRepository));
+            services.AddScoped(typeof(IRepository<User>), typeof(UserRepository));
             services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
             return services;
         }
