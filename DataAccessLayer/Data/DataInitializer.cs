@@ -44,6 +44,7 @@ namespace DataAccessLayer.Data
                 result.Add(new User
                 {
                     Id = i,
+                    IdentityId = "FakeID",
                     Created = F.Date.Recent(refDate: RefDate),
                     Name = person.FirstName,
                     Surname = person.LastName,

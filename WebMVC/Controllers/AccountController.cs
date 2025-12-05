@@ -1,21 +1,18 @@
-﻿using Domain.Models;
+﻿using Application.DTOs.User;
+using Application.Services;
+using Application.Services.Interfaces;
+using Domain.Enums;
+using Domain.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using WebMVC.Models.Account;
 
 namespace WebMVC.Controllers
 {
-    public class AccountController : Controller
+    public class AccountController(UserManager<LocalIdentityUser> userManager, SignInManager<LocalIdentityUser> signInManager,
+        IUserService userService) : Controller
     {
-        private readonly UserManager<LocalIdentityUser> _userManager;
-        private readonly SignInManager<LocalIdentityUser> _signInManager;
-
-        public AccountController(UserManager<LocalIdentityUser> userManager, SignInManager<LocalIdentityUser> signInManager)
-        {
-            _userManager = userManager;
-            _signInManager = signInManager;
-        }
-
         public IActionResult Register()
         {
             return View();
@@ -26,14 +23,34 @@ namespace WebMVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email };
-                var result = await _userManager.CreateAsync(user, model.Password);
+                var identityUser = new LocalIdentityUser { UserName = model.Email, Email = model.Email };
+                var result = await userManager.CreateAsync(identityUser, model.Password);
 
                 if (result.Succeeded)
                 {
-                    await _signInManager.SignInAsync(user, isPersistent: false);
-                    // return RedirectToAction("Login", "Account");
-                    return RedirectToAction(nameof(Login), nameof(AccountController).Replace("Controller", ""));
+                    await userManager.AddClaimAsync(identityUser, new Claim("FirstName", model.Name));
+
+                    var userDto = new UserCreateUpdateDto
+                    {
+                        IdentityId = identityUser.Id,
+                        Email = model.Email,
+                        Name = model.Name,
+                        Surname = model.Surname,
+                        Role = Domain.Enums.UserRole.User
+                    };
+
+                    var createResult = await userService.CreateUserAsync(userDto);
+
+                    if (createResult.Success)
+                    {
+                        await signInManager.SignInAsync(identityUser, isPersistent: false);
+                        return RedirectToAction(nameof(HomeController.Index), "Home");
+                    }
+                    else
+                    {
+                        await userManager.DeleteAsync(identityUser);
+                        ModelState.AddModelError(string.Empty, "Failed to create user profile.");
+                    }
                 }
 
                 foreach (var error in result.Errors)
@@ -55,12 +72,11 @@ namespace WebMVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                var result = await _signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
+                var result = await signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
 
                 if (result.Succeeded)
                 {
-                    // return RedirectToAction("LoginSuccess", "Account");
-                    return RedirectToAction(nameof(LoginSuccess), nameof(AccountController).Replace("Controller", ""));
+                    return RedirectToAction(nameof(HomeController.Index), "Home");
                 }
 
                 ModelState.AddModelError(string.Empty, "Invalid login attempt.");
@@ -71,8 +87,7 @@ namespace WebMVC.Controllers
 
         public async Task<IActionResult> Logout()
         {
-            await _signInManager.SignOutAsync();
-            // return RedirectToAction("Index", "Home");
+            await signInManager.SignOutAsync();
             return RedirectToAction(nameof(HomeController.Index), nameof(HomeController).Replace("Controller", ""));
         }
 

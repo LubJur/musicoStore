@@ -5,6 +5,14 @@ namespace WebMVC.Models.Account
     public class RegisterViewModel
     {
         [Required]
+        [Display(Name = "First Name")]
+        public required string Name { get; set; }
+
+        [Required]
+        [Display(Name = "Last Name")]
+        public required string Surname { get; set; }
+
+        [Required]
         [EmailAddress]
         public required string Email { get; set; }
 
