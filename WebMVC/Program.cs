@@ -1,12 +1,11 @@
 using Application.Abstractions;
+using Application.Facades;
 using Application.DependencyInjection;
-using Application.Mappers;
 using DataAccessLayer.Data;
 using Domain.Models;
 using Infrastructure.Auth;
 using Infrastructure.DependencyInjection;
 using Infrastructure.Interceptor;
-using Mapster;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
@@ -19,9 +18,7 @@ builder.Services.AddControllersWithViews();
 #region MVC Identity
 builder.Services.AddDbContext<MvcIDbContext>(o =>
 {
-    var connectionString = builder.Configuration.GetConnectionString("IdentityDbConnection");
-    if (connectionString == null)
-        throw new Exception("IdentityDbConnection not set");
+    var connectionString = builder.Configuration.GetConnectionString("IdentityDbConnection") ?? throw new Exception("IdentityDbConnection not set");
     connectionString = connectionString.Replace("{AppRoot}", builder.Environment.ContentRootPath);
     
     o.UseSqlite(connectionString,
@@ -39,9 +36,7 @@ builder.Services.ConfigureApplicationCookie(o => { o.LoginPath = "/Account/Login
 #region API initialization
 builder.Services.AddDbContext<MusicoDbContext>((sp, options) =>
 {
-    var connectionString = builder.Configuration.GetConnectionString("ApiDbConnection");
-    if (connectionString == null)
-        throw new Exception("ApiDbConnection not set");
+    var connectionString = builder.Configuration.GetConnectionString("ApiDbConnection") ?? throw new Exception("ApiDbConnection not set");
     connectionString = connectionString.Replace("{AppRoot}", builder.Environment.ContentRootPath);
     
     var interceptor = sp.GetRequiredService<AuditInterceptor>();

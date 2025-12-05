@@ -1,21 +1,23 @@
+using Application.DTOs.Catalog;
+using Application.Facades;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using WebMVC.Models;
 
 namespace WebMVC.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController(ICatalogFacade catalogFacade) : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
+        public async Task<IActionResult> Index([FromQuery] CatalogIndexRequest request)
         {
-            _logger = logger;
-        }
+            var result = await catalogFacade.GetCatalogIndexAsync(request);
 
-        public IActionResult Index()
-        {
-            return View();
+            if (!result.Success || result.Data == null)
+            {
+                return View("Error");
+            }
+
+            return View(result.Data);
         }
 
         public IActionResult Privacy()

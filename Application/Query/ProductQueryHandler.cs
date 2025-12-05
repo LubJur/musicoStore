@@ -29,8 +29,19 @@ public class ProductQueryHandler(IRepository<Product> productRepository)
 
     private static IQueryable<Product> ApplyFilters(IQueryable<Product> query, ProductQueryParameters parameters)
     {
+        if (!string.IsNullOrWhiteSpace(parameters.SearchTerm))
+        {
+            var term = parameters.SearchTerm.Trim().ToLower();
+
+            query = query.Where(p =>
+                p.Name.ToLower().Contains(term)
+                || (p.Manufacturer != null && p.Manufacturer.Name.ToLower().Contains(term))
+                || p.Categories.Any(c => c.Name.ToLower().Contains(term))
+            );
+        }
+
         if (parameters.Sku != null)
-            query = query.Where(p =>p.Sku.Contains(parameters.Sku));
+            query = query.Where(p => p.Sku.Contains(parameters.Sku));
 
         if (parameters.Name != null)
             query = query.Where(p => p.Name.Contains(parameters.Name));

@@ -1,4 +1,5 @@
-﻿using Application.Mappers;
+﻿using Application.Facades;
+using Application.Mappers;
 using Application.Query;
 using Application.Services;
 using Application.Services.Interfaces;
@@ -18,6 +19,7 @@ namespace Application.DependencyInjection
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IOrderService, OrderService>();
             services.AddScoped<IImageService, ImageService>();
+            services.AddScoped<ICatalogFacade, CatalogFacade>();
             services.AddScoped<OrderQueryHandler>();
             services.AddScoped<ProductQueryHandler>();
 
