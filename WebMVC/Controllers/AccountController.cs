@@ -1,7 +1,6 @@
-﻿using Application.DTOs.User;
-using Application.Services;
+﻿using Application.DTOs;
+using Application.DTOs.User;
 using Application.Services.Interfaces;
-using Domain.Enums;
 using Domain.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -95,6 +94,98 @@ namespace WebMVC.Controllers
         {
             return View();
         }
-    }
 
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var identityUser = await userManager.GetUserAsync(User);
+            if (identityUser == null) return RedirectToAction("Login");
+
+            var userResult = await userService.GetByIdentityIdAsync(identityUser.Id);
+            if (!userResult.Success) return RedirectToAction("Index", "Home");
+            var userDto = userResult.Data;
+            if (userDto == null) return RedirectToAction("Login");
+
+            var addressResult = await userService.GetUserAddress(userDto.Id);
+
+            var model = new UserProfileViewModel
+            {
+                Email = userDto.Email,
+                Name = userDto.Name,
+                Surname = userDto.Surname,
+                Street = addressResult.Success ? addressResult.Data?.Street : "",
+                City = addressResult.Success ? addressResult.Data?.City : "",
+                ZipCode = addressResult.Success ? addressResult.Data?.ZipCode : "",
+                Country = addressResult.Success ? addressResult.Data?.Country : ""
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Index(UserProfileViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var identityUser = await userManager.GetUserAsync(User);
+            if (identityUser == null) return RedirectToAction("Login");
+
+            var userResult = await userService.GetByIdentityIdAsync(identityUser.Id);
+            if (!userResult.Success) return RedirectToAction("Index", "Home");
+            var currentUser = userResult.Data;
+            if (currentUser == null)
+            {
+                TempData["Error"] = "Failed to load the user.";
+                return View(model);
+            }
+
+            var updateUserDto = new UserCreateUpdateDto
+            {
+                IdentityId = identityUser.Id,
+                Email = currentUser.Email,
+                Role = currentUser.Role,
+                Name = model.Name,
+                Surname = model.Surname
+            };
+
+            var updateInfoResult = await userService.UpdateUserAsync(currentUser.Id, updateUserDto);
+
+            var addressDto = new AddressDto
+            {
+                Street = model.Street ?? "",
+                City = model.City ?? "",
+                ZipCode = model.ZipCode ?? "",
+                Country = model.Country ?? ""
+            };
+
+            var updateAddressResult = await userService.UpdateUserAddress(currentUser.Id, addressDto);
+
+            if (updateInfoResult.Success && updateAddressResult.Success)
+            {
+                TempData["Success"] = "Profile updated successfully!";
+                await RefreshUserCookie(identityUser, model.Name);
+            }
+            else
+            {
+                var errors = new List<string>();
+                if (!updateInfoResult.Success) errors.Add(updateInfoResult.ErrorMessage ?? "Failed to update profile info.");
+                if (!updateAddressResult.Success) errors.Add(updateAddressResult.ErrorMessage ?? "Failed to update address.");
+                TempData["Error"] = string.Join(" ", errors);
+            }
+
+            return View(model);
+        }
+
+        private async Task RefreshUserCookie(LocalIdentityUser user, string newFirstName)
+        {
+            var claims = await userManager.GetClaimsAsync(user);
+            var nameClaim = claims.FirstOrDefault(c => c.Type == "FirstName");
+            if (nameClaim != null)
+            {
+                await userManager.RemoveClaimAsync(user, nameClaim);
+            }
+            await userManager.AddClaimAsync(user, new Claim("FirstName", newFirstName));
+            await signInManager.RefreshSignInAsync(user);
+        }
+    }
 }
