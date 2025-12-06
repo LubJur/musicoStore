@@ -1,5 +1,4 @@
-﻿using Application.Abstractions;
-using Application.DTOs.Cart;
+﻿using Application.DTOs.Cart;
 using Application.DTOs.Order;
 using Application.Services.Interfaces;
 using Domain.Models;
@@ -13,27 +12,13 @@ namespace WebMVC.Controllers
     public class CartController(
         ICartService cartService,
         UserManager<LocalIdentityUser> userManager,
-        IRepository<User> userRepository) : Controller
+        IUserService userService) : Controller
     {
         [HttpPost]
         public async Task<IActionResult> AddToCart(int productId, string? returnUrl = null)
         {
-            // If I use GetDomainUserAsync() here it stops working for some reason
-            var identityUser = await userManager.GetUserAsync(User);
-
-            if (identityUser == null)
-            {
-                TempData["Error"] = "Please log in.";
-                return RedirectToAction("Login", "Account");
-            }
-
-            var allUsers = await userRepository.GetAllAsync();
-            var domainUser = allUsers.FirstOrDefault(u => u.IdentityId == identityUser.Id);
-
-            if (domainUser == null)
-            {
-                return RedirectToAction("Index", "Home");
-            }
+            var userId = await GetCurrentUserIdAsync();
+            if (userId == null) return RedirectToAction("Login", "Account");
 
             var request = new AddToCartRequestDto
             {
@@ -41,7 +26,7 @@ namespace WebMVC.Controllers
                 Quantity = 1
             };
 
-            var result = await cartService.AddProductToCart(domainUser.Id, request);
+            var result = await cartService.AddProductToCart(userId.Value, request);
             if (result.Success)
             {
                 TempData["Success"] = "Product added to cart successfully!";
@@ -62,10 +47,10 @@ namespace WebMVC.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var domainUser = await GetDomainUserAsync();
-            if (domainUser == null) return RedirectToAction("Login", "Account");
+            var userId = await GetCurrentUserIdAsync();
+            if (userId == null) return RedirectToAction("Login", "Account");
 
-            var result = await cartService.GetByUserId(domainUser.Id);
+            var result = await cartService.GetByUserId(userId.Value);
 
             if (result.Success)
             {
@@ -81,10 +66,10 @@ namespace WebMVC.Controllers
         [HttpPost]
         public async Task<IActionResult> IncreaseQuantity(int itemId, int currentQuantity)
         {
-            var user = await GetDomainUserAsync();
-            if (user == null) return RedirectToAction("Login", "Account");
+            var userId = await GetCurrentUserIdAsync();
+            if (userId == null) return RedirectToAction("Login", "Account");
 
-            var result = await cartService.ChangeProductQuantityInCart(user.Id, itemId, currentQuantity + 1);
+            var result = await cartService.ChangeProductQuantityInCart(userId.Value, itemId, currentQuantity + 1);
 
             if (!result.Success) TempData["Error"] = result.ErrorMessage;
 
@@ -94,15 +79,15 @@ namespace WebMVC.Controllers
         [HttpPost]
         public async Task<IActionResult> DecreaseQuantity(int itemId, int currentQuantity)
         {
-            var user = await GetDomainUserAsync();
-            if (user == null) return RedirectToAction("Login", "Account");
+            var userId = await GetCurrentUserIdAsync();
+            if (userId == null) return RedirectToAction("Login", "Account");
 
             if (currentQuantity <= 1)
             {
                 return await RemoveItem(itemId);
             }
 
-            var result = await cartService.ChangeProductQuantityInCart(user.Id, itemId, currentQuantity - 1);
+            var result = await cartService.ChangeProductQuantityInCart(userId.Value, itemId, currentQuantity - 1);
 
             if (!result.Success) TempData["Error"] = result.ErrorMessage;
 
@@ -112,10 +97,10 @@ namespace WebMVC.Controllers
         [HttpPost]
         public async Task<IActionResult> RemoveItem(int itemId)
         {
-            var user = await GetDomainUserAsync();
-            if (user == null) return RedirectToAction("Login", "Account");
+            var userId = await GetCurrentUserIdAsync();
+            if (userId == null) return RedirectToAction("Login", "Account");
 
-            var result = await cartService.RemoveProductFromCart(user.Id, itemId);
+            var result = await cartService.RemoveProductFromCart(userId.Value, itemId);
 
             if (result.Success)
                 TempData["Success"] = "Item removed from cart.";
@@ -128,10 +113,10 @@ namespace WebMVC.Controllers
         [HttpPost]
         public async Task<IActionResult> Checkout()
         {
-            var user = await GetDomainUserAsync();
-            if (user == null) return RedirectToAction("Login", "Account");
+            var userId = await GetCurrentUserIdAsync();
+            if (userId == null) return RedirectToAction("Login", "Account");
 
-            var cartResult = await cartService.GetByUserId(user.Id);
+            var cartResult = await cartService.GetByUserId(userId.Value);
 
             if (!cartResult.Success
                 || cartResult.Data == null
@@ -147,7 +132,7 @@ namespace WebMVC.Controllers
                 ItemIds = [.. cartResult.Data.Items.Select(i => i.Id)]
             };
 
-            var result = await cartService.CreateOrderFromCart(user.Id, orderRequest);
+            var result = await cartService.CreateOrderFromCart(userId.Value, orderRequest);
 
             if (result.Success)
             {
@@ -161,13 +146,19 @@ namespace WebMVC.Controllers
             }
         }
 
-        private async Task<User?> GetDomainUserAsync()
+        private async Task<int?> GetCurrentUserIdAsync()
         {
             var identityUser = await userManager.GetUserAsync(User);
             if (identityUser == null) return null;
 
-            var allUsers = await userRepository.GetAllAsync();
-            return allUsers.FirstOrDefault(u => u.IdentityId == identityUser.Id);
+            var result = await userService.GetByIdentityIdAsync(identityUser.Id);
+
+            if (result.Success)
+            {
+                return result.Data?.Id;
+            }
+
+            return null;
         }
     }
 }
