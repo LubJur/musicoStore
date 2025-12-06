@@ -21,10 +21,10 @@ public class OrderService(IRepository<Order> orderRepository, OrderQueryHandler 
             : ServiceResult<OrderDto>.Ok(order.Adapt<OrderDto>());
     }
 
-    public async Task<ServiceResult<PagedResponse<OrderOverviewDto>>> Fetch(OrderQueryParameters parameters)
+    public async Task<ServiceResult<PagedResponse<OrderDto>>> Fetch(OrderQueryParameters parameters)
     {
         var page = await queryHandler.ExecuteAsync(parameters);
-        return ServiceResult<PagedResponse<OrderOverviewDto>>.Ok(page);
+        return ServiceResult<PagedResponse<OrderDto>>.Ok(page);
     }
 
     public async Task<ServiceResult<OrderDto>> ChangeOrderStatus(int id, OrderStatus orderStatus)
