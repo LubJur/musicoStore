@@ -32,17 +32,33 @@
                                     Cart
                                 </a>
                             </li>
-                        }
-                    </ul>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Hello @(User.FindFirst("FirstName")?.Value ?? @UserManager.GetUserName(User))!
+                                </a>
 
-                    <ul class="navbar-nav">
-                        @if (SignInManager.IsSignedIn(User))
-                        {
-                            <li class="nav-item">
-                                <a asp-area="" class="nav-link text-dark">Hello @(User.FindFirst("FirstName")?.Value ?? @UserManager.GetUserName(User))!</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Logout">Logout</a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Orders" asp-action="Index">
+                                            <i class="bi bi-box-seam me-2"></i>My Orders
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item disabled" href="#">
+                                            <i class="bi bi-box-seam me-2"></i>My Account
+                                        </a>
+                                    </li>
+
+                                    <li><hr class="dropdown-divider"></li>
+
+                                    <li>
+                                        <a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout">
+                                            <i class="bi bi-box-seam me-2"></i>Logout
+                                        </a>
+                                    </li>
+                                </ul>
                             </li>
                         }
                         else
