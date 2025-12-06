@@ -57,6 +57,10 @@ public class CartService(
         foreach (var cartItem in selectedItems)
         {
             cart.ProductItems.Remove(cartItem);
+            if (cartItem.Product != null)
+            {
+                cartItem.Product.Stock -= cartItem.Quantity;
+            }
         }
 
         await cartRepository.SaveAsync();

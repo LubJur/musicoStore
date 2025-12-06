@@ -1,5 +1,6 @@
 ﻿using Application.Abstractions;
 using Application.DTOs.Cart;
+using Application.DTOs.Order;
 using Application.Services.Interfaces;
 using Domain.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -122,6 +123,42 @@ namespace WebMVC.Controllers
                 TempData["Error"] = result.ErrorMessage;
 
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Checkout()
+        {
+            var user = await GetDomainUserAsync();
+            if (user == null) return RedirectToAction("Login", "Account");
+
+            var cartResult = await cartService.GetByUserId(user.Id);
+
+            if (!cartResult.Success
+                || cartResult.Data == null
+                || cartResult.Data.Items == null
+                || !cartResult.Data.Items.Any())
+            {
+                TempData["Error"] = "Your cart is empty.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var orderRequest = new CreateOrderRequestDto
+            {
+                ItemIds = [.. cartResult.Data.Items.Select(i => i.Id)]
+            };
+
+            var result = await cartService.CreateOrderFromCart(user.Id, orderRequest);
+
+            if (result.Success)
+            {
+                TempData["Success"] = "Order placed successfully!";
+                return RedirectToAction("Index", "Orders");
+            }
+            else
+            {
+                TempData["Error"] = result.ErrorMessage;
+                return RedirectToAction(nameof(Index));
+            }
         }
 
         private async Task<User?> GetDomainUserAsync()
