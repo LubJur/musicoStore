@@ -1,0 +1,14 @@
+﻿@model dynamic
+<div class="mb-3">
+    <label class="form-label fw-bold">@Model.Title</label>
+    <div class="checkbox-list">
+        @foreach (var item in Model.Items)
+        {
+            bool isChecked = Model.Selected != null && System.Linq.Enumerable.Contains(Model.Selected, item.Id);
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="@Model.Name" value="@item.Id" id="@(Model.Name)_@item.Id" @(isChecked ? "checked" : "")>
+                <label class="form-check-label" for="@(Model.Name)_@item.Id">@item.Name</label>
+            </div>
+        }
+    </div>
+</div>

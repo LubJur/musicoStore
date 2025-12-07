@@ -4,6 +4,8 @@ namespace Application.DTOs.Product;
 
 public class ProductQueryParameters : PaginationParameters
 {
+    public string? SearchTerm { get; set; }
+
     public string? Sku { get; set; }
     
     public string? Name { get; set; }
