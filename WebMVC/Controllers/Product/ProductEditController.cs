@@ -33,8 +33,14 @@ public class ProductEditController(
         var categories = await categoryService.GetAllAsync();
         if (!categories.Success || categories.Data == null)
             return View("Error");
+        
+        var modelCategories = new List<SelectListItem>();
         foreach (var category in categories.Data.Items)
-            model.Categories.Add(new SelectListItem(category.Name, category.Id.ToString()));
+        {
+            var selected = foundProduct.Data.Categories.Any(x => x.Id == category.Id);
+            modelCategories.Add(new SelectListItem(category.Name, category.Id.ToString(), selected: selected));
+        }
+        model.Categories = modelCategories;
         
         model.ManufacturerId = product.ManufacturerId.ToString();
         model.PrimaryCategoryId = product.PrimaryCategoryId.ToString();
@@ -45,8 +51,6 @@ public class ProductEditController(
     [HttpPost]
     public async Task<IActionResult> Edit(ProductEditModel model)
     {
-        //TODO: test removal of categories, if edited with 0 categories it should save like that and remove
-        // the product from these categories
         if (ModelState.IsValid)
         {
             model.CategoriesIds ??= [];
