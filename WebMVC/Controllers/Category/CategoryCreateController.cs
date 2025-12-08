@@ -6,31 +6,26 @@ using WebMVC.Models.Category;
 
 namespace WebMVC.Controllers.Category;
 
-[Route("category")]
+[Route("category/create")]
 public class CategoryCreateController(ICategoryService categoryService) : Controller
 {
-    [Route("create")]
     [HttpGet]
     public IActionResult Index()
     {
-        var model = new CategoryNameViewModel();
+        var model = new CategoryCreateViewModel();
         
         return View("~/Views/Category/Create.cshtml", model);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(CategoryNameViewModel model)
+    public async Task<IActionResult> Create(CategoryCreateViewModel model)
     {
         var allCategories = await categoryService.GetAllAsync();
         if (!allCategories.Success || allCategories.Data == null)
-        {
             return View("Error");
-        }
 
         if (allCategories.Data.Items.Select(x => x.Name).Contains(model.Name))
-        {
             ModelState.AddModelError(nameof(model.Name), "This category already exists");
-        }
         
         if (ModelState.IsValid)
         {
