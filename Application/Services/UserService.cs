@@ -5,6 +5,7 @@ using Application.Services.Interfaces;
 using Application.Services.Result;
 using Domain.Models;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services;
 
@@ -84,5 +85,15 @@ public class UserService(IRepository<User> userRepository) : IUserService
         return user?.Address != null
             ? ServiceResult<AddressDto>.Ok(user.Address.Adapt<AddressDto>())
             : ServiceResult<AddressDto>.Fail(ServiceErrorType.NotFound, "User address not found");
+    }
+
+    public async Task<ServiceResult<UserDto>> GetByIdentityIdAsync(string identityId)
+    {
+        var user = await userRepository.AsQueryable()
+                                       .FirstOrDefaultAsync(u => u.IdentityId == identityId);
+
+        return user != null
+            ? ServiceResult<UserDto>.Ok(user.Adapt<UserDto>())
+            : ServiceResult<UserDto>.Fail(ServiceErrorType.NotFound, "User not found");
     }
 }

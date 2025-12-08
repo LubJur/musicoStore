@@ -142,9 +142,18 @@
                                             Details
                                         </a>
 
-                                        <button class="btn btn-success fw-bold d-flex align-items-center justify-content-center">
-                                            Buy
-                                        </button>
+                                        <form asp-controller="Cart"
+                                              asp-action="AddToCart"
+                                              method="post"
+                                              class="d-flex flex-grow-1">
+                                            <input type="hidden" name="productId" value="@item.Id" />
+
+                                            <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+
+                                            <button type="submit" class="btn btn-success fw-bold w-100 d-flex align-items-center justify-content-center">
+                                                Buy
+                                            </button>
+                                        </form>
                                     </div>
                                 </div>
                             </div>

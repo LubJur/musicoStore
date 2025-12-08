@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Application\Application.csproj" />
+    <ProjectReference Include="..\DAL.Migrations.Sqlite\DAL.Migrations.Sqlite.csproj" />
     <ProjectReference Include="..\DAL.MVC.Migrations.Sqlite\DAL.MVC.Migrations.Sqlite.csproj" />
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
     <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />

@@ -44,11 +44,11 @@ public class CartService(
         {
             UserId = userId,
             OrderStatus = OrderStatus.Created,
-            Items = selectedItems.Select(i => new ProductItemInOrder
+            Items = [.. selectedItems.Select(i => new ProductItemInOrder
             {
                 ProductId = i.ProductId,
                 Quantity = i.Quantity
-            }).ToList()
+            })]
         };
 
         await orderRepository.Add(order);
@@ -57,6 +57,10 @@ public class CartService(
         foreach (var cartItem in selectedItems)
         {
             cart.ProductItems.Remove(cartItem);
+            if (cartItem.Product != null)
+            {
+                cartItem.Product.Stock -= cartItem.Quantity;
+            }
         }
 
         await cartRepository.SaveAsync();

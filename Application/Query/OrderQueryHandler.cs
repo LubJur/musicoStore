@@ -10,7 +10,7 @@ namespace Application.Query;
 
 public class OrderQueryHandler(IRepository<Order> orderRepository)
 {
-    public async Task<PagedResponse<OrderOverviewDto>> ExecuteAsync(OrderQueryParameters parameters)
+    public async Task<PagedResponse<OrderDto>> ExecuteAsync(OrderQueryParameters parameters)
     {
         IQueryable<Order> query = orderRepository.AsQueryable()
             .Include(o => o.User)
@@ -21,9 +21,9 @@ public class OrderQueryHandler(IRepository<Order> orderRepository)
 
         var totalCount = await sortedQuery.CountAsync();
         var pagedQuery = ApplyPagination(sortedQuery, parameters.PageNumber, parameters.PageSize);
-        var items = await pagedQuery.ProjectToType<OrderOverviewDto>().ToListAsync();
-
-        return new PagedResponse<OrderOverviewDto>(items, totalCount, parameters.PageNumber, parameters.PageSize);
+        var entities = await pagedQuery.ToListAsync();
+        var items = entities.Adapt<List<OrderDto>>();
+        return new PagedResponse<OrderDto>(items, totalCount, parameters.PageNumber, parameters.PageSize);
     }
 
     private static IQueryable<Order> ApplyFilters(IQueryable<Order> query, OrderQueryParameters parameters)

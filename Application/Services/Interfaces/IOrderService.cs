@@ -8,6 +8,6 @@ namespace Application.Services.Interfaces;
 public interface IOrderService
 {
     Task<ServiceResult<OrderDto>> GetById(int id);
-    Task<ServiceResult<PagedResponse<OrderOverviewDto>>> Fetch(OrderQueryParameters queryParameters);
+    Task<ServiceResult<PagedResponse<OrderDto>>> Fetch(OrderQueryParameters queryParameters);
     Task<ServiceResult<OrderDto>> ChangeOrderStatus(int id, OrderStatus orderStatus);
 }

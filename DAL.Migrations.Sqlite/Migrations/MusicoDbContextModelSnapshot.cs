@@ -15,11 +15,7 @@ namespace DAL.Migrations.Sqlite.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.9")
-                .HasAnnotation("Proxies:ChangeTracking", false)
-                .HasAnnotation("Proxies:CheckEquality", false)
-                .HasAnnotation("Proxies:LazyLoading", true);
+            modelBuilder.HasAnnotation("ProductVersion", "9.0.10");
 
             modelBuilder.Entity("CategoryProduct", b =>
                 {
@@ -807,6 +803,11 @@ namespace DAL.Migrations.Sqlite.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("IdentityId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(255)
@@ -830,6 +831,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 1,
                             Created = new DateTime(2025, 10, 9, 1, 55, 9, 227, DateTimeKind.Utc).AddTicks(4638),
                             Email = "Rogelio_Hamill@hotmail.com",
+                            IdentityId = "FakeID",
                             Name = "Rogelio",
                             Role = 0,
                             Surname = "Hamill"
@@ -839,6 +841,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 2,
                             Created = new DateTime(2025, 10, 9, 4, 40, 43, 309, DateTimeKind.Utc).AddTicks(914),
                             Email = "Merle.Lakin@yahoo.com",
+                            IdentityId = "FakeID",
                             Name = "Merle",
                             Role = 0,
                             Surname = "Lakin"
@@ -848,6 +851,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 3,
                             Created = new DateTime(2025, 10, 9, 9, 36, 15, 42, DateTimeKind.Utc).AddTicks(910),
                             Email = "Richard.Wuckert@gmail.com",
+                            IdentityId = "FakeID",
                             Name = "Richard",
                             Role = 1,
                             Surname = "Wuckert"
@@ -857,6 +861,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 4,
                             Created = new DateTime(2025, 10, 9, 10, 4, 56, 461, DateTimeKind.Utc).AddTicks(4009),
                             Email = "Victoria_Satterfield67@gmail.com",
+                            IdentityId = "FakeID",
                             Name = "Victoria",
                             Role = 1,
                             Surname = "Satterfield"
@@ -866,6 +871,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 5,
                             Created = new DateTime(2025, 10, 9, 9, 46, 41, 961, DateTimeKind.Utc).AddTicks(6038),
                             Email = "Irene38@yahoo.com",
+                            IdentityId = "FakeID",
                             Name = "Irene",
                             Role = 1,
                             Surname = "Kiehn"
@@ -875,6 +881,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 6,
                             Created = new DateTime(2025, 10, 9, 9, 49, 42, 505, DateTimeKind.Utc).AddTicks(221),
                             Email = "Josephine.Schaefer79@yahoo.com",
+                            IdentityId = "FakeID",
                             Name = "Josephine",
                             Role = 1,
                             Surname = "Schaefer"
@@ -884,6 +891,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 7,
                             Created = new DateTime(2025, 10, 9, 10, 48, 11, 386, DateTimeKind.Utc).AddTicks(115),
                             Email = "Ora52@yahoo.com",
+                            IdentityId = "FakeID",
                             Name = "Ora",
                             Role = 0,
                             Surname = "Mante"
@@ -893,6 +901,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 8,
                             Created = new DateTime(2025, 10, 9, 7, 30, 15, 789, DateTimeKind.Utc).AddTicks(7077),
                             Email = "Willis.Thiel@yahoo.com",
+                            IdentityId = "FakeID",
                             Name = "Willis",
                             Role = 0,
                             Surname = "Thiel"
@@ -902,6 +911,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 9,
                             Created = new DateTime(2025, 10, 9, 7, 10, 1, 665, DateTimeKind.Utc).AddTicks(4135),
                             Email = "Gilbert.Roberts58@hotmail.com",
+                            IdentityId = "FakeID",
                             Name = "Gilbert",
                             Role = 1,
                             Surname = "Roberts"
@@ -911,6 +921,7 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Id = 10,
                             Created = new DateTime(2025, 10, 9, 3, 3, 49, 897, DateTimeKind.Utc).AddTicks(9334),
                             Email = "Trevor_Reinger@hotmail.com",
+                            IdentityId = "FakeID",
                             Name = "Trevor",
                             Role = 1,
                             Surname = "Reinger"

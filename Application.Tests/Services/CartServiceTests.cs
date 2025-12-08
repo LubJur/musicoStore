@@ -28,6 +28,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -61,6 +62,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -114,6 +116,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -153,6 +156,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -212,6 +216,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -266,6 +271,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -320,6 +326,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -364,6 +371,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -416,6 +424,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -485,6 +494,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",

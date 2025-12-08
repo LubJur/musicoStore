@@ -28,6 +28,7 @@ namespace Application.Tests.Services
             var existing = new User
             {
                 Id = 42,
+                IdentityId = "FakeID",
                 Email = "jane@example.com",
                 Name = "Jane",
                 Surname = "Doe",
@@ -81,6 +82,7 @@ namespace Application.Tests.Services
             var payload = new UserCreateUpdateDto
             {
                 Email = "new@example.com",
+                IdentityId = "FakeID",
                 Name = "New",
                 Surname = "Name",
                 Role = UserRole.User
@@ -101,6 +103,7 @@ namespace Application.Tests.Services
             var found = new User
             {
                 Id = 5,
+                IdentityId = "FakeID",
                 Email = "old@example.com",
                 Name = "Old",
                 Surname = "Name",
@@ -115,6 +118,7 @@ namespace Application.Tests.Services
             var update = new UserCreateUpdateDto
             {
                 Email = "new@example.com",
+                IdentityId = "FakeID",
                 Name = "New",
                 Surname = "Surname",
                 Role = UserRole.Admin

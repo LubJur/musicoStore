@@ -1,21 +1,17 @@
-﻿using Domain.Models;
+﻿using Application.DTOs;
+using Application.DTOs.User;
+using Application.Services.Interfaces;
+using Domain.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using WebMVC.Models.Account;
 
 namespace WebMVC.Controllers
 {
-    public class AccountController : Controller
+    public class AccountController(UserManager<LocalIdentityUser> userManager, SignInManager<LocalIdentityUser> signInManager,
+        IUserService userService) : Controller
     {
-        private readonly UserManager<LocalIdentityUser> _userManager;
-        private readonly SignInManager<LocalIdentityUser> _signInManager;
-
-        public AccountController(UserManager<LocalIdentityUser> userManager, SignInManager<LocalIdentityUser> signInManager)
-        {
-            _userManager = userManager;
-            _signInManager = signInManager;
-        }
-
         public IActionResult Register()
         {
             return View();
@@ -26,14 +22,34 @@ namespace WebMVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = new LocalIdentityUser { UserName = model.Email, Email = model.Email };
-                var result = await _userManager.CreateAsync(user, model.Password);
+                var identityUser = new LocalIdentityUser { UserName = model.Email, Email = model.Email };
+                var result = await userManager.CreateAsync(identityUser, model.Password);
 
                 if (result.Succeeded)
                 {
-                    await _signInManager.SignInAsync(user, isPersistent: false);
-                    // return RedirectToAction("Login", "Account");
-                    return RedirectToAction(nameof(Login), nameof(AccountController).Replace("Controller", ""));
+                    await userManager.AddClaimAsync(identityUser, new Claim("FirstName", model.Name));
+
+                    var userDto = new UserCreateUpdateDto
+                    {
+                        IdentityId = identityUser.Id,
+                        Email = model.Email,
+                        Name = model.Name,
+                        Surname = model.Surname,
+                        Role = Domain.Enums.UserRole.User
+                    };
+
+                    var createResult = await userService.CreateUserAsync(userDto);
+
+                    if (createResult.Success)
+                    {
+                        await signInManager.SignInAsync(identityUser, isPersistent: false);
+                        return RedirectToAction(nameof(HomeController.Index), "Home");
+                    }
+                    else
+                    {
+                        await userManager.DeleteAsync(identityUser);
+                        ModelState.AddModelError(string.Empty, "Failed to create user profile.");
+                    }
                 }
 
                 foreach (var error in result.Errors)
@@ -55,12 +71,11 @@ namespace WebMVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                var result = await _signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
+                var result = await signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
 
                 if (result.Succeeded)
                 {
-                    // return RedirectToAction("LoginSuccess", "Account");
-                    return RedirectToAction(nameof(LoginSuccess), nameof(AccountController).Replace("Controller", ""));
+                    return RedirectToAction(nameof(HomeController.Index), "Home");
                 }
 
                 ModelState.AddModelError(string.Empty, "Invalid login attempt.");
@@ -71,8 +86,7 @@ namespace WebMVC.Controllers
 
         public async Task<IActionResult> Logout()
         {
-            await _signInManager.SignOutAsync();
-            // return RedirectToAction("Index", "Home");
+            await signInManager.SignOutAsync();
             return RedirectToAction(nameof(HomeController.Index), nameof(HomeController).Replace("Controller", ""));
         }
 
@@ -80,6 +94,98 @@ namespace WebMVC.Controllers
         {
             return View();
         }
-    }
 
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var identityUser = await userManager.GetUserAsync(User);
+            if (identityUser == null) return RedirectToAction("Login");
+
+            var userResult = await userService.GetByIdentityIdAsync(identityUser.Id);
+            if (!userResult.Success) return RedirectToAction("Index", "Home");
+            var userDto = userResult.Data;
+            if (userDto == null) return RedirectToAction("Login");
+
+            var addressResult = await userService.GetUserAddress(userDto.Id);
+
+            var model = new UserProfileViewModel
+            {
+                Email = userDto.Email,
+                Name = userDto.Name,
+                Surname = userDto.Surname,
+                Street = addressResult.Success ? addressResult.Data?.Street : "",
+                City = addressResult.Success ? addressResult.Data?.City : "",
+                ZipCode = addressResult.Success ? addressResult.Data?.ZipCode : "",
+                Country = addressResult.Success ? addressResult.Data?.Country : ""
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Index(UserProfileViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var identityUser = await userManager.GetUserAsync(User);
+            if (identityUser == null) return RedirectToAction("Login");
+
+            var userResult = await userService.GetByIdentityIdAsync(identityUser.Id);
+            if (!userResult.Success) return RedirectToAction("Index", "Home");
+            var currentUser = userResult.Data;
+            if (currentUser == null)
+            {
+                TempData["Error"] = "Failed to load the user.";
+                return View(model);
+            }
+
+            var updateUserDto = new UserCreateUpdateDto
+            {
+                IdentityId = identityUser.Id,
+                Email = currentUser.Email,
+                Role = currentUser.Role,
+                Name = model.Name,
+                Surname = model.Surname
+            };
+
+            var updateInfoResult = await userService.UpdateUserAsync(currentUser.Id, updateUserDto);
+
+            var addressDto = new AddressDto
+            {
+                Street = model.Street ?? "",
+                City = model.City ?? "",
+                ZipCode = model.ZipCode ?? "",
+                Country = model.Country ?? ""
+            };
+
+            var updateAddressResult = await userService.UpdateUserAddress(currentUser.Id, addressDto);
+
+            if (updateInfoResult.Success && updateAddressResult.Success)
+            {
+                TempData["Success"] = "Profile updated successfully!";
+                await RefreshUserCookie(identityUser, model.Name);
+            }
+            else
+            {
+                var errors = new List<string>();
+                if (!updateInfoResult.Success) errors.Add(updateInfoResult.ErrorMessage ?? "Failed to update profile info.");
+                if (!updateAddressResult.Success) errors.Add(updateAddressResult.ErrorMessage ?? "Failed to update address.");
+                TempData["Error"] = string.Join(" ", errors);
+            }
+
+            return View(model);
+        }
+
+        private async Task RefreshUserCookie(LocalIdentityUser user, string newFirstName)
+        {
+            var claims = await userManager.GetClaimsAsync(user);
+            var nameClaim = claims.FirstOrDefault(c => c.Type == "FirstName");
+            if (nameClaim != null)
+            {
+                await userManager.RemoveClaimAsync(user, nameClaim);
+            }
+            await userManager.AddClaimAsync(user, new Claim("FirstName", newFirstName));
+            await signInManager.RefreshSignInAsync(user);
+        }
+    }
 }

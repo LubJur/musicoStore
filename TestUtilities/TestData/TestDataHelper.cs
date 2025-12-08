@@ -10,6 +10,7 @@ namespace TestUtilities.TestData
             var user1 = new User
             {
                 Id = 1,
+                IdentityId = "FakeID",
                 Email = "alice.admin@example.com",
                 Name = "Alice",
                 Surname = "Admin",
@@ -19,6 +20,7 @@ namespace TestUtilities.TestData
             var user2 = new User
             {
                 Id = 2,
+                IdentityId = "FakeID",
                 Email = "bob.user@example.com",
                 Name = "Bob",
                 Surname = "User",
@@ -28,6 +30,7 @@ namespace TestUtilities.TestData
             var user3 = new User
             {
                 Id = 3,
+                IdentityId = "FakeID",
                 Email = "carol.guest@example.com",
                 Name = "Carol",
                 Surname = "Guest",
