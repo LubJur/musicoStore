@@ -2,12 +2,13 @@ using Application.DTOs.Category;
 using Application.Services.Interfaces;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models.Category;
 
 namespace WebMVC.Controllers.Category;
 
 [Route("category/create")]
-public class CategoryCreateController(ICategoryService categoryService) : Controller
+public class CategoryCreateController(ICategoryService categoryService, IMemoryCache memoryCache) : Controller
 {
     [HttpGet]
     public IActionResult Index()
@@ -34,6 +35,12 @@ public class CategoryCreateController(ICategoryService categoryService) : Contro
             var createResult = await categoryService.CreateAsync(categoryDto);
             if (!createResult.Success || createResult.Data == null)
                 return View("Error");
+            
+            if (memoryCache.TryGetValue("catalogCancellationToken", out CancellationTokenSource? catalogCt))
+            {
+                await catalogCt!.CancelAsync();
+                memoryCache.Remove("catalogCancellationToken");
+            }
             
             return RedirectToAction("Index", "Home");
         }
