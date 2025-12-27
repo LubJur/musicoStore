@@ -3,6 +3,7 @@ using Application.Services.Interfaces;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models.Product;
 
 namespace WebMVC.Controllers.Product;
@@ -12,7 +13,9 @@ public class ProductEditController(
     IProductService productService, 
     IManufacturerService manufacturerService,
     ICategoryService categoryService,
-    IImageService imageService) : Controller
+    IImageService imageService,
+    IMemoryCache memoryCache
+    ) : Controller
 {
     [HttpGet]
     [Route("{id}")]
@@ -66,6 +69,8 @@ public class ProductEditController(
             var updateResult = await productService.UpdateAsync(model.Id, updateDto);
             if (!updateResult.Success)
                 return View("Error");
+            
+            memoryCache.Remove($"productDetail_{model.Id}");
             
             return RedirectToAction("Product", "ProductDetail", new { id = model.Id });
         }
