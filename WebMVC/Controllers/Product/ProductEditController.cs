@@ -71,7 +71,12 @@ public class ProductEditController(
                 return View("Error");
             
             memoryCache.Remove($"productDetail_{model.Id}");
-            
+            if (memoryCache.TryGetValue("catalogCancellationToken", out CancellationTokenSource? catalogCt))
+            {
+                await catalogCt!.CancelAsync(); // won't be null if it exists
+                memoryCache.Remove("catalogCancellationToken");
+            }
+
             return RedirectToAction("Product", "ProductDetail", new { id = model.Id });
         }
 
