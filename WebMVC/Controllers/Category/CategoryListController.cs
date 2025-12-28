@@ -1,11 +1,13 @@
 using Application.DTOs.Category;
 using Application.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models.Category;
 
 namespace WebMVC.Controllers.Category;
 
+[Authorize(Roles = "Admin")]
 [Route("categories")]
 public class CategoryListController(ICategoryService categoryService, IMemoryCache memoryCache) : Controller
 {

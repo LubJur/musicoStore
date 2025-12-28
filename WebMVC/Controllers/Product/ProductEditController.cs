@@ -1,6 +1,7 @@
 using Application.DTOs.Product;
 using Application.Services.Interfaces;
 using Mapster;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Caching.Memory;
@@ -8,6 +9,7 @@ using WebMVC.Models.Product;
 
 namespace WebMVC.Controllers.Product;
 
+[Authorize(Roles = "Admin")]
 [Route("product/edit")]
 public class ProductEditController(
     IProductService productService, 

@@ -1,12 +1,14 @@
 using Application.DTOs.Manufacturer;
 using Application.Services.Interfaces;
 using Mapster;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models.Manufacturer;
 
 namespace WebMVC.Controllers.Manufacturer;
 
+[Authorize(Roles = "Admin")]
 [Route("manufacturer/edit")]
 public class ManufacturerEditController(IManufacturerService manufacturerService, IMemoryCache memoryCache) : Controller
 {
