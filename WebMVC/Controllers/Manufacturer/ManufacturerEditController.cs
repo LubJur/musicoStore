@@ -2,12 +2,13 @@ using Application.DTOs.Manufacturer;
 using Application.Services.Interfaces;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models.Manufacturer;
 
 namespace WebMVC.Controllers.Manufacturer;
 
 [Route("manufacturer/edit")]
-public class ManufacturerEditController(IManufacturerService manufacturerService) : Controller
+public class ManufacturerEditController(IManufacturerService manufacturerService, IMemoryCache memoryCache) : Controller
 {
     [HttpGet]
     [Route("{id}")]
@@ -32,6 +33,12 @@ public class ManufacturerEditController(IManufacturerService manufacturerService
             var createResult = await manufacturerService.UpdateAsync(model.Id, manufacturerDto);
             if (!createResult.Success || createResult.Data == null)
                 return View("Error");
+            
+            if (memoryCache.TryGetValue("catalogCancellationToken", out CancellationTokenSource? catalogCt))
+            {
+                await catalogCt!.CancelAsync();
+                memoryCache.Remove("catalogCancellationToken");
+            }
             
             return RedirectToAction("Index", "Home");
         }

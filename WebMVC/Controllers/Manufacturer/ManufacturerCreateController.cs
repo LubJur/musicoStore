@@ -2,12 +2,13 @@ using Application.DTOs.Manufacturer;
 using Application.Services.Interfaces;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models.Manufacturer;
 
 namespace WebMVC.Controllers.Manufacturer;
 
 [Route("manufacturer/create")]
-public class ManufacturerCreateController(IManufacturerService manufacturerService) : Controller
+public class ManufacturerCreateController(IManufacturerService manufacturerService, IMemoryCache memoryCache) : Controller
 {
     [HttpGet]
     public IActionResult Index()
@@ -27,6 +28,12 @@ public class ManufacturerCreateController(IManufacturerService manufacturerServi
             var createResult = await manufacturerService.CreateAsync(manufacturerDto);
             if (!createResult.Success || createResult.Data == null)
                 return View("Error");
+            
+            if (memoryCache.TryGetValue("catalogCancellationToken", out CancellationTokenSource? catalogCt))
+            {
+                await catalogCt!.CancelAsync();
+                memoryCache.Remove("catalogCancellationToken");
+            }
             
             return RedirectToAction("Index", "Home");
         }
