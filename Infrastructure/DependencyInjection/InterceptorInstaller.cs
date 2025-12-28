@@ -1,14 +1,13 @@
 ﻿using Infrastructure.Interceptor;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Infrastructure.DependencyInjection
+namespace Infrastructure.DependencyInjection;
+
+public static class InterceptorInstaller
 {
-    public static class InterceptorInstaller
+    public static IServiceCollection AddInterceptors(this IServiceCollection services)
     {
-        public static IServiceCollection AddInterceptors(this IServiceCollection services)
-        {
-            services.AddScoped<AuditInterceptor>();
-            return services;
-        }
+        services.AddScoped<AuditInterceptor>();
+        return services;
     }
 }

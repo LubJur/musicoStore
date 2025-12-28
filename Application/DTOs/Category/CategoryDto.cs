@@ -1,7 +1,6 @@
-﻿namespace Application.DTOs.Category
+﻿namespace Application.DTOs.Category;
+
+public class CategoryDto : CategoryBaseDto
 {
-    public class CategoryDto : CategoryBaseDto
-    {
-        public int Id { get; set; }
-    }
+    public int Id { get; set; }
 }

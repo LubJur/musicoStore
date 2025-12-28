@@ -1,7 +1,6 @@
 using Application.Abstractions;
 using Application.DTOs.Cart;
 using Application.DTOs.Order;
-using Application.DTOs.Product;
 using Application.Services.Interfaces;
 using Domain.Enums;
 using Domain.Models;

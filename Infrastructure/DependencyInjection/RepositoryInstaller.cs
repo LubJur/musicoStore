@@ -3,17 +3,16 @@ using Domain.Models;
 using Infrastructure.Repository;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Infrastructure.DependencyInjection
+namespace Infrastructure.DependencyInjection;
+
+public static class RepositoryInstaller
 {
-    public static class RepositoryInstaller
+    public static IServiceCollection AddRepositories(this IServiceCollection services)
     {
-        public static IServiceCollection AddRepositories(this IServiceCollection services)
-        {
-            services.AddScoped(typeof(IRepository<Product>), typeof(ProductRepository));
-            services.AddScoped(typeof(IRepository<Category>), typeof(CategoryRepository));
-            services.AddScoped(typeof(IRepository<User>), typeof(UserRepository));
-            services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
-            return services;
-        }
+        services.AddScoped(typeof(IRepository<Product>), typeof(ProductRepository));
+        services.AddScoped(typeof(IRepository<Category>), typeof(CategoryRepository));
+        services.AddScoped(typeof(IRepository<User>), typeof(UserRepository));
+        services.AddScoped(typeof(IRepository<>), typeof(BaseRepository<>));
+        return services;
     }
 }
