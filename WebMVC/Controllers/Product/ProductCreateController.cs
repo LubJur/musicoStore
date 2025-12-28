@@ -3,6 +3,7 @@ using Application.Services.Interfaces;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models.Product;
 
 namespace WebMVC.Controllers.Product;
@@ -12,7 +13,9 @@ public class ProductCreateController(
     IProductService productService, 
     IManufacturerService manufacturerService,
     ICategoryService categoryService,
-    IImageService imageService) : Controller
+    IImageService imageService,
+    IMemoryCache memoryCache
+    ) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index()
@@ -50,6 +53,12 @@ public class ProductCreateController(
                 var imageSaveResult = await imageService.SaveImageAsync(createResult.Data.Id, model.InputImage);
                 if (!imageSaveResult.Success)
                     return View("Error");
+            }
+            
+            if (memoryCache.TryGetValue("catalogCancellationToken", out CancellationTokenSource? catalogCt))
+            {
+                await catalogCt!.CancelAsync();
+                memoryCache.Remove("catalogCancellationToken");
             }
             
             return RedirectToAction("Product", "ProductDetail", new { id = createResult.Data.Id});

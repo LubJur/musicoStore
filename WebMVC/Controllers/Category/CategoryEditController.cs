@@ -2,12 +2,13 @@ using Application.DTOs.Category;
 using Application.Services.Interfaces;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models.Category;
 
 namespace WebMVC.Controllers.Category;
 
 [Route("category/edit")]
-public class CategoryEditController(ICategoryService categoryService) : Controller
+public class CategoryEditController(ICategoryService categoryService, IMemoryCache memoryCache) : Controller
 {
     [HttpGet]
     [Route("{id}")]
@@ -41,6 +42,12 @@ public class CategoryEditController(ICategoryService categoryService) : Controll
             var createResult = await categoryService.UpdateAsync(model.Id, categoryDto);
             if (!createResult.Success || createResult.Data == null)
                 return View("Error");
+            
+            if (memoryCache.TryGetValue("catalogCancellationToken", out CancellationTokenSource? catalogCt))
+            {
+                await catalogCt!.CancelAsync();
+                memoryCache.Remove("catalogCancellationToken");
+            }
             
             return RedirectToAction("Index", "Home");
         }
