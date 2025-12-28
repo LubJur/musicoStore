@@ -36,7 +36,10 @@ namespace Application.Facades
 
                 Manufacturers = [.. manufacturers
                     .Where(m => request.SelectedManufacturerIds != null && request.SelectedManufacturerIds.Contains(m.Id))
-                    .Select(m => m.Name)]
+                    .Select(m => m.Name)],
+
+                SortBy = request.SortBy,
+                SortOrder = request.SortOrder
             };
 
             var pagedResult = await productService.GetFilteredAsync(queryParams);
@@ -60,7 +63,10 @@ namespace Application.Facades
 
                 CurrentPage = request.Page,
                 TotalPages = pagedResult.Data.TotalPages,
-                TotalRecords = pagedResult.Data.TotalRecords
+                TotalRecords = pagedResult.Data.TotalRecords,
+
+                SortBy = request.SortBy,
+                SortOrder = request.SortOrder
             });
         }
     }

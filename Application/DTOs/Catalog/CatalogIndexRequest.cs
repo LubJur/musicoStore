@@ -1,4 +1,6 @@
-﻿namespace Application.DTOs.Catalog
+﻿using Application.DTOs.Pagination;
+
+namespace Application.DTOs.Catalog
 {
     public class CatalogIndexRequest
     {
@@ -12,5 +14,8 @@
 
         public int[]? SelectedCategoryIds { get; set; }
         public int[]? SelectedManufacturerIds { get; set; }
+
+        public string? SortBy { get; set; }
+        public SortDirection SortOrder { get; set; } = SortDirection.Asc;
     }
 }
