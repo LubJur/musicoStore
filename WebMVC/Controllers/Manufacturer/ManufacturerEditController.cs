@@ -40,7 +40,7 @@ public class ManufacturerEditController(IManufacturerService manufacturerService
                 memoryCache.Remove("catalogCancellationToken");
             }
             
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "ManufacturerList");
         }
         
         return View("~/Views/Manufacturer/Edit.cshtml", model);
