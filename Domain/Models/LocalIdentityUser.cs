@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace Domain.Models
+namespace Domain.Models;
+
+public class LocalIdentityUser : IdentityUser
 {
-    public class LocalIdentityUser : IdentityUser
-    {
-    }
 }

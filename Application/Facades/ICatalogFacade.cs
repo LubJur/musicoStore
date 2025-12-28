@@ -1,10 +1,9 @@
 ﻿using Application.DTOs.Catalog;
 using Application.Services.Result;
 
-namespace Application.Facades
+namespace Application.Facades;
+
+public interface ICatalogFacade
 {
-    public interface ICatalogFacade
-    {
-        Task<ServiceResult<CatalogDto>> GetCatalogIndexAsync(CatalogIndexRequest request);
-    }
+    Task<ServiceResult<CatalogDto>> GetCatalogIndexAsync(CatalogIndexRequest request);
 }
