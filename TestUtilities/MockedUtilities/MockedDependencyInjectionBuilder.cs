@@ -4,51 +4,50 @@ using Infrastructure.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace TestUtilities.MockedUtilities
+namespace TestUtilities.MockedUtilities;
+
+public class MockedDependencyInjectionBuilder
 {
-    public class MockedDependencyInjectionBuilder
+    private IServiceCollection _serviceCollection = new ServiceCollection();
+
+    public MockedDependencyInjectionBuilder()
     {
-        private IServiceCollection _serviceCollection = new ServiceCollection();
+    }
 
-        public MockedDependencyInjectionBuilder()
-        {
-        }
+    public MockedDependencyInjectionBuilder AddMockdDBContext()
+    {
+        _serviceCollection = _serviceCollection
+            .AddDbContext<MusicoDbContext>(options => options
+                .UseInMemoryDatabase(MockedDbContext.RandomDBName));
 
-        public MockedDependencyInjectionBuilder AddMockdDBContext()
-        {
-            _serviceCollection = _serviceCollection
-                .AddDbContext<MusicoDbContext>(options => options
-                    .UseInMemoryDatabase(MockedDbContext.RandomDBName));
+        return this;
+    }
 
-            return this;
-        }
+    public MockedDependencyInjectionBuilder AddScoped<T>(T objectToRegister)
+        where T : class
+    {
+        _serviceCollection = _serviceCollection
+            .AddScoped<T>(_ => objectToRegister);
 
-        public MockedDependencyInjectionBuilder AddScoped<T>(T objectToRegister)
-            where T : class
-        {
-            _serviceCollection = _serviceCollection
-                .AddScoped<T>(_ => objectToRegister);
+        return this;
+    }
 
-            return this;
-        }
+    public MockedDependencyInjectionBuilder AddRepositories()
+    {
+        _serviceCollection = RepositoryInstaller.AddRepositories(_serviceCollection);
 
-        public MockedDependencyInjectionBuilder AddRepositories()
-        {
-            _serviceCollection = RepositoryInstaller.AddRepositories(_serviceCollection);
+        return this;
+    }
 
-            return this;
-        }
+    public MockedDependencyInjectionBuilder AddServices()
+    {
+        _serviceCollection = ServiceInstaller.AddServices(_serviceCollection);
 
-        public MockedDependencyInjectionBuilder AddServices()
-        {
-            _serviceCollection = ServiceInstaller.AddServices(_serviceCollection);
+        return this;
+    }
 
-            return this;
-        }
-
-        public ServiceProvider Create()
-        {
-            return _serviceCollection.BuildServiceProvider();
-        }
+    public ServiceProvider Create()
+    {
+        return _serviceCollection.BuildServiceProvider();
     }
 }

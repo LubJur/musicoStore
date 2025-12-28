@@ -1,7 +1,6 @@
-﻿namespace Application.DTOs.Order
+﻿namespace Application.DTOs.Order;
+
+public class CreateOrderRequestDto
 {
-    public class CreateOrderRequestDto
-    {
-        public IEnumerable<int> ItemIds { get; set; } = [];
-    }
+    public IEnumerable<int> ItemIds { get; set; } = [];
 }

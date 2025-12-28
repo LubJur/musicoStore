@@ -1,9 +1,8 @@
-﻿namespace Application.DTOs.Product
+﻿namespace Application.DTOs.Product;
+
+public class ProductReferenceDto
 {
-    public class ProductReferenceDto
-    {
-        public int Id { get; set; }
-        public required string Name { get; set; }
-        public decimal Price { get; set; }
-    }
+    public int Id { get; set; }
+    public required string Name { get; set; }
+    public decimal Price { get; set; }
 }

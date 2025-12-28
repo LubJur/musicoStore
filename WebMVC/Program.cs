@@ -1,5 +1,4 @@
 using Application.Abstractions;
-using Application.Facades;
 using Application.DependencyInjection;
 using DataAccessLayer.Data;
 using Domain.Models;
