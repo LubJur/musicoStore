@@ -54,7 +54,7 @@ public class CategoryListController(ICategoryService categoryService, IMemoryCac
                 memoryCache.Remove("catalogCancellationToken");
             }
             
-            model.Categories.Add(categoryDto);
+            model.Categories.Add(createResult.Data);
         }
         
         return View("~/Views/Category/List.cshtml", model);
