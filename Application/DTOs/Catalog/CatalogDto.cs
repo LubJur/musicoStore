@@ -1,5 +1,6 @@
 ﻿using Application.DTOs.Category;
 using Application.DTOs.Manufacturer;
+using Application.DTOs.Pagination;
 using Application.DTOs.Product;
 
 namespace Application.DTOs.Catalog
@@ -22,5 +23,8 @@ namespace Application.DTOs.Catalog
 
         public bool HasPreviousPage => CurrentPage > 1;
         public bool HasNextPage => CurrentPage < TotalPages;
+
+        public string? SortBy { get; set; }
+        public SortDirection SortOrder { get; set; }
     }
 }
