@@ -1,4 +1,5 @@
 ﻿@using Application.DTOs.Catalog
+@using Application.DTOs.Pagination
 @model CatalogDto
 
 @{
@@ -36,6 +37,9 @@
                 <div class="card-body">
                     <form asp-action="Index" method="get" id="filterForm">
                         <input type="hidden" name="page" value="1" />
+
+                        <input type="hidden" name="SortBy" id="inputSortBy" value="@Model.SortBy" />
+                        <input type="hidden" name="SortOrder" id="inputSortOrder" value="@Model.SortOrder" />
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Search</label>
@@ -86,8 +90,21 @@
 
         <div class="col-md-9">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="mb-0">Products</h2>
-                <span class="text-muted">Found @Model.TotalRecords items (Page @Model.CurrentPage of @Model.TotalPages)</span>
+                <div>
+                    <h2 class="mb-0">Products</h2>
+                    <span class="text-muted">Found @Model.TotalRecords items (Page @Model.CurrentPage of @Model.TotalPages)</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <label class="text-muted small text-nowrap">Sort by:</label>
+                    <select class="form-select form-select-sm" onchange="applySort(this.value)" style="width: auto;">
+                        <option value="">Default</option>
+                        <option value="PriceCents_Asc" selected="@(Model.SortBy == "PriceCents" && Model.SortOrder == SortDirection.Asc)">Price: Low to High</option>
+                        <option value="PriceCents_Desc" selected="@(Model.SortBy == "PriceCents" && Model.SortOrder == SortDirection.Desc)">Price: High to Low</option>
+                        <option value="Name_Asc" selected="@(Model.SortBy == "Name" && Model.SortOrder == SortDirection.Asc)">Name: A to Z</option>
+                        <option value="Name_Desc" selected="@(Model.SortBy == "Name" && Model.SortOrder == SortDirection.Desc)">Name: Z to A</option>
+                    </select>
+                </div>
             </div>
 
             @if (!Model.Products.Any())
@@ -129,8 +146,7 @@
 
                                             @foreach (var cat in item.Categories)
                                             {
-                                                if (cat.Id == item.PrimaryCategoryId) continue; 
-
+                                                if (cat.Id == item.PrimaryCategoryId) continue;
                                                 <span class="badge bg-secondary me-1">@cat.Name</span>
                                             }
                                         }
@@ -147,7 +163,6 @@
                                               method="post"
                                               class="d-flex flex-grow-1">
                                             <input type="hidden" name="productId" value="@item.Id" />
-
                                             <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
 
                                             <button type="submit" class="btn btn-success fw-bold w-100 d-flex align-items-center justify-content-center">
@@ -185,12 +200,32 @@
     </div>
 </div>
 
+<script>
+    function applySort(value) {
+        if (!value) {
+            document.getElementById('inputSortBy').value = '';
+        } else {
+            const parts = value.split('_');
+            document.getElementById('inputSortBy').value = parts[0];
+            document.getElementById('inputSortOrder').value = parts[1];
+        }
+        document.getElementById('filterForm').submit();
+    }
+</script>
+
 @functions {
     public string GetPageUrl(int page)
     {
         var qs = new Dictionary<string, string>();
 
         qs["page"] = page.ToString();
+
+        if (!string.IsNullOrEmpty(Model.SortBy))
+        {
+            qs["SortBy"] = Model.SortBy;
+            qs["SortOrder"] = Model.SortOrder.ToString();
+        }
+
         if (!string.IsNullOrEmpty(Model.SearchString)) qs["searchString"] = Model.SearchString;
 
         if (Model.MinPrice.HasValue) qs["minPrice"] = Model.MinPrice.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);

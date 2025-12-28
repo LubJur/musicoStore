@@ -7,7 +7,6 @@ using Application.Services.Interfaces;
 using Application.Services.Result;
 using Domain.Models;
 using Mapster;
-using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services
 {
