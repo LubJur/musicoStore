@@ -1,6 +1,7 @@
 ﻿using Application.DTOs;
 using Application.DTOs.User;
 using Application.Services.Interfaces;
+using Domain.Enums;
 using Domain.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -176,7 +177,38 @@ namespace WebMVC.Controllers
             return View(model);
         }
 
-        private async Task RefreshUserCookie(LocalIdentityUser user, string newFirstName)
+        [HttpPost]
+        public async Task<IActionResult> ToggleAdminRole(string returnUrl = "/")
+        {
+            var identityUser = await userManager.GetUserAsync(User);
+            if (identityUser == null) return RedirectToAction("Login");
+
+            var userResult = await userService.GetByIdentityIdAsync(identityUser.Id);
+            if (!userResult.Success || userResult.Data == null) return RedirectToAction("Index", "Home");
+
+            var currentUser = userResult.Data;
+
+            var newRole = currentUser.Role == UserRole.Admin
+                ? UserRole.User
+                : UserRole.Admin;
+
+            var updateDto = new UserCreateUpdateDto
+            {
+                IdentityId = identityUser.Id,
+                Email = currentUser.Email,
+                Name = currentUser.Name,
+                Surname = currentUser.Surname,
+                Role = newRole
+            };
+
+            await userService.UpdateUserAsync(currentUser.Id, updateDto);
+
+            await RefreshUserCookie(identityUser, currentUser.Name, newRole);
+
+            return Redirect(returnUrl);
+        }
+
+        private async Task RefreshUserCookie(LocalIdentityUser user, string newFirstName, UserRole? role = null)
         {
             var claims = await userManager.GetClaimsAsync(user);
             var nameClaim = claims.FirstOrDefault(c => c.Type == "FirstName");
@@ -185,6 +217,15 @@ namespace WebMVC.Controllers
                 await userManager.RemoveClaimAsync(user, nameClaim);
             }
             await userManager.AddClaimAsync(user, new Claim("FirstName", newFirstName));
+
+            if (role.HasValue)
+            {
+                var roleClaim = claims.FirstOrDefault(c => c.Type == ClaimTypes.Role);
+                if (roleClaim != null) await userManager.RemoveClaimAsync(user, roleClaim);
+
+                await userManager.AddClaimAsync(user, new Claim(ClaimTypes.Role, role.Value.ToString()));
+            }
+
             await signInManager.RefreshSignInAsync(user);
         }
     }
