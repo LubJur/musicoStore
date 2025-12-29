@@ -1,0 +1,62 @@
+@model WebMVC.Models.Category.CategoryListViewModel
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Categories</h4>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Categories?.Any() == true)
+            {
+                <ul class="list-group mb-4">
+                    @foreach (var category in Model.Categories)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="fw-semibold">@category.Name</span>
+
+                            <a href="category/edit/@category.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <div class="alert alert-info mb-4">
+                    No categories found.
+                </div>
+            }
+
+            <h5 class="mb-3">Create New Category</h5>
+            <hr class="mt-0" />
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data" class="row g-3">
+
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success px-4">
+                        Create
+                    </button>
+                </div>
+
+                <div class="col-12">
+                    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

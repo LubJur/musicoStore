@@ -1,12 +1,14 @@
 using Application.DTOs.Category;
 using Application.Services.Interfaces;
 using Mapster;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using WebMVC.Models.Category;
 
 namespace WebMVC.Controllers.Category;
 
+[Authorize(Roles = "Admin")]
 [Route("category/edit")]
 public class CategoryEditController(ICategoryService categoryService, IMemoryCache memoryCache) : Controller
 {
@@ -49,7 +51,7 @@ public class CategoryEditController(ICategoryService categoryService, IMemoryCac
                 memoryCache.Remove("catalogCancellationToken");
             }
             
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "CategoryList");
         }
         
         return View("~/Views/Category/Edit.cshtml", model);
