@@ -15,7 +15,7 @@ namespace DAL.Migrations.Sqlite.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.10");
+            modelBuilder.HasAnnotation("ProductVersion", "9.0.9");
 
             modelBuilder.Entity("CategoryProduct", b =>
                 {
@@ -77,10 +77,15 @@ namespace DAL.Migrations.Sqlite.Migrations
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("GiftCardId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("UserId")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("GiftCardId");
 
                     b.HasIndex("UserId")
                         .IsUnique();
@@ -235,6 +240,45 @@ namespace DAL.Migrations.Sqlite.Migrations
                             Created = new DateTime(2025, 10, 9, 10, 5, 35, 675, DateTimeKind.Utc).AddTicks(8332),
                             Name = "Speakers"
                         });
+                });
+
+            modelBuilder.Entity("Domain.Models.GiftCard", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CouponCode")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("PriceReduction")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Used")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("UsedById")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("ValidFrom")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ValidTo")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CouponCode")
+                        .IsUnique();
+
+                    b.HasIndex("UsedById");
+
+                    b.ToTable("GiftCards");
                 });
 
             modelBuilder.Entity("Domain.Models.Manufacturer", b =>
@@ -956,13 +1000,30 @@ namespace DAL.Migrations.Sqlite.Migrations
 
             modelBuilder.Entity("Domain.Models.Cart", b =>
                 {
+                    b.HasOne("Domain.Models.GiftCard", "GiftCard")
+                        .WithMany("Carts")
+                        .HasForeignKey("GiftCardId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Domain.Models.User", "User")
                         .WithOne("Cart")
                         .HasForeignKey("Domain.Models.Cart", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("GiftCard");
+
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Domain.Models.GiftCard", b =>
+                {
+                    b.HasOne("Domain.Models.User", "UsedBy")
+                        .WithMany("GiftCards")
+                        .HasForeignKey("UsedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("UsedBy");
                 });
 
             modelBuilder.Entity("Domain.Models.Order", b =>
@@ -1030,6 +1091,11 @@ namespace DAL.Migrations.Sqlite.Migrations
                     b.Navigation("ProductItems");
                 });
 
+            modelBuilder.Entity("Domain.Models.GiftCard", b =>
+                {
+                    b.Navigation("Carts");
+                });
+
             modelBuilder.Entity("Domain.Models.Manufacturer", b =>
                 {
                     b.Navigation("Products");
@@ -1045,6 +1111,8 @@ namespace DAL.Migrations.Sqlite.Migrations
                     b.Navigation("Address");
 
                     b.Navigation("Cart");
+
+                    b.Navigation("GiftCards");
 
                     b.Navigation("Orders");
                 });

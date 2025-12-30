@@ -56,4 +56,22 @@ public class CartController(ICartService cartService) : BaseController
             ? FromServiceErrorResult(result) 
             : NoContent();
     }
+    
+    [HttpPost("{userId}/cart/coupon/add")]
+    public async Task<IActionResult> AddGiftCardToCart(int userId, [FromQuery] string giftCardCode)
+    {
+        var result = await cartService.AddGiftCardToCart(userId, giftCardCode);
+        return !result.Success 
+            ? FromServiceErrorResult(result) 
+            : Ok(result.Data);
+    }
+    
+    [HttpDelete("{userId}/cart/coupon/remove")]
+    public async Task<IActionResult> RemoveGiftCardFromCart(int userId)
+    {
+        var result = await cartService.RemoveGiftCardFromCart(userId);
+        return !result.Success 
+            ? FromServiceErrorResult(result) 
+            : NoContent();
+    }
 }

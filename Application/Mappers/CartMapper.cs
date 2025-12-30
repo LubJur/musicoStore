@@ -15,9 +15,9 @@ public class CartMapping : IRegister
 
     private static decimal CalculateTotalPrice(Cart cart)
     {
-        return (cart.ProductItems)
-            .Sum(i => i.Product != null
-                ? i.Product.PriceCents * i.Quantity / 100m
-                : 0m);
+        return decimal.Max(0m,
+            (cart.ProductItems)
+            .Sum(i => i.Product != null ? i.Product.PriceCents * i.Quantity / 100m : 0m) -
+            (cart.GiftCard?.PriceReduction ?? 0m));
     }
 }
