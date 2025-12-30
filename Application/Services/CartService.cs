@@ -20,17 +20,10 @@ public class CartService(
 {
     public async Task<ServiceResult<CartDto>> GetByUserId(int userId)
     {
-        var cartId = (await userRepository.GetById(userId))?.Cart.Id;
-        if (cartId == null)
-            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found");
-        var cart = await cartRepository.AsQueryable()
-            .Include(c => c.ProductItems)
-            .ThenInclude(i => i.Product)
-            .Include(c => c.GiftCard)
-            .FirstOrDefaultAsync(c => c.Id == cartId);
-        if (cart == null)
-            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "Cart not found");
-        return ServiceResult<CartDto>.Ok(cart.Adapt<CartDto>());
+        var user = await userRepository.GetById(userId);
+        return user?.Cart == null
+            ? ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found")
+            : ServiceResult<CartDto>.Ok(user.Cart.Adapt<CartDto>());
     }
 
     public async Task<ServiceResult<OrderDto>> CreateOrderFromCart(int userId, CreateOrderRequestDto model)
@@ -38,16 +31,9 @@ public class CartService(
         var inputError = ValidateOrderInput<OrderDto>(model);
         if (inputError != null) return inputError;
 
-        var cartId = (await userRepository.GetById(userId))?.Cart.Id;
-        if (cartId == null)
-            return ServiceResult<OrderDto>.Fail(ServiceErrorType.NotFound, "User not found");
-        var cart = await cartRepository.AsQueryable()
-            .Include(c => c.ProductItems)
-                .ThenInclude(i => i.Product)
-            .Include(c => c.GiftCard)
-            .FirstOrDefaultAsync(c => c.Id == cartId);
+        var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
-            return ServiceResult<OrderDto>.Fail(ServiceErrorType.NotFound, "Cart not found");
+            return ServiceResult<OrderDto>.Fail(ServiceErrorType.NotFound, "User not found");
         
         if (cart.GiftCard != null)
         {
@@ -117,16 +103,9 @@ public class CartService(
         var quantityError = ValidateAddToCartInput<CartDto>(model);
         if (quantityError != null) return quantityError;
 
-        var cartId = (await userRepository.GetById(userId))?.Cart.Id;
-        if (cartId == null)
-            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found");
-        var cart = await cartRepository.AsQueryable()
-            .Include(c => c.ProductItems)
-            .ThenInclude(i => i.Product)
-            .Include(c => c.GiftCard)
-            .FirstOrDefaultAsync(c => c.Id == cartId);
+        var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
-            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "Cart not found");
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found.");
 
         var product = await productRepository.GetById(model.ProductId);
         if (product == null)
@@ -165,16 +144,9 @@ public class CartService(
         var quantityError = ValidateChangeQuantityInput<CartDto>(newQuantity);
         if (quantityError != null) return quantityError;
 
-        var cartId = (await userRepository.GetById(userId))?.Cart.Id;
-        if (cartId == null)
-            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found");
-        var cart = await cartRepository.AsQueryable()
-            .Include(c => c.ProductItems)
-            .ThenInclude(i => i.Product)
-            .Include(c => c.GiftCard)
-            .FirstOrDefaultAsync(c => c.Id == cartId);
+        var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
-            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "Cart not found");
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found.");
 
         var item = cart.ProductItems.FirstOrDefault(i => i.Id == itemId);
         var itemError = ValidateCartItemExists<CartDto>(item);
@@ -196,16 +168,9 @@ public class CartService(
 
     public async Task<ServiceResult<object>> RemoveProductFromCart(int userId, int itemId)
     {
-        var cartId = (await userRepository.GetById(userId))?.Cart.Id;
-        if (cartId == null)
-            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found");
-        var cart = await cartRepository.AsQueryable()
-            .Include(c => c.ProductItems)
-            .ThenInclude(i => i.Product)
-            .Include(c => c.GiftCard)
-            .FirstOrDefaultAsync(c => c.Id == cartId);
+        var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
-            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "Cart not found");
+            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found.");
         var item = cart.ProductItems.FirstOrDefault(i => i.Id == itemId);
 
         var itemError = ValidateCartItemExists<object>(item);
@@ -228,16 +193,9 @@ public class CartService(
         var now = DateTime.UtcNow;
         if (giftCard.ValidFrom > now || giftCard.ValidTo < now)
             return ServiceResult<CartDto>.Fail(ServiceErrorType.BadRequest, "Gift card is not valid at this time");
-        var cartId = (await userRepository.GetById(userId))?.Cart.Id;
-        if (cartId == null)
-            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found");
-        var cart = await cartRepository.AsQueryable()
-            .Include(c => c.ProductItems)
-            .ThenInclude(i => i.Product)
-            .Include(c => c.GiftCard)
-            .FirstOrDefaultAsync(c => c.Id == cartId);
+        var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
-            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "Cart not found");
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found.");
 
         cart.GiftCardId = giftCard.Id;
         cart.GiftCard = giftCard;
@@ -248,14 +206,10 @@ public class CartService(
 
     public async Task<ServiceResult<object>> RemoveGiftCardFromCart(int userId)
     {
-        var cartId = (await userRepository.GetById(userId))?.Cart.Id;
-        if (cartId == null)
-            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found");
-        var cart = await cartRepository.AsQueryable()
-            .Include(c => c.ProductItems)
-            .ThenInclude(i => i.Product)
-            .Include(c => c.GiftCard)
-            .FirstOrDefaultAsync(c => c.Id == cartId);
+        var cart = (await userRepository.GetById(userId))?.Cart;
+        if (cart == null)
+            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found.");
+
         if (cart == null)
             return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "Cart not found");
 
