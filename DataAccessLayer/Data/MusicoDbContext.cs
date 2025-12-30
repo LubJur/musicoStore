@@ -46,6 +46,12 @@ public class MusicoDbContext(DbContextOptions options) : DbContext(options)
             .HasForeignKey(i => i.OrderId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<Order>()
+            .HasOne(c => c.GiftCard)
+            .WithMany(gc => gc.Orders)
+            .HasForeignKey(c => c.GiftCardId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         modelBuilder.Entity<Cart>()
             .HasOne(c => c.User)
             .WithOne(u => u.Cart)

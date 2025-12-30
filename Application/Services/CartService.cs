@@ -95,9 +95,16 @@ public class CartService(
         {
             cart.GiftCard.UsedById = userId;
             cart.GiftCard.Used = true;
-            cart.GiftCard = null;
             cart.GiftCard.DateUsed = DateTime.UtcNow;
+
+            order.GiftCard = cart.GiftCard;
+            order.GiftCardId = cart.GiftCardId;
+            
+            cart.GiftCardId = null;
+            cart.GiftCard = null;
             await giftCardRepository.SaveAsync();
+            
+            
         }
 
         await cartRepository.SaveAsync();

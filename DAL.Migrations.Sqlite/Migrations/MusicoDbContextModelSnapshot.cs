@@ -389,6 +389,9 @@ namespace DAL.Migrations.Sqlite.Migrations
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("GiftCardId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("OrderStatus")
                         .HasColumnType("INTEGER");
 
@@ -396,6 +399,8 @@ namespace DAL.Migrations.Sqlite.Migrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("GiftCardId");
 
                     b.HasIndex("UserId");
 
@@ -1031,11 +1036,18 @@ namespace DAL.Migrations.Sqlite.Migrations
 
             modelBuilder.Entity("Domain.Models.Order", b =>
                 {
+                    b.HasOne("Domain.Models.GiftCard", "GiftCard")
+                        .WithMany("Orders")
+                        .HasForeignKey("GiftCardId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Domain.Models.User", "User")
                         .WithMany("Orders")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("GiftCard");
 
                     b.Navigation("User");
                 });
@@ -1097,6 +1109,8 @@ namespace DAL.Migrations.Sqlite.Migrations
             modelBuilder.Entity("Domain.Models.GiftCard", b =>
                 {
                     b.Navigation("Carts");
+
+                    b.Navigation("Orders");
                 });
 
             modelBuilder.Entity("Domain.Models.Manufacturer", b =>

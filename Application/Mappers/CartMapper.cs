@@ -10,6 +10,7 @@ public class CartMapping : IRegister
     {
         config.NewConfig<Cart, CartDto>()
             .Map(d => d.TotalPrice, c => CalculateTotalPrice(c))
+            .Map(d => d.GiftCard, c => c.GiftCard)
             .Map(d => d.Items, c => c.ProductItems);
     }
 

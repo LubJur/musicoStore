@@ -27,6 +27,7 @@ builder.Services.AddDbContext<MusicoDbContext>((sp, options) =>
     options
         .UseSqlite(connectionString,
             x => x.MigrationsAssembly("DAL.Migrations.Sqlite"))
+        .UseLazyLoadingProxies()
         .AddInterceptors(interceptor)
         .LogTo(s => System.Diagnostics.Debug.WriteLine(s));
 });

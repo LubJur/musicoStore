@@ -8,4 +8,6 @@ public class Order : BaseEntity
     public OrderStatus OrderStatus { get; set; }
     public virtual User? User { get; set; }
     public virtual ICollection<ProductItemInOrder> Items { get; set; } = [];
+    public int? GiftCardId { get; set; }
+    public virtual GiftCard? GiftCard { get; set; }
 }

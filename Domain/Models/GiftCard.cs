@@ -14,4 +14,5 @@ public class GiftCard : BaseEntity
     public virtual User? UsedBy { get; set; }
     
     public virtual ICollection<Cart> Carts { get; set; } = [];
+    public virtual ICollection<Order> Orders { get; set; } = [];
 }

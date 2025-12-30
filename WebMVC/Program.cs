@@ -21,7 +21,8 @@ builder.Services.AddDbContext<MvcIDbContext>(o =>
     connectionString = connectionString.Replace("{AppRoot}", builder.Environment.ContentRootPath);
     
     o.UseSqlite(connectionString,
-        x => x.MigrationsAssembly("DAL.MVC.Migrations.Sqlite"));
+        x => x.MigrationsAssembly("DAL.MVC.Migrations.Sqlite"))
+        .UseLazyLoadingProxies();
 });
 
 builder.Services.AddIdentity<LocalIdentityUser, IdentityRole>()
@@ -43,6 +44,7 @@ builder.Services.AddDbContext<MusicoDbContext>((sp, options) =>
     options
         .UseSqlite(connectionString,
             x => x.MigrationsAssembly("DAL.Migrations.Sqlite"))
+        .UseLazyLoadingProxies()
         .AddInterceptors(interceptor)
         .LogTo(s => System.Diagnostics.Debug.WriteLine(s));
 });
