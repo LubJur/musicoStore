@@ -11,6 +11,7 @@ public class MusicoDbContext(DbContextOptions options) : DbContext(options)
     public DbSet<Product> Products { get; set; }
     public DbSet<Order> Orders { get; set; }
     public DbSet<Address> Addresses { get; set; }
+    public DbSet<GiftCard> GiftCards { get; set; }
     public DbSet<ProductItemInCart> ProductItemsInCarts { get; set; }
     public DbSet<ProductItemInOrder> ProductItemsInOrders { get; set; }
     public DbSet<RequestLog> RequestLogs { get; set; }
@@ -45,6 +46,12 @@ public class MusicoDbContext(DbContextOptions options) : DbContext(options)
             .HasForeignKey(i => i.OrderId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<Order>()
+            .HasOne(c => c.GiftCard)
+            .WithMany(gc => gc.Orders)
+            .HasForeignKey(c => c.GiftCardId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         modelBuilder.Entity<Cart>()
             .HasOne(c => c.User)
             .WithOne(u => u.Cart)
@@ -57,12 +64,28 @@ public class MusicoDbContext(DbContextOptions options) : DbContext(options)
             .HasForeignKey(i => i.CartId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<Cart>()
+            .HasOne(c => c.GiftCard)
+            .WithMany(gc => gc.Carts)
+            .HasForeignKey(c => c.GiftCardId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         modelBuilder.Entity<Address>()
             .HasOne(a => a.User)
             .WithOne(u => u.Address)
             .HasForeignKey<Address>(a => a.UserId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<GiftCard>()
+            .HasOne(gc => gc.UsedBy)
+            .WithMany(u => u.GiftCards)
+            .HasForeignKey(gc => gc.UsedById)
+            .OnDelete(DeleteBehavior.Restrict);
+        
+        modelBuilder.Entity<GiftCard>()
+            .HasIndex(gc => gc.CouponCode)
+            .IsUnique();
+        
         modelBuilder.Seed();
     }
 }

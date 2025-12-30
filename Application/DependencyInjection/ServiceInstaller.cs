@@ -19,9 +19,11 @@ public static class ServiceInstaller
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<IImageService, ImageService>();
+        services.AddScoped<IGiftCardService, GiftCardService>();
         services.AddScoped<ICatalogFacade, CatalogFacade>();
         services.AddScoped<OrderQueryHandler>();
         services.AddScoped<ProductQueryHandler>();
+        services.AddScoped<GiftCardQueryHandler>();
 
         TypeAdapterConfig.GlobalSettings.Scan(typeof(ProductMapping).Assembly);
         TypeAdapterConfig.GlobalSettings.Scan(typeof(CartMapping).Assembly);

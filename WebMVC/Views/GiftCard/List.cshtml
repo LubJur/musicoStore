@@ -1,0 +1,91 @@
+@model WebMVC.Models.GiftCard.GiftCardListViewModel
+@using Application.DTOs.GiftCard
+@{
+    ViewData["Title"] = "Coupons";
+    var q = Model.Query ?? new GiftCardQueryParameters();
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Coupons</h2>
+        <a asp-action="Create" class="btn btn-primary">Create coupon(s)</a>
+    </div>
+
+    <form method="get" class="row g-3 mb-3">
+        <div class="col-md-3">
+            <label for="usedFilter" class="form-label">Filter by Usage</label>
+            <select id="usedFilter" name="Used" class="form-select">
+                <option value="">All</option>
+                <option value="true" selected="@(q.Used == true ? "selected" : "")">Used</option>
+                <option value="false" selected="@(q.Used == false ? "selected" : "")">Unused</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="sortBy" class="form-label">Sort by</label>
+            <select id="sortBy" name="SortBy" class="form-select">
+                <option value="">None</option>
+                <option value="DateUsed" selected="@(q.SortBy == "DateUsed" ? "selected" : "")">Date Used</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="sortOrder" class="form-label">Order</label>
+            <select id="sortOrder" name="SortOrder" class="form-select">
+                <option value="">None</option>
+                <option value="Asc" selected="@(q.SortOrder == Application.DTOs.Pagination.SortDirection.Asc ? "selected" : "")">Ascending</option>
+                <option value="Desc" selected="@(q.SortOrder == Application.DTOs.Pagination.SortDirection.Desc ? "selected" : "")">Descending</option>
+            </select>
+        </div>
+        <div class="col-md-3 align-self-end">
+            <button class="btn btn-outline-secondary w-100">Apply Filters</button>
+        </div>
+    </form>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Code</th>
+                        <th>Valid from</th>
+                        <th>Valid to</th>
+                        <th>Used</th>
+                        <th>Price reduction</th>
+                        <th>Date used</th>
+                        <th>Used by</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model.GiftCards)
+                    {
+                        <tr>
+                            <td>@c.Id</td>
+                            <td>@c.CouponCode</td>
+                            <td>@c.ValidFrom.ToString("g")</td>
+                            <td>@c.ValidTo.ToString("g")</td>
+                            <td>@(c.Used ? "Yes" : "No")</td>
+                            <td>@c.PriceReduction.ToString("C")</td>
+                            <td>@(c.DateUsed == default ? "-" : c.DateUsed.ToString("g"))</td>
+                            <td>@(c.UsedBy?.Email ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <div>Showing page @Model.PageNumber of @Math.Max(1, (int)Math.Ceiling(Model.TotalRecords / (double)Model.PageSize))</div>
+        <nav>
+            <ul class="pagination pagination-sm mb-0">
+                @for (int p = 1; p <= Math.Max(1, (int)Math.Ceiling(Model.TotalRecords / (double)Model.PageSize)); p++)
+                {
+                    <li class="page-item @(p == Model.PageNumber ? "active" : "")">
+                        <a class="page-link" href="?PageNumber=@p&PageSize=@Model.PageSize&Used=@q.Used&SortBy=@q.SortBy&SortOrder=@q.SortOrder">@p</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+</div>
+

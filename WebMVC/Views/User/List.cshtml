@@ -1,0 +1,56 @@
+@model WebMVC.Models.User.UserListViewModel
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Users</h4>
+        </div>
+
+        <div class="card-body">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @if (Model.Users?.Any() == true)
+            {
+                <ul class="list-group mb-4">
+                    @foreach (var user in Model.Users)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex flex-column flex-md-row w-100 gap-3">
+                                <span class="fw-semibold">@user.Name</span>
+                                <span class="fw-semibold">@user.Surname</span>
+                                <span class="text-muted">@user.Email</span>
+                            </div>
+                            
+                            <form method="post"
+                                  action='@Url.Action("ResetPassword", "UserList", new { userId = user.IdentityId })'
+                                  class="m-0">
+                                @Html.AntiForgeryToken()
+                                <div class="input-group">
+                                    <input type="password"
+                                           name="newPassword"
+                                           class="form-control form-control-sm"
+                                           placeholder="New password"
+                                           required
+                                           autocomplete="new-password" />
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">
+                                        Reset Password
+                                    </button>
+                                </div>
+                            </form>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <div class="alert alert-info mb-4">
+                    No users found.
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

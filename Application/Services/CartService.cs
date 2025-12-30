@@ -6,6 +6,7 @@ using Application.Services.Result;
 using Domain.Enums;
 using Domain.Models;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services;
 
@@ -13,7 +14,8 @@ public class CartService(
     IRepository<User> userRepository,
     IRepository<Order> orderRepository,
     IRepository<Product> productRepository,
-    IRepository<Cart> cartRepository)
+    IRepository<Cart> cartRepository,
+    IRepository<GiftCard> giftCardRepository)
     : ICartService
 {
     public async Task<ServiceResult<CartDto>> GetByUserId(int userId)
@@ -32,6 +34,15 @@ public class CartService(
         var cart = (await userRepository.GetById(userId))?.Cart;
         if (cart == null)
             return ServiceResult<OrderDto>.Fail(ServiceErrorType.NotFound, "User not found");
+        
+        if (cart.GiftCard != null)
+        {
+            if (cart.GiftCard.Used)
+                return ServiceResult<OrderDto>.Fail(ServiceErrorType.BadRequest, "Gift card has already been used");
+            var now = DateTime.UtcNow;
+            if (cart.GiftCard.ValidFrom > now || cart.GiftCard.ValidTo < now)
+                return ServiceResult<OrderDto>.Fail(ServiceErrorType.BadRequest, "Gift card is not valid at this time");
+        }
 
         var itemsError = ValidateCartItems<OrderDto>(cart, model);
         if (itemsError != null) return itemsError;
@@ -44,11 +55,14 @@ public class CartService(
         {
             UserId = userId,
             OrderStatus = OrderStatus.Created,
-            Items = [.. selectedItems.Select(i => new ProductItemInOrder
-            {
-                ProductId = i.ProductId,
-                Quantity = i.Quantity
-            })]
+            Items =
+            [
+                .. selectedItems.Select(i => new ProductItemInOrder
+                {
+                    ProductId = i.ProductId,
+                    Quantity = i.Quantity
+                })
+            ]
         };
 
         await orderRepository.Add(order);
@@ -61,6 +75,22 @@ public class CartService(
             {
                 cartItem.Product.Stock -= cartItem.Quantity;
             }
+        }
+
+        if (cart.GiftCard != null)
+        {
+            cart.GiftCard.UsedById = userId;
+            cart.GiftCard.Used = true;
+            cart.GiftCard.DateUsed = DateTime.UtcNow;
+
+            order.GiftCard = cart.GiftCard;
+            order.GiftCardId = cart.GiftCardId;
+            
+            cart.GiftCardId = null;
+            cart.GiftCard = null;
+            await giftCardRepository.SaveAsync();
+            
+            
         }
 
         await cartRepository.SaveAsync();
@@ -147,6 +177,44 @@ public class CartService(
         if (itemError != null) return itemError;
 
         cart.ProductItems.Remove(item!);
+        await cartRepository.SaveAsync();
+
+        return ServiceResult<object>.Ok(new { });
+    }
+
+    public async Task<ServiceResult<CartDto>> AddGiftCardToCart(int userId, string couponCode)
+    {
+        var giftCard = await giftCardRepository.AsQueryable()
+            .FirstOrDefaultAsync(gc => gc.CouponCode == couponCode);
+        if (giftCard == null)
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "Gift card not found");
+        if (giftCard.Used)
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.BadRequest, "Gift card has already been used");
+        var now = DateTime.UtcNow;
+        if (giftCard.ValidFrom > now || giftCard.ValidTo < now)
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.BadRequest, "Gift card is not valid at this time");
+        var cart = (await userRepository.GetById(userId))?.Cart;
+        if (cart == null)
+            return ServiceResult<CartDto>.Fail(ServiceErrorType.NotFound, "User not found.");
+
+        cart.GiftCardId = giftCard.Id;
+        cart.GiftCard = giftCard;
+        await cartRepository.SaveAsync();
+
+        return ServiceResult<CartDto>.Ok(cart.Adapt<CartDto>());
+    }
+
+    public async Task<ServiceResult<object>> RemoveGiftCardFromCart(int userId)
+    {
+        var cart = (await userRepository.GetById(userId))?.Cart;
+        if (cart == null)
+            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "User not found.");
+
+        if (cart == null)
+            return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "Cart not found");
+
+        cart.GiftCardId = null;
+        cart.GiftCard = null;
         await cartRepository.SaveAsync();
 
         return ServiceResult<object>.Ok(new { });
