@@ -829,7 +829,6 @@ namespace DAL.Migrations.Sqlite.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Source")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("StatusCode")
