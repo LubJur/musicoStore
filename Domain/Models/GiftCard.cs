@@ -7,6 +7,7 @@ public class GiftCard : BaseEntity
     [MaxLength(255)] public required string CouponCode { get; set; }
     public DateTime ValidFrom { get; set; }
     public DateTime ValidTo { get; set; }
+    public DateTime? DateUsed { get; set; }
     public decimal PriceReduction { get; set; }
     public bool Used { get; set; }
     public int? UsedById { get; set; }

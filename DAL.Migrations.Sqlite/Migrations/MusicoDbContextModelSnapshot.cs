@@ -256,6 +256,9 @@ namespace DAL.Migrations.Sqlite.Migrations
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("DateUsed")
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal>("PriceReduction")
                         .HasColumnType("TEXT");
 
