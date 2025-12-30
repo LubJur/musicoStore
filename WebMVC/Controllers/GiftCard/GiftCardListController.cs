@@ -62,7 +62,7 @@ public class GiftCardListController(IGiftCardService giftCardService, IMemoryCac
 
         if (memoryCache.TryGetValue("giftCardsCancellationToken", out CancellationTokenSource? ct))
         {
-            await ct.CancelAsync();
+            await ct!.CancelAsync();
             memoryCache.Remove("giftCardsCancellationToken");
         }
 
