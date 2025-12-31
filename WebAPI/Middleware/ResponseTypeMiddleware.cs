@@ -1,6 +1,5 @@
 using System.Net;
 using System.Text;
-using System.Xml;
 using Newtonsoft.Json;
 
 namespace WebAPI.Middleware;
