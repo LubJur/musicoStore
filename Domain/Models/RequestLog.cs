@@ -3,6 +3,7 @@ namespace Domain.Models;
 public class RequestLog
 {
     public int Id { get; set; }
+    public string? Source { get; set; }
     public DateTime Timestamp { get; set; }
     public string Method { get; set; } = default!;
     public string Path { get; set; } = default!;

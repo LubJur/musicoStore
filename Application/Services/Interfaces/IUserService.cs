@@ -15,6 +15,10 @@ public interface IUserService
     public Task<ServiceResult<object>> UpdateUserAsync(int id, UserCreateUpdateDto userDto);
 
     public Task<ServiceResult<object>> DeleteAsync(int id);
-    Task<ServiceResult<object>> UpdateUserAddress(int userId, AddressDto model);
-    Task<ServiceResult<AddressDto>> GetUserAddress(int userId);
+
+    public Task<ServiceResult<object>> UpdateUserAddress(int userId, AddressDto model);
+
+    public Task<ServiceResult<AddressDto>> GetUserAddress(int userId);
+
+    public Task<ServiceResult<UserDto>> GetByIdentityIdAsync(string identityId);
 }

@@ -4,6 +4,8 @@ namespace Application.DTOs.Product;
 
 public class ProductQueryParameters : PaginationParameters
 {
+    public string? SearchTerm { get; set; }
+
     public string? Sku { get; set; }
     
     public string? Name { get; set; }
@@ -17,5 +19,5 @@ public class ProductQueryParameters : PaginationParameters
     public int? StockMax { get; set; }
 
     public string[] Manufacturers { get; set; } = [];
-    public string[] Categories { get; set; } = [];
+    public int[] CategoriesIds { get; set; } = [];
 }

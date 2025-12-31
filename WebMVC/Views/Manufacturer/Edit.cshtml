@@ -1,0 +1,37 @@
+@model WebMVC.Models.Manufacturer.ManufacturerEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Manufacturer";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Edit Manufacturer</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data" class="row g-3">
+                @Html.HiddenFor(c => c.Id)
+                    
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control"/>
+                </div>
+                
+                <div class="col-md-6">
+                    <label asp-for="Country" class="form-label"></label>
+                    <input asp-for="Country" class="form-control"/>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success px-4">Edit</button>
+                </div>
+
+                <div class="col-12">
+                    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

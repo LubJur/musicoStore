@@ -1,15 +1,17 @@
-﻿using Application.DTOs.Product;
+﻿using Application.DTOs.GiftCard;
+using Application.DTOs.Product;
 
-namespace Application.DTOs.Cart
+namespace Application.DTOs.Cart;
+
+public class CartDto
 {
-    public class CartDto
+    public GiftCardDto? GiftCard { get; set; }
+    public IEnumerable<ProductItemDto>? Items { get; set; } = [];
+    private decimal _totalPrice;
+
+    public decimal TotalPrice
     {
-        public IEnumerable<ProductItemDto>? Items { get; set; } = [];
-        private decimal _totalPrice;
-        public decimal TotalPrice
-        {
-            get => _totalPrice;
-            set => _totalPrice = value < 0 ? 0 : value;
-        }
+        get => _totalPrice;
+        set => _totalPrice = value < 0 ? 0 : value;
     }
 }

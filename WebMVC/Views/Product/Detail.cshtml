@@ -1,0 +1,85 @@
+@model WebMVC.Models.Product.ProductDetailViewModel
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@Model.Name</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="text-center mb-4">
+                <img src="/product-images/@Model.ImagePath"
+                     alt="Product image for @Model.Name"
+                     class="img-fluid rounded shadow-sm"
+                     style="max-height: 260px; object-fit: cover;" />
+            </div>
+
+            <div class="row gy-2 mb-3">
+                <div class="col-md-4 fw-bold">Description:</div>
+                <div class="col-md-8">@Model.Description</div>
+
+                <div class="col-md-4 fw-bold">Price:</div>
+                <div class="col-md-8">@Model.Price €</div>
+
+                <div class="col-md-4 fw-bold">Stock:</div>
+                <div class="col-md-8">@Model.Stock</div>
+
+                <div class="col-md-4 fw-bold">Manufacturer:</div>
+                <div class="col-md-8">@Model.Manufacturer.Name</div>
+
+                <div class="col-md-4 fw-bold">Primary Category:</div>
+                <div class="col-md-8">@Model.PrimaryCategory.Name</div>
+
+                <div class="col-md-4 fw-bold">Other Categories:</div>
+                <div class="col-md-8">
+                    @if (Model.Categories?.Any() == true)
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var c in Model.Categories)
+                            {
+                                <li class="list-group-item">@c.Name</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No categories assigned</span>
+                    }
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row align-items-stretch mt-4">
+
+                <a href="/" class="btn btn-secondary me-md-2">
+                    Return to Products
+                </a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a href="/product/edit/@Model.Id" class="btn btn-warning me-md-2 mt-2 mt-md-0">
+                        Edit
+                    </a>
+                }
+
+                <form asp-controller="Cart"
+                      asp-action="AddToCart"
+                      method="post"
+                      class="ms-md-auto mt-2 mt-md-0">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <input type="hidden" name="returnUrl"
+                           value="@Context.Request.Path@Context.Request.QueryString" />
+
+                    <button type="submit" class="btn btn-success fw-bold">
+                        Buy
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

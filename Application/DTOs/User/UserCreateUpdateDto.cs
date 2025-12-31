@@ -5,6 +5,8 @@ namespace Application.DTOs.User;
 
 public class UserCreateUpdateDto
 {
+    public required string IdentityId { get; set; }
+
     [Required]
     [EmailAddress]
     [StringLength(255)]

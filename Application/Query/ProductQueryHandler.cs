@@ -15,7 +15,7 @@ public class ProductQueryHandler(IRepository<Product> productRepository)
     {
         IQueryable<Product> query = productRepository.AsQueryable()
             .Include(x => x.Manufacturer)
-            .Include(x => x.Category);
+            .Include(x => x.Categories);
 
         var filteredQuery = ApplyFilters(query, parameters);
         var sortedQuery = ApplySorting(filteredQuery, parameters.SortBy, parameters.SortOrder);
@@ -29,8 +29,19 @@ public class ProductQueryHandler(IRepository<Product> productRepository)
 
     private static IQueryable<Product> ApplyFilters(IQueryable<Product> query, ProductQueryParameters parameters)
     {
+        if (!string.IsNullOrWhiteSpace(parameters.SearchTerm))
+        {
+            var term = parameters.SearchTerm.Trim().ToLower();
+
+            query = query.Where(p =>
+                p.Name.ToLower().Contains(term)
+                || (p.Manufacturer != null && p.Manufacturer.Name.ToLower().Contains(term))
+                || p.Categories.Any(c => c.Name.ToLower().Contains(term))
+            );
+        }
+
         if (parameters.Sku != null)
-            query = query.Where(p =>p.Sku.Contains(parameters.Sku));
+            query = query.Where(p => p.Sku.Contains(parameters.Sku));
 
         if (parameters.Name != null)
             query = query.Where(p => p.Name.Contains(parameters.Name));
@@ -53,10 +64,11 @@ public class ProductQueryHandler(IRepository<Product> productRepository)
         if (parameters.Manufacturers.Length > 0)
             query = query.Where(p => p.Manufacturer != null 
                                      && parameters.Manufacturers.Contains(p.Manufacturer.Name));
-
-        if (parameters.Categories.Length > 0)
-            query = query.Where(p => p.Category != null 
-                                     && parameters.Categories.Contains(p.Category.Name));
+        
+        if (parameters.CategoriesIds.Length > 0)
+            query = query.Where(p => parameters.CategoriesIds.Contains(p.PrimaryCategoryId)
+                || parameters.CategoriesIds.Intersect(p.Categories.Select(c => c.Id)).Any());
+        
         return query;
     }
     

@@ -1,0 +1,74 @@
+@model WebMVC.Models.Product.ProductCreateModel
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Create Product</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" enctype="multipart/form-data" class="row g-3">
+                <div class="text-center mb-4">
+                    <img src="/product-images/@Model.ImagePath" alt="Product image" class="img-fluid rounded shadow-sm" style="max-height: 250px; object-fit: cover;" />
+                    <input asp-for="InputImage" type="file" />
+                </div>
+                
+                <div class="col-md-6">
+                    <label asp-for="Sku" class="form-label"></label>
+                    <input asp-for="Sku" class="form-control"/>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control"/>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Description" class="form-label"></label>
+                    <input asp-for="Description" class="form-control"/>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" class="form-control"/>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Stock" class="form-label"></label>
+                    <input asp-for="Stock" class="form-control"/>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Manufacturer</label>
+                    <select asp-for="ManufacturerId" asp-items="Model.Manufacturers" class="form-select">
+                        <option value="0">None</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Primary category</label>
+                    <select asp-for="PrimaryCategoryId" asp-items="Model.Categories" class="form-select">
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Categories</label>
+                    <select asp-for="CategoriesIds" asp-items="Model.Categories" class="form-select">
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success px-4">Create</button>
+                </div>
+
+                <div class="col-12">
+                    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

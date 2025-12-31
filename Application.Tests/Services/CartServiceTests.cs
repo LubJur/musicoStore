@@ -1,5 +1,6 @@
 using Application.Abstractions;
 using Application.DTOs.Cart;
+using Application.DTOs.GiftCard;
 using Application.DTOs.Order;
 using Application.Services.Interfaces;
 using Domain.Enums;
@@ -27,6 +28,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -41,6 +43,7 @@ public class CartServiceTests
             .AddScoped(Substitute.For<IRepository<Order>>())
             .AddScoped(Substitute.For<IRepository<Product>>())
             .AddScoped(Substitute.For<IRepository<Cart>>())
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();
@@ -60,6 +63,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -86,6 +90,7 @@ public class CartServiceTests
             .AddScoped(productRepo)
             .AddScoped(cartRepo)
             .AddScoped(Substitute.For<IRepository<Order>>())
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();
@@ -113,6 +118,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -129,6 +135,7 @@ public class CartServiceTests
             .AddScoped(productRepo)
             .AddScoped(cartRepo)
             .AddScoped(Substitute.For<IRepository<Order>>())
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();
@@ -152,6 +159,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -189,6 +197,7 @@ public class CartServiceTests
             .AddScoped(productRepo)
             .AddScoped(cartRepo)
             .AddScoped(Substitute.For<IRepository<Order>>())
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();
@@ -211,6 +220,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -248,6 +258,7 @@ public class CartServiceTests
             .AddScoped(productRepo)
             .AddScoped(cartRepo)
             .AddScoped(Substitute.For<IRepository<Order>>())
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();
@@ -265,6 +276,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -302,6 +314,7 @@ public class CartServiceTests
             .AddScoped(productRepo)
             .AddScoped(cartRepo)
             .AddScoped(Substitute.For<IRepository<Order>>())
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();
@@ -319,6 +332,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -345,6 +359,7 @@ public class CartServiceTests
             .AddScoped(Substitute.For<IRepository<Product>>())
             .AddScoped(cartRepo)
             .AddScoped(Substitute.For<IRepository<Order>>())
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();
@@ -363,6 +378,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -389,6 +405,7 @@ public class CartServiceTests
             .AddScoped(Substitute.For<IRepository<Product>>())
             .AddScoped(cartRepo)
             .AddScoped(Substitute.For<IRepository<Order>>())
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();
@@ -415,6 +432,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -447,6 +465,7 @@ public class CartServiceTests
             .AddScoped(productRepo)
             .AddScoped(cartRepo)
             .AddScoped(orderRepo)
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();
@@ -484,6 +503,7 @@ public class CartServiceTests
         var existingUser = new User
         {
             Id = 1,
+            IdentityId = "FakeID",
             Email = "john@yahoo.com",
             Name = "John",
             Surname = "Smith",
@@ -516,6 +536,7 @@ public class CartServiceTests
             .AddScoped(productRepo)
             .AddScoped(cartRepo)
             .AddScoped(orderRepo)
+            .AddScoped(Substitute.For<IRepository<GiftCard>>())
             .Create();
         using var scope = sp.CreateScope();
         var service = scope.ServiceProvider.GetRequiredService<ICartService>();

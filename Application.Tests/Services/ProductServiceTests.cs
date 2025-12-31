@@ -23,7 +23,7 @@ public class ProductServiceTests
             Description = "Nice guitar",
             PriceCents = 19999,
             Stock = 12,
-            CategoryId = 1,
+            PrimaryCategoryId = 1,
             ManufacturerId = 1
         };
 
@@ -38,6 +38,7 @@ public class ProductServiceTests
 
         var sp = _spBuilder
             .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
             .Create();
 
         using var scope = sp.CreateScope();
@@ -56,7 +57,7 @@ public class ProductServiceTests
         Assert.Equal(existing.PriceCents, resultDto.Price * 100);
         Assert.Equal(existing.Stock, resultDto.Stock);
         Assert.Equal(existing.ManufacturerId, resultDto.ManufacturerId);
-        Assert.Equal(existing.CategoryId, resultDto.CategoryId);
+        Assert.Equal(existing.PrimaryCategoryId, resultDto.PrimaryCategoryId);
     }
 
     [Fact]
@@ -69,6 +70,7 @@ public class ProductServiceTests
 
         var sp = _spBuilder
             .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
             .Create();
 
         using var scope = sp.CreateScope();
@@ -93,6 +95,7 @@ public class ProductServiceTests
 
         var sp = _spBuilder
             .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
             .Create();
 
         using var scope = sp.CreateScope();
@@ -117,11 +120,14 @@ public class ProductServiceTests
             Description = "Updated",
             Price = 50m,
             Stock = 1,
-            CategoryId = 1,
+            PrimaryCategoryId = 1,
             ManufacturerId = 1
         };
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
@@ -146,7 +152,10 @@ public class ProductServiceTests
             });
         repo.SaveAsync().Returns(Task.CompletedTask);
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
@@ -158,7 +167,7 @@ public class ProductServiceTests
             Description = "A brand new product",
             Price = 199.99m,
             Stock = 10,
-            CategoryId = 2,
+            PrimaryCategoryId = 2,
             ManufacturerId = 3
         };
         var result = await svc.CreateAsync(dto);
@@ -173,7 +182,7 @@ public class ProductServiceTests
         Assert.Equal(dto.Description, resultDto.Description);
         Assert.Equal(dto.Price, resultDto.Price);
         Assert.Equal(dto.Stock, resultDto.Stock);
-        Assert.Equal(dto.CategoryId, resultDto.CategoryId);
+        Assert.Equal(dto.PrimaryCategoryId, resultDto.PrimaryCategoryId);
         Assert.Equal(dto.ManufacturerId, resultDto.ManufacturerId);
 
         Assert.NotNull(addedEntity);
@@ -182,7 +191,7 @@ public class ProductServiceTests
         Assert.Equal(dto.Description, addedEntity.Description);
         Assert.Equal((long)(dto.Price * 100), addedEntity.PriceCents);
         Assert.Equal(dto.Stock, addedEntity.Stock);
-        Assert.Equal(dto.CategoryId, addedEntity.CategoryId);
+        Assert.Equal(dto.PrimaryCategoryId, addedEntity.PrimaryCategoryId);
         Assert.Equal(dto.ManufacturerId, addedEntity.ManufacturerId);
 
         await repo.Received(1).SaveAsync();
@@ -204,11 +213,14 @@ public class ProductServiceTests
             Description = "New desc",
             Price = 99.99m,
             Stock = 5,
-            CategoryId = 2,
+            PrimaryCategoryId = 2,
             ManufacturerId = 3
         };
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
@@ -222,7 +234,7 @@ public class ProductServiceTests
         Assert.Equal("New desc", found.Description);
         Assert.Equal(9999, found.PriceCents);
         Assert.Equal(5, found.Stock);
-        Assert.Equal(2, found.CategoryId);
+        Assert.Equal(2, found.PrimaryCategoryId);
         Assert.Equal(3, found.ManufacturerId);
 
         await repo.Received(1).SaveAsync();
@@ -236,7 +248,10 @@ public class ProductServiceTests
         repo.GetById(99)
             .Returns(ValueTask.FromResult<Product?>(null));
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
@@ -257,7 +272,10 @@ public class ProductServiceTests
         repo.GetById(3)
             .Returns(ValueTask.FromResult<Product?>(found));
 
-        var sp = _spBuilder.AddScoped(repo).Create();
+        var sp = _spBuilder
+            .AddScoped(repo)
+            .AddScoped(Substitute.For<IRepository<Category>>())
+            .Create();
 
         using var scope = sp.CreateScope();
         var svc = scope.ServiceProvider.GetRequiredService<IProductService>();
