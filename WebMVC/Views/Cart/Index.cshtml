@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Shopping Cart";
-    decimal total = Model?.Items?.Sum(x => x.Product.Price * x.Quantity) ?? 0;
+    decimal total = Model?.TotalPrice ?? 0;
 }
 
 <div class="container mt-4">
@@ -78,6 +78,32 @@
                             <span class="h5">Total</span>
                             <span class="h5 text-primary">@total.ToString("C")</span>
                         </div>
+
+                        <div class="mb-3">
+                            @if (Model?.GiftCard != null && !string.IsNullOrEmpty(Model.GiftCard.CouponCode))
+                            {
+                                <div class="d-flex align-items-center justify-content-between p-2 bg-white rounded shadow-sm">
+                                    <div>
+                                        <strong>Coupon</strong>
+                                        <div class="small text-muted">@Model.GiftCard.CouponCode</div>
+                                        <div class="small text-muted">
+                                            Reduction: @Model.GiftCard.PriceReduction.ToString("C")
+                                        </div>
+                                    </div>
+                                    <form asp-action="RemoveCoupon" asp-controller="Cart" method="post">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                    </form>
+                                </div>
+                            }
+                            else
+                            {
+                                <form asp-action="AddCoupon" asp-controller="Cart" method="post" class="input-group">
+                                    <input name="giftCardCode" class="form-control" placeholder="Enter coupon code" />
+                                    <button class="btn btn-outline-primary" type="submit">Apply</button>
+                                </form>
+                            }
+                        </div>
+
                         <div class="d-grid">
                             <form asp-action="Checkout" asp-controller="Cart" method="post">
                                 <button type="submit" class="btn btn-success btn-lg w-100 fw-bold shadow-sm">

@@ -111,6 +111,41 @@ public class CartController(
     }
 
     [HttpPost]
+    public async Task<IActionResult> AddCoupon(string giftCardCode)
+    {
+        var userId = await GetCurrentUserIdAsync();
+        if (userId == null) return RedirectToAction("Login", "Account");
+
+        var result = await cartService.AddGiftCardToCart(userId.Value, giftCardCode);
+        if (result.Success)
+        {
+            TempData["Success"] = "Coupon added to cart successfully!";
+        }
+        else
+        {
+            TempData["Error"] = result.ErrorMessage;
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> RemoveCoupon()
+    {
+        var userId = await GetCurrentUserIdAsync();
+        if (userId == null) return RedirectToAction("Login", "Account");
+
+        var result = await cartService.RemoveGiftCardFromCart(userId.Value);
+
+        if (result.Success)
+            TempData["Success"] = "Coupon removed from cart.";
+        else
+            TempData["Error"] = result.ErrorMessage;
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
     public async Task<IActionResult> Checkout()
     {
         var userId = await GetCurrentUserIdAsync();
