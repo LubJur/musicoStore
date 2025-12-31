@@ -1,6 +1,9 @@
+using Application.Abstractions;
 using Application.DependencyInjection;
 using DataAccessLayer.Data;
+using Infrastructure.Auth;
 using Infrastructure.DependencyInjection;
+using Infrastructure.Interceptor;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using WebAPI.Middleware;
@@ -9,15 +12,20 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddDbContext<MusicoDbContext>(options =>
+builder.Services.AddInterceptors();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IUserContext, UserContext>();
+builder.Services.AddDbContext<MusicoDbContext>((sp, options) =>
 {
     var folder = Environment.SpecialFolder.LocalApplicationData;
-    var dbPath = builder.Configuration.GetValue<string>("AppSettings:DatabasePath");
+    var dbPath = builder.Configuration["DatabasePath"];
     var path = Path.Combine(Environment.GetFolderPath(folder), dbPath ?? "Database.db");
+    var interceptor = sp.GetRequiredService<AuditInterceptor>();
 
     options
         .UseSqlite($"Data Source={path}",
             x => x.MigrationsAssembly("DAL.Migrations.Sqlite"))
+        .AddInterceptors(interceptor)
         .LogTo(s => System.Diagnostics.Debug.WriteLine(s))
         .UseLazyLoadingProxies();
 });
@@ -83,9 +91,10 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
-app.UseMiddleware<TokenAuthenticationMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
+app.UseMiddleware<TokenAuthenticationMiddleware>();
 app.UseMiddleware<RequestTimingMiddleware>();
+app.UseMiddleware<ResponseTypeMiddleware>();
 
 app.MapControllers();
 

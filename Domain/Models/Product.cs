@@ -2,7 +2,7 @@
 
 namespace Domain.Models
 {
-    public class Product : BaseEntity
+    public class Product : AuditableEntity
     {
         [MaxLength(255)]
         public required string Sku { get; set; }
@@ -20,5 +20,7 @@ namespace Domain.Models
 
         public int CategoryId { get; set; }
         public virtual Category? Category { get; set; }
+        [MaxLength(1024)]
+        public string? ImagePath { get; set; }
     }
 }

@@ -6,25 +6,22 @@ namespace WebAPI.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ManufacturerController(IManufacturerService service) : Controller
+    public class ManufacturerController(IManufacturerService service) : BaseController
     {
         [HttpGet]
         [Route("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            var entity = await service.GetByIdAsync(id);
-            if (entity == null)
-                return NotFound();
-
-            return Ok(entity);
+            var result = await service.GetByIdAsync(id);
+            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
         }
 
         [HttpGet]
         [Route("fetchAll")]
         public async Task<IActionResult> Fetch()
         {
-            var entities = await service.GetAllAsync();
-            return Ok(entities);
+            var result = await service.GetAllAsync();
+            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
         }
 
         [HttpPut]
@@ -34,31 +31,24 @@ namespace WebAPI.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var created = await service.CreateAsync(dto);
-
-            return Ok(created);
+            var result = await service.CreateAsync(dto);
+            return !result.Success ? FromServiceErrorResult(result) : Ok(result.Data);
         }
 
         [HttpPatch]
         [Route("update/{id}")]
         public async Task<IActionResult> Update(int id, ManufacturerBaseDto dto)
         {
-            var updated = await service.UpdateAsync(id, dto);
-            if (!updated)
-                return NotFound();
-
-            return Ok();
+            var result = await service.UpdateAsync(id, dto);
+            return !result.Success ? FromServiceErrorResult(result) : Ok();
         }
 
         [HttpDelete]
         [Route("delete/{id}")]
-        public async Task<IActionResult> Update(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var found = await service.DeleteAsync(id);
-            if (!found)
-                return NotFound();
-
-            return Ok();
+            var result = await service.DeleteAsync(id);
+            return !result.Success ? FromServiceErrorResult(result) : NoContent();
         }
     }
 }

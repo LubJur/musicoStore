@@ -17,6 +17,7 @@ namespace Application.DependencyInjection
             services.AddScoped<IManufacturerService, ManufacturerService>();
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IOrderService, OrderService>();
+            services.AddScoped<IImageService, ImageService>();
             services.AddScoped<OrderQueryHandler>();
             services.AddScoped<ProductQueryHandler>();
 

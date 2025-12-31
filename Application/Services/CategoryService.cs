@@ -1,6 +1,8 @@
 ﻿using Application.Abstractions;
+using Application.DTOs;
 using Application.DTOs.Category;
 using Application.Services.Interfaces;
+using Application.Services.Result;
 using Domain.Models;
 using Mapster;
 
@@ -8,50 +10,53 @@ namespace Application.Services
 {
     public class CategoryService(IRepository<Category> repository) : ICategoryService
     {
-        public async Task<CategoryDto?> GetByIdAsync(int id)
+        public async Task<ServiceResult<CategoryDto>> GetByIdAsync(int id)
         {
             var model = await repository.GetById(id);
-            return model?.Adapt<CategoryDto>();
+            return model != null
+                ? ServiceResult<CategoryDto>.Ok(model.Adapt<CategoryDto>())
+                : ServiceResult<CategoryDto>.Fail(ServiceErrorType.NotFound, "Category not found");
         }
 
-        public async Task<List<CategoryDto>> GetAllAsync()
+        public async Task<ServiceResult<ArrayResponseDto<CategoryDto>>> GetAllAsync()
         {
             var models = await repository.GetAllAsync();
-            return models.Adapt<List<CategoryDto>>();
+            return ServiceResult<ArrayResponseDto<CategoryDto>>.Ok(
+                new ArrayResponseDto<CategoryDto>(models.Adapt<List<CategoryDto>>()));
         }
 
-        public async Task<CategoryDto?> CreateAsync(CategoryBaseDto dto)
+        public async Task<ServiceResult<CategoryDto>> CreateAsync(CategoryBaseDto dto)
         {
             var model = dto.Adapt<Category>();
 
             var entity = await repository.Add(model);
             await repository.SaveAsync();
 
-            return entity.Entity.Adapt<CategoryDto>();
+            return ServiceResult<CategoryDto>.Ok(entity.Adapt<CategoryDto>());
         }
 
-        public async Task<bool> UpdateAsync(int id, CategoryBaseDto dto)
+        public async Task<ServiceResult<object>> UpdateAsync(int id, CategoryBaseDto dto)
         {
             var found = await repository.GetById(id);
             if (found == null)
-                return false;
+                return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "Category not found");
 
             dto.Adapt(found);
             await repository.SaveAsync();
 
-            return true;
+            return ServiceResult<object>.Ok(new { });
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public async Task<ServiceResult<object>> DeleteAsync(int id)
         {
             var found = await repository.GetById(id);
             if (found == null)
-                return false;
+                return ServiceResult<object>.Fail(ServiceErrorType.NotFound, "Category not found");
 
             repository.Delete(found);
             await repository.SaveAsync();
 
-            return true;
+            return ServiceResult<object>.Ok(new { });
         }
     }
 }

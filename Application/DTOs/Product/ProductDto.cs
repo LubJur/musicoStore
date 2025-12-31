@@ -21,5 +21,7 @@ namespace Application.DTOs.Product
         public int Stock { get; set; }
         public int ManufacturerId { get; set; }
         public int CategoryId { get; set; }
+        [StringLength(1024)]
+        public string? ImagePath { get; set; }
     }
 }
